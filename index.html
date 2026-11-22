@@ -75,7 +75,6 @@
                 <a href="#hero" class="hover:text-accent transition-colors py-2 w-full text-center">Home</a>
                 <a href="#about" class="hover:text-accent transition-colors py-2 w-full text-center">About</a>
                 <a href="#education" class="hover:text-accent transition-colors py-2 w-full text-center">Education</a>
-                <a href="#portfolio" class="hover:text-accent transition-colors py-2 w-full text-center">Portfolio</a>
                 <a href="#Materials" class="hover:text-accent transition-colors py-2 w-full text-center">Materials</a>
                 <a href="#Uts" class="hover:text-accent transition-colors py-2 w-full text-center">UTS</a>
                 <a href="#contact" class="hover:text-accent transition-colors py-2 w-full text-center">Contact</a>
@@ -187,77 +186,42 @@
     </div>
 </section>
 
-    <!-- Portfolio Section (Projects, Certificates, Tech Stack) -->
-    <section id="portfolio" class="py-20 px-6 max-w-6xl mx-auto relative z-10">
-        <h2 class="text-3xl font-bold text-center mb-8">
-            <span class="text-accent">Learning Journey</span>
-        </h2>
+    <section id="Materials" class="study-archive">
+        <header class="archive-header">
+            <span class="archive-eyebrow">04 // SMART STUDY ARCHIVE</span>
+            <h2>Catatan Kuliah &amp; Rangkuman UTS</h2>
+            <p>Arsip ringkasan materi perkuliahan yang disusun agar mudah dicari kembali kapan saja. Gunakan kolom pencarian di bawah untuk memfilter topik tertentu.</p>
+        </header>
 
-        <section class="learning-tech mb-12" aria-labelledby="learning-tech-title">
-            <h3 id="learning-tech-title" class="text-xl md:text-2xl font-semibold text-center mb-6">
-                Masih Di pelajari
-            </h3>
-            <ul class="learning-tech-list">
-                <li class="learning-tech-item">
-                    <span class="learning-tech-name">HTML</span>
-                    <span class="learning-tech-description">Struktur halaman web</span>
-                </li>
-                <li class="learning-tech-item">
-                    <span class="learning-tech-name">CSS</span>
-                    <span class="learning-tech-description">Tata letak dan tampilan web</span>
-                </li>
-                <li class="learning-tech-item">
-                    <span class="learning-tech-name">Style</span>
-                    <span class="learning-tech-description">Styling dan design antarmuka</span>
-                </li>
-                <li class="learning-tech-item">
-                    <span class="learning-tech-name">JS</span>
-                    <span class="learning-tech-description">JavaScript dan interaktivitas</span>
-                </li>
-                <li class="learning-tech-item">
-                    <span class="learning-tech-name">Python</span>
-                    <span class="learning-tech-description">Dasar pemrograman</span>
-                </li>
-            </ul>
-        </section>
+        <article class="archive-course-card">
+            <div>
+                <h3>Mata Kuliah: Tren Teknologi Informasi (TTI)</h3>
+                <p>Disusun oleh: Amjad Dhiya Ulhaq Zamri · Sistem Informasi · Universitas Budi Luhur</p>
+            </div>
+            <span class="archive-course-pill">Semester Ganjil · Modul 01-07 + UTS</span>
+        </article>
 
-        <!-- Status Belajar 1 -->
-<div class="bg-card/50 border border-gray-800 rounded-2xl p-5 flex items-center gap-4">
-    <div class="p-3 bg-accent/10 rounded-xl text-accent">
-        <i class="fa-solid fa-book-open text-2xl"></i>
-    </div>
-    <div>
-        <h4 class="text-lg font-semibold text-white">Dasar Pemrograman Web</h4>
-        <p class="text-gray-400 text-sm">Mata Kuliah Semester 1 (HTML & CSS)</p>
-        <span class="text-xs text-accent mt-1 inline-block">Sedang Dipelajari</span>
-    </div>
-</div>
+        <div class="archive-tools">
+            <label class="archive-search-label" for="archive-search">Cari dalam arsip</label>
+            <input id="archive-search" class="archive-search" type="search" placeholder="Cari modul, kata kunci (misal: Cloud, AI, I/O)..." autocomplete="off">
+            <div class="archive-filters" role="group" aria-label="Filter materi">
+                <button class="archive-filter is-active" type="button" data-filter="all" aria-pressed="true">Semua (<span id="archive-count">8</span>)</button>
+                <button class="archive-filter" type="button" data-filter="module" aria-pressed="false">Modul 01-07</button>
+                <button class="archive-filter" type="button" data-filter="uts" aria-pressed="false">Rangkuman UTS</button>
+            </div>
+            <p id="archive-empty" class="archive-empty" role="status" hidden>Tidak ada materi yang cocok dengan pencarian.</p>
+        </div>
 
-<!-- Status Belajar 2 -->
-<div class="bg-card/50 border border-gray-800 rounded-2xl p-5 flex items-center gap-4">
-    <div class="p-3 bg-accent/10 rounded-xl text-accent">
-        <i class="fa-solid fa-code text-2xl"></i>
-    </div>
-    <div>
-        <h4 class="text-lg font-semibold text-white">Algoritma & Logika Pemrograman</h4>
-        <p class="text-gray-400 text-sm">Pengenalan Python & Struktur Dasar</p>
-        <span class="text-xs text-accent mt-1 inline-block">Semester 1</span>
-    </div>
-</div>
-
-        <!-- Course Materials Section -->
-<section id="Materials" class="py-16 px-6 max-w-4xl mx-auto relative z-10">
-    <h2 class="text-3xl font-bold text-center mb-4">
-        Course <span class="text-accent">Materials</span>
-    </h2>
-    <p class="text-gray-400 text-center text-sm mb-12">Rangkuman Materi 1–5 - Tren Teknologi Informasi</p>
-    
-    <div class="space-y-8">
+        <div id="archive-list" class="archive-list">
         
   <!-- Tombol Materi 1 -->
-<button type="button" class="materi-btn" aria-controls="materi1" aria-expanded="false" onclick="toggleMateri('materi1')">
-    Materi 1
-    <div class="sub-text">Rangkuman materi 1</div>
+<article class="archive-item" data-category="module">
+<button type="button" class="materi-btn archive-toggle" aria-controls="materi1" aria-expanded="false" onclick="toggleMateri('materi1')">
+    <span class="archive-toggle-copy">
+        <span class="archive-card-badge">MODUL 01</span>
+        <span class="archive-card-title">Introducing Today's Technologies: Computers, Devices, and the Web</span>
+    </span>
+    <span class="archive-chevron" aria-hidden="true">⌄</span>
 </button>
 
 <!-- Konten Rangkuman Materi 1 -->
@@ -341,11 +305,16 @@
         </li>
     </ul>
 </div>
+ </article>
         
     <!-- Tombol Materi 2 -->
-<button type="button" class="materi-btn" aria-controls="materi2" aria-expanded="false" onclick="toggleMateri('materi2')">
-    Materi 2
-    <div class="sub-text">Rangkuman materi 2</div>
+<article class="archive-item" data-category="module">
+<button type="button" class="materi-btn archive-toggle" aria-controls="materi2" aria-expanded="false" onclick="toggleMateri('materi2')">
+    <span class="archive-toggle-copy">
+        <span class="archive-card-badge">MODUL 02</span>
+        <span class="archive-card-title">Connecting and Communicating Online: The Internet, Websites, and Media</span>
+    </span>
+    <span class="archive-chevron" aria-hidden="true">⌄</span>
 </button>
 
 <!-- Konten Rangkuman Materi 2 -->
@@ -414,11 +383,16 @@
         </li>
     </ul>
 </div>
+ </article>
 
     <!-- Tombol Materi 3 -->
-<button type="button" class="materi-btn" aria-controls="materi3" aria-expanded="false" onclick="toggleMateri('materi3')">
-    Materi 3
-    <div class="sub-text">Computers and Mobile Devices</div>
+<article class="archive-item" data-category="module">
+<button type="button" class="materi-btn archive-toggle" aria-controls="materi3" aria-expanded="false" onclick="toggleMateri('materi3')">
+    <span class="archive-toggle-copy">
+        <span class="archive-card-badge">MODUL 03</span>
+        <span class="archive-card-title">Computers and Mobile Devices</span>
+    </span>
+    <span class="archive-chevron" aria-hidden="true">⌄</span>
 </button>
 
 <!-- Konten Rangkuman Materi 3 -->
@@ -509,11 +483,16 @@
         </li>
     </ul>
 </div>
+ </article>
 
     <!-- Tombol Materi 4 -->
-<button type="button" class="materi-btn" aria-controls="materi4" aria-expanded="false" onclick="toggleMateri('materi4')">
-    Materi 4
-    <div class="sub-text">Programs and Apps</div>
+<article class="archive-item" data-category="module">
+<button type="button" class="materi-btn archive-toggle" aria-controls="materi4" aria-expanded="false" onclick="toggleMateri('materi4')">
+    <span class="archive-toggle-copy">
+        <span class="archive-card-badge">MODUL 04</span>
+        <span class="archive-card-title">Programs and Apps</span>
+    </span>
+    <span class="archive-chevron" aria-hidden="true">⌄</span>
 </button>
 
 <!-- Konten Rangkuman Materi 4 -->
@@ -605,11 +584,16 @@
         </li>
     </ul>
 </div>
+ </article>
 
     <!-- Tombol Materi 5 -->
-<button type="button" class="materi-btn" aria-controls="materi5" aria-expanded="false" onclick="toggleMateri('materi5')">
-    Materi 5
-    <div class="sub-text">Digital Security, Ethics, and Privacy</div>
+<article class="archive-item" data-category="module">
+<button type="button" class="materi-btn archive-toggle" aria-controls="materi5" aria-expanded="false" onclick="toggleMateri('materi5')">
+    <span class="archive-toggle-copy">
+        <span class="archive-card-badge">MODUL 05</span>
+        <span class="archive-card-title">Digital Security, Ethics, and Privacy</span>
+    </span>
+    <span class="archive-chevron" aria-hidden="true">⌄</span>
 </button>
 
 <!-- Konten Rangkuman Materi 5 -->
@@ -690,11 +674,16 @@
         </li>
     </ul>
 </div>
+ </article>
   
 <!-- Tombol Materi 6 -->
-<button type="button" class="materi-btn" aria-controls="materi6" aria-expanded="false" onclick="toggleMateri('materi6')">
-    Materi 6
-    <div class="sub-text">Komponen Komputer & Representasi Data</div>
+<article class="archive-item" data-category="module">
+<button type="button" class="materi-btn archive-toggle" aria-controls="materi6" aria-expanded="false" onclick="toggleMateri('materi6')">
+    <span class="archive-toggle-copy">
+        <span class="archive-card-badge">MODUL 06</span>
+        <span class="archive-card-title">Komponen Komputer &amp; Representasi Data</span>
+    </span>
+    <span class="archive-chevron" aria-hidden="true">⌄</span>
 </button>
 
 <!-- Konten Rangkuman Materi 6 -->
@@ -744,11 +733,16 @@
         </li>
     </ul>
 </div>
+ </article>
 
 <!-- Tombol Materi 7 -->
-<button type="button" class="materi-btn" aria-controls="materi7" aria-expanded="false" onclick="toggleMateri('materi7')">
-    Materi 7
-    <div class="sub-text">Sistem Input-Output (I/O) Komprehensif</div>
+<article class="archive-item" data-category="module">
+<button type="button" class="materi-btn archive-toggle" aria-controls="materi7" aria-expanded="false" onclick="toggleMateri('materi7')">
+    <span class="archive-toggle-copy">
+        <span class="archive-card-badge">MODUL 07</span>
+        <span class="archive-card-title">Sistem Input-Output (I/O) Komprehensif</span>
+    </span>
+    <span class="archive-chevron" aria-hidden="true">⌄</span>
 </button>
 
 <!-- Konten Rangkuman Materi 7 -->
@@ -804,20 +798,22 @@
     </ul>
 </div>
 
-    <!-- Section UTS -->
-<section id="Uts" class="py-16 px-6 max-w-4xl mx-auto relative z-10">
-    <h2 class="text-3xl font-bold text-center mb-8">
-        <span class="text-accent">UTS</span>
-    </h2>
-    <button type="button" class="materi-btn" aria-controls="uts-content" aria-expanded="false" onclick="toggleMateri('uts-content')">
-        UTS TTI
-        <div class="sub-text">Essay — 5 November 2026</div>
-    </button>
+ </article>
 
+    <!-- Rangkuman UTS -->
+<article id="Uts" class="archive-item" data-category="uts">
+    <button type="button" class="materi-btn archive-toggle" aria-controls="uts-content" aria-expanded="false" onclick="toggleMateri('uts-content')">
+        <span class="archive-toggle-copy">
+            <span class="archive-card-badge">RANGKUMAN UTS</span>
+            <span class="archive-card-title">UTS Tren Teknologi Informasi (TTI)</span>
+            <span class="archive-card-subtitle">Essay — 5 November 2026</span>
+        </span>
+        <span class="archive-chevron" aria-hidden="true">⌄</span>
+    </button>
     <div id="uts-content" class="content-box" hidden>
         <h3>UTS TREN TEKNOLOGI INFORMASI (TTI)</h3>
         <p><strong>Essay — 5 November 2026</strong></p>
-        <p><strong>Nama:</strong> Sehan · <strong>Program Studi:</strong> Teknologi Informasi · <strong>Universitas:</strong> Budi Luhur</p>
+        <p><strong>Nama:</strong> Amjad Dhiya Ulhaq Zamri · <strong>Program Studi:</strong> Sistem Informasi · <strong>Universitas:</strong> Budi Luhur</p>
 
         <ol>
             <li><strong>Scanner:</strong> Perangkat masukan (input) untuk memindai dokumen/gambar fisik menjadi berkas digital.</li>
@@ -913,7 +909,11 @@
             <li><strong>Jaringan &amp; Domain:</strong> Aturan penulisan alamat web (URL/HTTP) serta ekstensi domain global (gTLD) dan negara (ccTLD).</li>
         </ol>
     </div>
-</section>
+</article>
+        </div>
+    </section>
+
+    <button id="back-to-top" class="back-to-top" type="button" aria-label="Kembali ke atas" title="Kembali ke atas">^</button>
 
      <!-- Contact Section -->
 <section id="contact" class="py-16 px-6 max-w-xl mx-auto relative z-10 text-center">

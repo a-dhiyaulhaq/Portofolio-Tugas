@@ -428,42 +428,282 @@ html {
     box-shadow: 0 0 26px rgba(44, 103, 237, 0.6), inset 0 0 14px rgba(44, 103, 237, 0.3);
 }
 
-.learning-tech-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
-    gap: 16px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+.archive-anchor {
+    display: block;
+    position: relative;
+    top: -24px;
+    visibility: hidden;
 }
 
-.learning-tech-item {
+.study-archive {
+    position: relative;
+    z-index: 10;
+    width: min(100% - 2rem, 920px);
+    margin: 0 auto;
+    padding: 5rem 0;
+    color: #e5e7eb;
+    scroll-margin-top: 24px;
+}
+
+.archive-header {
+    margin: 0 auto 2rem;
+    text-align: center;
+}
+
+.archive-eyebrow,
+.archive-card-badge {
+    display: inline-block;
+    color: #38bdf8;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.archive-header h2 {
+    margin: 0.8rem 0;
+    color: #f8fafc;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 750;
+}
+
+.archive-header p,
+.archive-course-card p {
+    color: #aab6c8;
+    line-height: 1.7;
+}
+
+.archive-header p {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.archive-course-card {
     display: flex;
-    min-height: 108px;
-    flex-direction: column;
-    justify-content: center;
-    gap: 8px;
-    padding: 20px;
-    border: 1px solid rgba(96, 165, 250, 0.25);
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(96, 165, 250, 0.24);
     border-radius: 16px;
-    background: rgba(22, 27, 34, 0.65);
-    transition: border-color 0.2s ease, transform 0.2s ease;
+    background: linear-gradient(135deg, rgba(19, 34, 56, 0.88), rgba(15, 23, 42, 0.78));
 }
 
-.learning-tech-item:hover {
-    transform: translateY(-3px);
-    border-color: rgba(0, 210, 255, 0.75);
+.archive-course-card h3 {
+    margin: 0;
+    color: #f8fafc;
+    font-size: 1.05rem;
 }
 
-.learning-tech-name {
-    color: #93c5fd;
-    font-size: 18px;
+.archive-course-card p {
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+}
+
+.archive-course-pill {
+    padding: 0.5rem 0.8rem;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.08);
+    color: #7dd3fc;
+    font-size: 0.78rem;
+    white-space: nowrap;
+}
+
+.archive-tools {
+    margin: 2rem 0 1.25rem;
+}
+
+.archive-search-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #cbd5e1;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.archive-search {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    outline: none;
+    background: rgba(15, 23, 42, 0.9);
+    color: #f8fafc;
+}
+
+.archive-search:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+}
+
+.archive-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1rem;
+}
+
+.archive-filter {
+    padding: 0.6rem 0.9rem;
+    border: 1px solid #334155;
+    border-radius: 999px;
+    background: #111827;
+    color: #cbd5e1;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.85rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.archive-filter:hover,
+.archive-filter.is-active {
+    border-color: #38bdf8;
+    background: #0284c7;
+    color: #fff;
+}
+
+.archive-list {
+    display: grid;
+    gap: 0.85rem;
+}
+
+.archive-item {
+    overflow: hidden;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.86);
+}
+
+.archive-item[hidden] {
+    display: none;
+}
+
+.materi-btn.archive-toggle {
+    display: flex;
+    width: 100%;
+    max-width: none;
+    min-height: 84px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0;
+    padding: 1rem 1.2rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #f8fafc;
+    text-align: left;
+}
+
+.materi-btn.archive-toggle:hover {
+    border-color: transparent;
+    background: rgba(30, 41, 59, 0.72);
+    box-shadow: none;
+}
+
+.materi-btn.archive-toggle.active {
+    border: 0;
+    background: rgba(2, 132, 199, 0.16);
+    color: #f8fafc;
+    box-shadow: inset 3px 0 #38bdf8;
+}
+
+.archive-toggle-copy {
+    display: grid;
+    gap: 0.35rem;
+}
+
+.archive-card-title {
+    color: #f1f5f9;
+    font-size: 1rem;
     font-weight: 700;
+    line-height: 1.45;
 }
 
-.learning-tech-description {
-    color: #9ca3af;
-    font-size: 14px;
+.archive-card-subtitle {
+    color: #94a3b8;
+    font-size: 0.82rem;
+    font-weight: 400;
+}
+
+.archive-chevron {
+    flex: 0 0 auto;
+    color: #38bdf8;
+    font-size: 1.5rem;
+    transition: transform 0.2s ease;
+}
+
+.archive-toggle[aria-expanded="true"] .archive-chevron {
+    transform: rotate(180deg);
+}
+
+.archive-item .content-box {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 1.25rem 1.5rem 1.5rem;
+    border: 0;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 0;
+    background: rgba(2, 6, 23, 0.42);
+}
+
+.archive-empty {
+    margin: 1rem 0 0;
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+.back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 999;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 10px;
+    background: #132238;
+    color: #38bdf8;
+    cursor: pointer;
+    font-size: 1.7rem;
+    line-height: 1;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
+}
+
+.back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+@media (max-width: 640px) {
+    .study-archive {
+        width: min(100% - 1.5rem, 920px);
+        padding: 3.5rem 0;
+    }
+
+    .archive-course-card {
+        padding: 1.15rem;
+    }
+
+    .archive-course-pill {
+        white-space: normal;
+    }
+
+    .materi-btn.archive-toggle {
+        padding: 0.9rem 1rem;
+    }
+
+    .archive-item .content-box {
+        padding: 1rem;
+    }
 }
 
 @media (max-width: 768px) {

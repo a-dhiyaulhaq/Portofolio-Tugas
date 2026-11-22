@@ -68,6 +68,63 @@ function updateDigitalClock() {
     clockElement.dateTime = now.toISOString();
 }
 
+function initializeStudyArchive() {
+    const archive = document.getElementById("archive-list");
+    const searchInput = document.getElementById("archive-search");
+    const filterButtons = document.querySelectorAll(".archive-filter");
+    const emptyMessage = document.getElementById("archive-empty");
+
+    if (archive && searchInput && emptyMessage) {
+        let activeFilter = "all";
+        const cards = Array.from(archive.querySelectorAll(".archive-item"));
+
+        function filterCards() {
+            const query = searchInput.value.trim().toLocaleLowerCase();
+            let visibleCount = 0;
+
+            cards.forEach((card) => {
+                const matchesFilter = activeFilter === "all" || card.dataset.category === activeFilter;
+                const matchesSearch = card.textContent.toLocaleLowerCase().includes(query);
+                const isVisible = matchesFilter && matchesSearch;
+                card.hidden = !isVisible;
+                if (isVisible) {
+                    visibleCount++;
+                }
+            });
+
+            emptyMessage.hidden = visibleCount > 0;
+        }
+
+        filterButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+                activeFilter = button.dataset.filter || "all";
+                filterButtons.forEach((filterButton) => {
+                    const isActive = filterButton === button;
+                    filterButton.classList.toggle("is-active", isActive);
+                    filterButton.setAttribute("aria-pressed", String(isActive));
+                });
+                filterCards();
+            });
+        });
+
+        searchInput.addEventListener("input", filterCards);
+        filterCards();
+    }
+
+    const backToTopButton = document.getElementById("back-to-top");
+    if (backToTopButton) {
+        const updateBackToTopVisibility = () => {
+            backToTopButton.classList.toggle("is-visible", window.scrollY > 300);
+        };
+
+        window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
+        backToTopButton.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        updateBackToTopVisibility();
+    }
+}
+
 // --- 3. Portfolio Tab Switcher ---
 function switchTab(tabName) {
     // Hide all tab contents
@@ -101,4 +158,5 @@ document.addEventListener("DOMContentLoaded", () => {
     typeNameEffect();
     updateDigitalClock();
     setInterval(updateDigitalClock, 1000);
+    initializeStudyArchive();
 });
