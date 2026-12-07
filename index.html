@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id" class="dark scroll-smooth">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,6 +25,7 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body class="bg-space text-white min-h-screen relative overflow-x-hidden font-sans">
 
     <!-- Background aurora and shooting stars -->
@@ -61,36 +63,55 @@
                 </div>
             </div>
 
-            <button
-                id="hamburger-btn"
-                type="button"
-                class="text-white text-2xl focus:outline-none focus:ring-2 focus:ring-accent rounded-lg p-2"
-                aria-label="Buka menu navigasi"
-                aria-controls="nav-menu"
-                aria-expanded="false">
-                ☰
+            <button id="hamburger-btn" type="button" aria-label="Buka menu navigasi"
+                aria-controls="nav-menu" aria-expanded="false">
+                <!-- Ikon garis untuk menu tertutup dan bintang untuk menu terbuka. -->
+                <span class="nav-toggle-hamburger" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+                <span class="nav-toggle-star" aria-hidden="true">✦</span>
             </button>
 
-            <nav id="nav-menu" aria-label="Navigasi utama" class="hidden flex-col items-stretch gap-2 text-sm md:text-base font-medium absolute right-4 top-full w-64 z-50">
-                <a href="#hero" class="hover:text-accent transition-colors py-2 w-full text-center">Home</a>
-                <a href="#about" class="hover:text-accent transition-colors py-2 w-full text-center">About</a>
-                <a href="#education" class="hover:text-accent transition-colors py-2 w-full text-center">Education</a>
-                <a href="#Materials" class="hover:text-accent transition-colors py-2 w-full text-center">Materials</a>
-                <a href="#Uts" class="hover:text-accent transition-colors py-2 w-full text-center">UTS</a>
-                <a href="#contact" class="hover:text-accent transition-colors py-2 w-full text-center">Contact</a>
+            <nav id="nav-menu" aria-label="Navigasi utama" aria-hidden="true" inert>
+                <svg class="nav-orbit" viewBox="0 0 320 320" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="nav-orbit-gradient" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.15" />
+                            <stop offset="48%" stop-color="#2c67ed" stop-opacity="0.9" />
+                            <stop offset="100%" stop-color="#67e8f9" stop-opacity="0.2" />
+                        </linearGradient>
+                    </defs>
+                    <path class="nav-orbit-track" d="M 0 160 A 160 160 0 0 0 160 320" />
+                    <circle class="nav-orbit-spark nav-orbit-spark-one" cx="47" cy="273" r="2" />
+                    <circle class="nav-orbit-spark nav-orbit-spark-two" cx="99" cy="308" r="1.7" />
+                    <circle class="nav-orbit-spark nav-orbit-spark-three" cx="132" cy="318" r="1.4" />
+                </svg>
+                <a href="#hero" class="orbit-item">Home</a>
+                <a href="#about" class="orbit-item">About</a>
+                <a href="#education" class="orbit-item">Education</a>
+                <a href="#Materials" class="orbit-item">Materials</a>
+                <a href="#Uts" class="orbit-item">UTS</a>
+                <a href="#contact" class="orbit-item">Contact</a>
             </nav>
         </div>
     </header>
 
     <!-- Hero Section -->
-    <section id="hero" class="min-h-screen flex flex-col justify-center items-center text-center px-4 pt-20 relative z-10">
+    <section id="hero"
+        class="min-h-screen flex flex-col justify-center items-center text-center px-4 pt-20 relative z-10">
         <div class="welcome-badge inline-block p-[2px] rounded-full bg-gradient-to-r from-accent to-purple-600 mb-6">
-            <span class="welcome-badge-content block px-7 py-3 rounded-full text-lg md:text-xl font-semibold tracking-wide text-blue-300">
+            <span
+                class="welcome-badge-content block px-7 py-3 rounded-full text-lg md:text-xl font-semibold tracking-wide text-blue-300">
                 ✨ WELCOME TO MY WEBSITE ✨
             </span>
         </div>
-        <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight mb-4" aria-label="Halo, Saya Amjad Dhiya Ulhaq Zamri">
-            Halo, Saya <span id="name-typing-text" class="name-typing-text bg-gradient-to-r from-blue-400 via-accent to-purple-500 bg-clip-text text-transparent" aria-hidden="true">Amjad Dhiya Ulhaq Zamri</span>
+        <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight mb-4"
+            aria-label="Halo, Saya Amjad Dhiya Ulhaq Zamri">
+            Halo, Saya <span id="name-typing-text"
+                class="name-typing-text bg-gradient-to-r from-blue-400 via-accent to-purple-500 bg-clip-text text-transparent"
+                aria-hidden="true">Amjad Dhiya Ulhaq Zamri</span>
         </h1>
         <div class="text-xl md:text-3xl font-mono text-gray-300 h-10 flex items-center justify-center">
             <span id="typing-text" class="border-r-2 border-accent pr-1 animate-pulse"></span>
@@ -98,908 +119,1362 @@
         <p class="max-w-xl text-gray-400 mt-4 text-sm md:text-base">
             Mahasiswa Universitas Budi Luhur | Fakultas Teknologi Informasi | Prodi Sistem Informasi
         </p>
-          <div class="flex gap-4 justify-center items-center">
+        <div class="flex gap-4 justify-center items-center">
         </div>
 
-    <!-- About Me Section -->
-    <section id="about" class="py-20 px-6 max-w-6xl mx-auto relative z-10">
-        <h2 class="text-3xl font-bold text-center mb-12 flex justify-center items-center gap-3">
-            <i class="fa-solid font-bold text-accent fa-user-astro"></i> About <span class="text-accent">Me</span>
-        </h2>
+        <!-- About Me Section -->
+        <section id="about" class="py-20 px-6 max-w-6xl mx-auto relative z-10">
+            <h2 class="text-3xl font-bold text-center mb-12 flex justify-center items-center gap-3">
+                <i class="fa-solid font-bold text-accent fa-user-astro"></i> About <span class="text-accent">Me</span>
+            </h2>
 
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-            <!-- Profile Photo -->
-            <div class="md:col-span-5 flex justify-center">
-                <div class="relative group">
-                    <div class="absolute -inset-1 bg-gradient-to-r from-accent to-purple-600 rounded-2xl blur-lg opacity-70 group-hover:opacity-100 transition duration-500"></div>
-                    <div class="relative w-64 h-64 md:w-80 md:h-80 bg-card rounded-2xl overflow-hidden border border-accent/40 p-2">
-                        <img src="foto-profil.jpeg" alt="Profile" class="w-full h-full object-cover rounded-xl grayscale hover:grayscale-0 transition duration-500">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <!-- Profile Photo -->
+                <div class="md:col-span-5 flex justify-center">
+                    <div class="relative group">
+                        <div
+                            class="absolute -inset-1 bg-gradient-to-r from-accent to-purple-600 rounded-2xl blur-lg opacity-70 group-hover:opacity-100 transition duration-500">
+                        </div>
+                        <div
+                            class="relative w-64 h-64 md:w-80 md:h-80 bg-card rounded-2xl overflow-hidden border border-accent/40 p-2">
+                            <img src="foto-profil.jpeg" alt="Profile"
+                                class="w-full h-full object-cover rounded-xl grayscale hover:grayscale-0 transition duration-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bio & Stats -->
+                <div class="md:col-span-7 space-y-6">
+                    <p class="text-gray-300 leading-relaxed">
+                        Halo! Saya mahasiswa baru Sistem Informasi di Universitas Budi Luhur yang lagi tertarik
+                        mendalami dunia UI/UX dan pengembangan web. Saya suka mencoba hal-hal baru di bidang teknologi
+                        dan menikmati proses belajar langkah demi langkah. Harapannya, semua ilmu yang saya pelajari
+                        sekarang bisa terus berkembang dan berguna untuk proyek-proyek nyata ke depannya.
+                    </p>
+
+                    <!-- Bagian Info: Pendidikan & Semangat Belajar -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+
+                        <!-- Kartu Pendidikan -->
+                        <div class="bg-card/70 p-6 rounded-2xl border border-accent/20">
+                            <div class="text-accent mb-3 text-2xl">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <h3 class="font-bold text-lg text-white mb-1">Pendidikan</h3>
+                            <p class="text-gray-300 text-sm">Prodi : Sistem Informasi</p>
+                            <p class="text-gray-400 text-xs">Universitas Budi Luhur</p>
+                        </div>
+
+                        <!-- Kartu Semangat Belajar -->
+                        <div
+                            class="bg-card/70 p-6 rounded-2xl border border-accent/20 flex flex-col items-center justify-center text-center">
+                            <div class="text-3xl font-extrabold text-accent mb-1">100%</div>
+                            <p class="text-gray-300 text-sm font-medium">Semangat Belajar</p>
+                        </div>
+
                     </div>
                 </div>
             </div>
-
-            <!-- Bio & Stats -->
-            <div class="md:col-span-7 space-y-6">
-                <p class="text-gray-300 leading-relaxed">
-                   Halo! Saya mahasiswa baru Sistem Informasi di Universitas Budi Luhur yang lagi tertarik mendalami dunia UI/UX dan pengembangan web. Saya suka mencoba hal-hal baru di bidang teknologi dan menikmati proses belajar langkah demi langkah. Harapannya, semua ilmu yang saya pelajari sekarang bisa terus berkembang dan berguna untuk proyek-proyek nyata ke depannya.
-                </p>
-
-                <!-- Bagian Info: Pendidikan & Semangat Belajar -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
-        
-        <!-- Kartu Pendidikan -->
-        <div class="bg-card/70 p-6 rounded-2xl border border-accent/20">
-            <div class="text-accent mb-3 text-2xl">
-                <i class="fa-solid fa-graduation-cap"></i>
-            </div>
-            <h3 class="font-bold text-lg text-white mb-1">Pendidikan</h3>
-            <p class="text-gray-300 text-sm">Prodi : Sistem Informasi</p>
-            <p class="text-gray-400 text-xs">Universitas Budi Luhur</p>
-        </div>
-
-        <!-- Kartu Semangat Belajar -->
-        <div class="bg-card/70 p-6 rounded-2xl border border-accent/20 flex flex-col items-center justify-center text-center">
-            <div class="text-3xl font-extrabold text-accent mb-1">100%</div>
-            <p class="text-gray-300 text-sm font-medium">Semangat Belajar</p>
-        </div>
-
-    </div>
-            </div>
-        </div>
-    </section>
+        </section>
 
         <!-- Education Timeline Section -->
-<section id="education" class="py-16 px-6 max-w-4xl mx-auto relative z-10">
-    <h2 class="text-3xl font-bold text-center mb-12">
-        Education <span class="text-accent">Timeline</span>
-    </h2>
-    
-    <div class="space-y-8 relative before:absolute before:inset-0 before:left-3 before:w-0.5 before:bg-accent/30">
-        
-        <!-- Item 1: SMP (Pondok Pesantren Al-Amanah Al-Gontory) -->
-        <div class="relative pl-8">
-            <div class="absolute left-1.5 -translate-x-1/2 top-1.5 w-3 h-3 bg-gray-600 rounded-full border-4 border-bg-space"></div>
-            <span class="text-xs text-gray-400 font-semibold px-2.5 py-1 bg-gray-800 rounded-full">PESANTREN 2020 - 2023</span>
-            <h3 class="text-xl font-bold text-white mt-2">Pondok Pesantren Al-Amanah Al-Gontory</h3>
-            <p class="text-gray-400 text-sm">Santri</p>
-            <p class="text-gray-400 text-xs mt-1">Menjalani masa pendidikan menengah pertama sambil aktif mengikuti kegiatan muhadharah serta belajar bahasa Arab dan Inggris.</p>
-        </div>
+        <section id="education" class="py-16 px-6 max-w-4xl mx-auto relative z-10">
+            <h2 class="text-3xl font-bold text-center mb-12">
+                Education <span class="text-accent">Timeline</span>
+            </h2>
 
-        <!-- Item 2: SMA (SMA Hang Tuah 1) -->
-        <div class="relative pl-8">
-            <div class="absolute left-1.5 -translate-x-1/2 top-1.5 w-3 h-3 bg-gray-600 rounded-full border-4 border-bg-space"></div>
-            <span class="text-xs text-gray-400 font-semibold px-2.5 py-1 bg-gray-800 rounded-full">SMA 2024 - 2026</span>
-            <h3 class="text-xl font-bold text-white mt-2">SMA Hang Tuah 1</h3>
-            <p class="text-gray-400 text-sm">Siswa</p>
-            <p class="text-gray-400 text-xs mt-1">Menyelesaikan pendidikan jenjang Sekolah Menengah Atas di SMA Hang Tuah 1 sebagai tahapan sebelum melanjutkan studi ke perguruan tinggi.</p>
-        </div>
+            <div
+                class="space-y-8 relative before:absolute before:inset-0 before:left-3 before:w-0.5 before:bg-accent/30">
 
-        <!-- Item 3: Kuliah (Universitas Budi Luhur) -->
-        <div class="relative pl-8">
-            <div class="absolute left-1.5 -translate-x-1/2 top-1.5 w-3 h-3 bg-accent rounded-full border-4 border-bg-space"></div>
-            <span class="text-xs text-accent font-semibold px-2.5 py-1 bg-accent/10 rounded-full">MAHASISWA BARU 2026 - Present</span>
-            <h3 class="text-xl font-bold text-white mt-2">Sistem Informasi</h3>
-            <p class="text-gray-400 text-sm">Universitas Budi Luhur</p>
-            <p class="text-gray-400 text-xs mt-1">Memulai perjalanan kuliah sebagai mahasiswa baru, aktif mendalami dasar-dasar teknologi dan pemrograman.</p>
-        </div>
+                <!-- Item 1: SMP (Pondok Pesantren Al-Amanah Al-Gontory) -->
+                <div class="relative pl-8">
+                    <div
+                        class="absolute left-1.5 -translate-x-1/2 top-1.5 w-3 h-3 bg-gray-600 rounded-full border-4 border-bg-space">
+                    </div>
+                    <span class="text-xs text-gray-400 font-semibold px-2.5 py-1 bg-gray-800 rounded-full">PESANTREN
+                        2020 - 2023</span>
+                    <h3 class="text-xl font-bold text-white mt-2">Pondok Pesantren Al-Amanah Al-Gontory</h3>
+                    <p class="text-gray-400 text-sm">Santri</p>
+                    <p class="text-gray-400 text-xs mt-1">Menjalani masa pendidikan menengah pertama sambil aktif
+                        mengikuti kegiatan muhadharah serta belajar bahasa Arab dan Inggris.</p>
+                </div>
 
-    </div>
-</section>
+                <!-- Item 2: SMA (SMA Hang Tuah 1) -->
+                <div class="relative pl-8">
+                    <div
+                        class="absolute left-1.5 -translate-x-1/2 top-1.5 w-3 h-3 bg-gray-600 rounded-full border-4 border-bg-space">
+                    </div>
+                    <span class="text-xs text-gray-400 font-semibold px-2.5 py-1 bg-gray-800 rounded-full">SMA 2024 -
+                        2026</span>
+                    <h3 class="text-xl font-bold text-white mt-2">SMA Hang Tuah 1</h3>
+                    <p class="text-gray-400 text-sm">Siswa</p>
+                    <p class="text-gray-400 text-xs mt-1">Menyelesaikan pendidikan jenjang Sekolah Menengah Atas di SMA
+                        Hang Tuah 1 sebagai tahapan sebelum melanjutkan studi ke perguruan tinggi.</p>
+                </div>
 
-    <section id="Materials" class="study-archive">
-        <header class="archive-header">
-            <span class="archive-eyebrow">04 // SMART STUDY ARCHIVE</span>
-            <h2>Catatan Kuliah &amp; Rangkuman UTS</h2>
-            <p>Arsip ringkasan materi perkuliahan yang disusun agar mudah dicari kembali kapan saja. Gunakan kolom pencarian di bawah untuk memfilter topik tertentu.</p>
-        </header>
+                <!-- Item 3: Kuliah (Universitas Budi Luhur) -->
+                <div class="relative pl-8">
+                    <div
+                        class="absolute left-1.5 -translate-x-1/2 top-1.5 w-3 h-3 bg-accent rounded-full border-4 border-bg-space">
+                    </div>
+                    <span class="text-xs text-accent font-semibold px-2.5 py-1 bg-accent/10 rounded-full">MAHASISWA BARU
+                        2026 - Present</span>
+                    <h3 class="text-xl font-bold text-white mt-2">Sistem Informasi</h3>
+                    <p class="text-gray-400 text-sm">Universitas Budi Luhur</p>
+                    <p class="text-gray-400 text-xs mt-1">Memulai perjalanan kuliah sebagai mahasiswa baru, aktif
+                        mendalami dasar-dasar teknologi dan pemrograman.</p>
+                </div>
 
-        <article class="archive-course-card">
-            <div>
-                <h3>Mata Kuliah: Tren Teknologi Informasi (TTI)</h3>
-                <p>Disusun oleh: Amjad Dhiya Ulhaq Zamri · Sistem Informasi · Universitas Budi Luhur</p>
             </div>
-            <span class="archive-course-pill">Semester Ganjil · Modul 01-07 + UTS</span>
-        </article>
+        </section>
 
-        <div class="archive-tools">
-            <label class="archive-search-label" for="archive-search">Cari dalam arsip</label>
-            <input id="archive-search" class="archive-search" type="search" placeholder="Cari modul, kata kunci (misal: Cloud, AI, I/O)..." autocomplete="off">
-            <div class="archive-filters" role="group" aria-label="Filter materi">
-                <button class="archive-filter is-active" type="button" data-filter="all" aria-pressed="true">Semua (<span id="archive-count">8</span>)</button>
-                <button class="archive-filter" type="button" data-filter="module" aria-pressed="false">Modul 01-07</button>
-                <button class="archive-filter" type="button" data-filter="uts" aria-pressed="false">Rangkuman UTS</button>
+        <section id="Materials" class="study-archive">
+            <header class="archive-header">
+                <span class="archive-eyebrow">04 // SMART STUDY ARCHIVE</span>
+                <h2>Catatan Kuliah &amp; Rangkuman UTS</h2>
+                <p>Arsip ringkasan materi perkuliahan yang disusun agar mudah dicari kembali kapan saja. Gunakan kolom
+                    pencarian di bawah untuk memfilter topik tertentu.</p>
+            </header>
+
+            <article class="archive-course-card">
+                <div>
+                    <h3>Mata Kuliah: Tren Teknologi Informasi (TTI)</h3>
+                    <p>Disusun oleh: Amjad Dhiya Ulhaq Zamri · Sistem Informasi · Universitas Budi Luhur</p>
+                </div>
+                <span class="archive-course-pill">Semester Ganjil · Modul 01-08 + UTS</span>
+            </article>
+
+            <div class="archive-tools">
+                <label class="archive-search-label" for="archive-search">Cari dalam arsip</label>
+                <input id="archive-search" class="archive-search" type="search"
+                    placeholder="Cari modul, kata kunci (misal: Cloud, AI, I/O)..." autocomplete="off">
+                <div class="archive-filters" role="group" aria-label="Filter materi">
+                    <button class="archive-filter is-active" type="button" data-filter="all" aria-pressed="true">Semua
+                        (<span id="archive-count">8</span>)</button>
+                    <button class="archive-filter" type="button" data-filter="module" aria-pressed="false">Modul
+                        01-07</button>
+                    <button class="archive-filter" type="button" data-filter="uts" aria-pressed="false">Rangkuman
+                        UTS</button>
+                </div>
+                <p id="archive-empty" class="archive-empty" role="status" hidden>Tidak ada materi yang cocok dengan
+                    pencarian.</p>
             </div>
-            <p id="archive-empty" class="archive-empty" role="status" hidden>Tidak ada materi yang cocok dengan pencarian.</p>
-        </div>
 
-        <div id="archive-list" class="archive-list">
-        
-  <!-- Tombol Materi 1 -->
-<article class="archive-item" data-category="module">
-<button type="button" class="materi-btn archive-toggle" aria-controls="materi1" aria-expanded="false" onclick="toggleMateri('materi1')">
-    <span class="archive-toggle-copy">
-        <span class="archive-card-badge">MODUL 01</span>
-        <span class="archive-card-title">Introducing Today's Technologies: Computers, Devices, and the Web</span>
-    </span>
-    <span class="archive-chevron" aria-hidden="true">⌄</span>
-</button>
+            <div id="archive-list" class="archive-list">
 
-<!-- Konten Rangkuman Materi 1 -->
-<div id="materi1" class="content-box" hidden>
-    <h3>Modul 01 - Introducing Today's Technologies: Computers, Devices, and the Web</h3>
-    <ul>
-        <li><strong>Pendahuluan & Literasi Digital:</strong> Seiring cepatnya perkembangan teknologi, penting untuk memiliki <strong>Literasi Digital (Digital Literacy)</strong>, yaitu pemahaman mendasar dan pengetahuan mengenai cara kerja komputer, perangkat seluler, web, serta teknologi terkait yang digunakan dalam kehidupan sehari-hari.</li>
-        
-        <li><strong>1. Types of Computers (Jenis-jenis Komputer):</strong>
-            <ul>
-                <li><strong>Computer:</strong> Perangkat elektronik yang beroperasi di bawah kendali instruksi yang tersimpan dalam memorinya sendiri.</li>
-                <li><strong>Laptop:</strong> Komputer portabel yang mudah dibawa kemana saja, dilengkapi layar, keyboard, dan touchpad terintegrasi.</li>
-                <li><strong>Tablet:</strong> Perangkat seluler tipis berlayar sentuh (touchscreen) tanpa keyboard fisik utama.</li>
-                <li><strong>Desktop & All-in-One:</strong> Komputer stasioner yang dirancang untuk diletakkan di satu tempat. Desktop memiliki casing tower terpisah dari monitor, sedangkan <em>All-in-One</em> mengintegrasikan komponen mesin langsung ke dalam casing layar.</li>
-                <li><strong>Server:</strong> Komputer berkapasitas tinggi yang menyediakan layanan, menyimpan data, serta mengelola sumber daya jaringan bagi komputer lain (client).</li>
-            </ul>
-        </li>
+                <!-- Tombol Materi 1 -->
+                <article class="archive-item" data-category="module">
+                    <button type="button" class="materi-btn archive-toggle" aria-controls="materi1"
+                        aria-expanded="false" onclick="toggleMateri('materi1')">
+                        <span class="archive-toggle-copy">
+                            <span class="archive-card-badge">MODUL 01</span>
+                            <span class="archive-card-title">Introducing Today's Technologies: Computers, Devices, and
+                                the Web</span>
+                        </span>
+                        <span class="archive-chevron" aria-hidden="true">⌄</span>
+                    </button>
 
-        <li><strong>2. Mobile and Game Devices (Perangkat Seluler & Game):</strong>
-            <ul>
-                <li><strong>Smartphone:</strong> Telepon genggam pintar berfitur internet, kamera, aplikasi, dan touch screen.</li>
-                <li><strong>Digital Camera:</strong> Perangkat untuk mengambil dan menyimpan foto atau video secara digital.</li>
-                <li><strong>Portable & Digital Media Player:</strong> Perangkat portabel untuk mendengarkan musik, menonton video, dan melihat foto digital.</li>
-                <li><strong>E-Book Reader:</strong> Perangkat genggam yang dirancang khusus untuk membaca buku elektronik (digital).</li>
-                <li><strong>Wearable Device:</strong> Perangkat komputasi kecil yang dapat dikenakan di tubuh (seperti smartwatch dan fitness tracker).</li>
-                <li><strong>Game Device:</strong> Konsol atau perangkat portabel yang dirancang khusus untuk bermain video game interaktif.</li>
-            </ul>
-        </li>
+                    <!-- Konten Rangkuman Materi 1 -->
+                    <div id="materi1" class="content-box" hidden>
+                        <h3>Modul 01 - Introducing Today's Technologies: Computers, Devices, and the Web</h3>
+                        <ul>
+                            <li><strong>Pendahuluan & Literasi Digital:</strong> Seiring cepatnya perkembangan
+                                teknologi, penting untuk memiliki <strong>Literasi Digital (Digital Literacy)</strong>,
+                                yaitu pemahaman mendasar dan pengetahuan mengenai cara kerja komputer, perangkat
+                                seluler, web, serta teknologi terkait yang digunakan dalam kehidupan sehari-hari.</li>
 
-        <li><strong>3. Data and Information (Siklus Pengolahan Data):</strong>
-            <ul>
-                <li><strong>Data:</strong> Kumpulan item mentah yang belum diproses, dapat berupa teks, angka, gambar, audio, maupun video.</li>
-                <li><strong>Information (Informasi):</strong> Hasil dari data yang telah diolah sehingga menyampaikan makna dan berguna bagi pengguna dalam mengambil keputusan.</li>
-                <li><strong>Proses Pengolahan:</strong> Komputer bekerja dengan menerima data mentah (<strong>Input</strong>), melakukan pemrosesan (<strong>Processing</strong>), menghasilkan keluaran bermanfaat (<strong>Output</strong>), serta menyimpannya (<strong>Storage</strong>) untuk penggunaan masa depan.</li>
-            </ul>
-        </li>
+                            <li><strong>1. Types of Computers (Jenis-jenis Komputer):</strong>
+                                <ul>
+                                    <li><strong>Computer:</strong> Perangkat elektronik yang beroperasi di bawah kendali
+                                        instruksi yang tersimpan dalam memorinya sendiri.</li>
+                                    <li><strong>Laptop:</strong> Komputer portabel yang mudah dibawa kemana saja,
+                                        dilengkapi layar, keyboard, dan touchpad terintegrasi.</li>
+                                    <li><strong>Tablet:</strong> Perangkat seluler tipis berlayar sentuh (touchscreen)
+                                        tanpa keyboard fisik utama.</li>
+                                    <li><strong>Desktop & All-in-One:</strong> Komputer stasioner yang dirancang untuk
+                                        diletakkan di satu tempat. Desktop memiliki casing tower terpisah dari monitor,
+                                        sedangkan <em>All-in-One</em> mengintegrasikan komponen mesin langsung ke dalam
+                                        casing layar.</li>
+                                    <li><strong>Server:</strong> Komputer berkapasitas tinggi yang menyediakan layanan,
+                                        menyimpan data, serta mengelola sumber daya jaringan bagi komputer lain
+                                        (client).</li>
+                                </ul>
+                            </li>
 
-        <li><strong>4. The Web, Internet, and Tools:</strong>
-            <ul>
-                <li><strong>Internet:</strong> Jaringan komputer global terbesar di dunia yang menghubungkan jutaan bisnis, pemerintah, lembaga pendidikan, dan individu.</li>
-                <li><strong>Web & Webpage:</strong> Layanan global di dalam internet yang berisi dokumen/halaman web interaktif.</li>
-                <li><strong>Browser:</strong> Perangkat lunak yang digunakan untuk mengakses dan menampilkan halaman web (contoh: Chrome, Edge, Safari).</li>
-                <li><strong>Search Engine:</strong> Alat atau perangkat lunak pencari untuk menemukan situs web, berita, gambar, peta, dan informasi spesifik berdasarkan kata kunci tertentu.</li>
-                <li><strong>Online Social Networks:</strong> Platform digital yang memungkinkan pengguna berbagi informasi, ide, materi media, dan berkomunikasi dengan orang lain secara online.</li>
-            </ul>
-        </li>
+                            <li><strong>2. Mobile and Game Devices (Perangkat Seluler & Game):</strong>
+                                <ul>
+                                    <li><strong>Smartphone:</strong> Telepon genggam pintar berfitur internet, kamera,
+                                        aplikasi, dan touch screen.</li>
+                                    <li><strong>Digital Camera:</strong> Perangkat untuk mengambil dan menyimpan foto
+                                        atau video secara digital.</li>
+                                    <li><strong>Portable & Digital Media Player:</strong> Perangkat portabel untuk
+                                        mendengarkan musik, menonton video, dan melihat foto digital.</li>
+                                    <li><strong>E-Book Reader:</strong> Perangkat genggam yang dirancang khusus untuk
+                                        membaca buku elektronik (digital).</li>
+                                    <li><strong>Wearable Device:</strong> Perangkat komputasi kecil yang dapat dikenakan
+                                        di tubuh (seperti smartwatch dan fitness tracker).</li>
+                                    <li><strong>Game Device:</strong> Konsol atau perangkat portabel yang dirancang
+                                        khusus untuk bermain video game interaktif.</li>
+                                </ul>
+                            </li>
 
-        <li><strong>5. Digital Security, Privacy, and Environment:</strong>
-            <ul>
-                <li><strong>Viruses & Malware:</strong> Program jahat yang dirancang untuk mengganggu, merusak, atau mengambil alih operasional komputer tanpa izin.</li>
-                <li><strong>Privacy:</strong> Tantangan menjaga kerahasiaan data pribadi dari pengumpulan dan penyalahgunaan pihak tak bertanggung jawab di internet.</li>
-                <li><strong>Health Concerns:</strong> Penggunaan teknologi berlebihan dapat menimbulkan gangguan kesehatan mental (kecanduan) dan fisik (seperti cedera mata atau postur tubuh).</li>
-                <li><strong>Green Computing (Isu Lingkungan):</strong> Upaya mengurangi konsumsi listrik dan limbah lingkungan akibat penggunaan teknologi.
-                    <ul>
-                        <li><em>Strategi Green Computing:</em> Daur ulang komponen bekas, menggunakan perangkat hemat energi, mengatur manufaktur ramah lingkungan, memperpanjang masa pakai komputer, dan mendonasikan atau membuang komputer lama dengan benar.</li>
-                    </ul>
-                </li>
-            </ul>
-        </li>
+                            <li><strong>3. Data and Information (Siklus Pengolahan Data):</strong>
+                                <ul>
+                                    <li><strong>Data:</strong> Kumpulan item mentah yang belum diproses, dapat berupa
+                                        teks, angka, gambar, audio, maupun video.</li>
+                                    <li><strong>Information (Informasi):</strong> Hasil dari data yang telah diolah
+                                        sehingga menyampaikan makna dan berguna bagi pengguna dalam mengambil keputusan.
+                                    </li>
+                                    <li><strong>Proses Pengolahan:</strong> Komputer bekerja dengan menerima data mentah
+                                        (<strong>Input</strong>), melakukan pemrosesan (<strong>Processing</strong>),
+                                        menghasilkan keluaran bermanfaat (<strong>Output</strong>), serta menyimpannya
+                                        (<strong>Storage</strong>) untuk penggunaan masa depan.</li>
+                                </ul>
+                            </li>
 
-        <li><strong>6. Programs and Apps (Sistem & Aplikasi):</strong>
-            <ul>
-                <li><strong>Software / Program:</strong> Serangkaian instruksi terstruktur yang memberi tahu komputer apa yang harus dilakukan dan bagaimana cara melakukannya.</li>
-                <li><strong>System Software:</strong> Perangkat lunak sistem yang mengelola dan mengontrol operasional hardware, terdiri dari <strong>Operating System (OS)</strong> (seperti Windows, macOS, Android) dan <strong>Tools/Utilities</strong>.</li>
-                <li><strong>Applications (Apps):</strong> Program yang dirancang khusus untuk membantu pengguna menyelesaikan tugas tertentu (seperti Microsoft Office, browser, game, dan editor foto).</li>
-            </ul>
-        </li>
+                            <li><strong>4. The Web, Internet, and Tools:</strong>
+                                <ul>
+                                    <li><strong>Internet:</strong> Jaringan komputer global terbesar di dunia yang
+                                        menghubungkan jutaan bisnis, pemerintah, lembaga pendidikan, dan individu.</li>
+                                    <li><strong>Web & Webpage:</strong> Layanan global di dalam internet yang berisi
+                                        dokumen/halaman web interaktif.</li>
+                                    <li><strong>Browser:</strong> Perangkat lunak yang digunakan untuk mengakses dan
+                                        menampilkan halaman web (contoh: Chrome, Edge, Safari).</li>
+                                    <li><strong>Search Engine:</strong> Alat atau perangkat lunak pencari untuk
+                                        menemukan situs web, berita, gambar, peta, dan informasi spesifik berdasarkan
+                                        kata kunci tertentu.</li>
+                                    <li><strong>Online Social Networks:</strong> Platform digital yang memungkinkan
+                                        pengguna berbagi informasi, ide, materi media, dan berkomunikasi dengan orang
+                                        lain secara online.</li>
+                                </ul>
+                            </li>
 
-        <li><strong>7. Communications and Networks:</strong>
-            <ul>
-                <li><strong>Communications Device:</strong> Perangkat keras yang berfungsi mentransfer data, instruksi, dan informasi antara komputer ke media transmisi (seperti modem dan router).</li>
-                <li><strong>Teknologi Nirkabel:</strong> Komunikasi data tanpa kabel menggunakan gelombang radio seperti <em>Wi-Fi, Bluetooth,</em> dan <em>Cellular Radio</em>.</li>
-                <li><strong>Network (Jaringan):</strong> Kumpulan komputer dan perangkat yang terhubung bersama (baik dengan kabel maupun nirkabel) untuk saling berbagi sumber daya, data, dan informasi.</li>
-            </ul>
-        </li>
+                            <li><strong>5. Digital Security, Privacy, and Environment:</strong>
+                                <ul>
+                                    <li><strong>Viruses & Malware:</strong> Program jahat yang dirancang untuk
+                                        mengganggu, merusak, atau mengambil alih operasional komputer tanpa izin.</li>
+                                    <li><strong>Privacy:</strong> Tantangan menjaga kerahasiaan data pribadi dari
+                                        pengumpulan dan penyalahgunaan pihak tak bertanggung jawab di internet.</li>
+                                    <li><strong>Health Concerns:</strong> Penggunaan teknologi berlebihan dapat
+                                        menimbulkan gangguan kesehatan mental (kecanduan) dan fisik (seperti cedera mata
+                                        atau postur tubuh).</li>
+                                    <li><strong>Green Computing (Isu Lingkungan):</strong> Upaya mengurangi konsumsi
+                                        listrik dan limbah lingkungan akibat penggunaan teknologi.
+                                        <ul>
+                                            <li><em>Strategi Green Computing:</em> Daur ulang komponen bekas,
+                                                menggunakan perangkat hemat energi, mengatur manufaktur ramah
+                                                lingkungan, memperpanjang masa pakai komputer, dan mendonasikan atau
+                                                membuang komputer lama dengan benar.</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
 
-        <li><strong>8. Technology Uses in Society (Penerapan Teknologi):</strong>
-            <ul>
-                <li>Penggunaan teknologi informasi telah mencakup berbagai bidang utama masyarakat, yaitu: <strong>Education (Pendidikan), Government (Pemerintahan), Finance (Keuangan), Retail (Perdagangan), Entertainment (Hiburan), Health Care (Kesehatan), Science (Sains), Travel (Perjalanan), Publishing (Penerbitan),</strong> dan <strong>Manufacturing (Manufaktur)</strong>.</li>
-            </ul>
-        </li>
-    </ul>
-</div>
- </article>
-        
-    <!-- Tombol Materi 2 -->
-<article class="archive-item" data-category="module">
-<button type="button" class="materi-btn archive-toggle" aria-controls="materi2" aria-expanded="false" onclick="toggleMateri('materi2')">
-    <span class="archive-toggle-copy">
-        <span class="archive-card-badge">MODUL 02</span>
-        <span class="archive-card-title">Connecting and Communicating Online: The Internet, Websites, and Media</span>
-    </span>
-    <span class="archive-chevron" aria-hidden="true">⌄</span>
-</button>
+                            <li><strong>6. Programs and Apps (Sistem & Aplikasi):</strong>
+                                <ul>
+                                    <li><strong>Software / Program:</strong> Serangkaian instruksi terstruktur yang
+                                        memberi tahu komputer apa yang harus dilakukan dan bagaimana cara melakukannya.
+                                    </li>
+                                    <li><strong>System Software:</strong> Perangkat lunak sistem yang mengelola dan
+                                        mengontrol operasional hardware, terdiri dari <strong>Operating System
+                                            (OS)</strong> (seperti Windows, macOS, Android) dan
+                                        <strong>Tools/Utilities</strong>.
+                                    </li>
+                                    <li><strong>Applications (Apps):</strong> Program yang dirancang khusus untuk
+                                        membantu pengguna menyelesaikan tugas tertentu (seperti Microsoft Office,
+                                        browser, game, dan editor foto).</li>
+                                </ul>
+                            </li>
 
-<!-- Konten Rangkuman Materi 2 -->
-<div id="materi2" class="content-box" hidden>
-    <h3>Modul 02 - Connecting and Communicating Online: The Internet, Websites, and Media</h3>
-    <ul>
-        <li><strong>1. Internet:</strong>
-            <ul>
-                <li>Internet adalah jaringan global yang menghubungkan jutaan bisnis, instansi pemerintah, institusi pendidikan, dan individu di seluruh dunia[cite: 31].</li>
-                <li>Berawal dari proyek <strong>ARPANET</strong> pada September 1969 dengan dua tujuan utama: memungkinkan ilmuwan berbagi informasi lintas lokasi fisik dan memastikan jaringan tetap berfungsi meskipun sebagian sistem rusak akibat bencana[cite: 31].</li>
-            </ul>
-        </li>
-        
-        <li><strong>2. Connecting to the Internet (Koneksi Internet):</strong>
-            <ul>
-                <li><strong>Koneksi Kabel (Wired):</strong> Perangkat terhubung secara fisik menggunakan kabel atau kawat ke perangkat komunikasi[cite: 31].</li>
-                <li><strong>Koneksi Nirkabel (Wireless):</strong> Perangkat tanpa kabel fisik dapat terhubung menggunakan modem nirkabel (seperti modem USB) atau teknologi Wi-Fi dan seluler[cite: 31, 32].</li>
-            </ul>
-        </li>
+                            <li><strong>7. Communications and Networks:</strong>
+                                <ul>
+                                    <li><strong>Communications Device:</strong> Perangkat keras yang berfungsi
+                                        mentransfer data, instruksi, dan informasi antara komputer ke media transmisi
+                                        (seperti modem dan router).</li>
+                                    <li><strong>Teknologi Nirkabel:</strong> Komunikasi data tanpa kabel menggunakan
+                                        gelombang radio seperti <em>Wi-Fi, Bluetooth,</em> dan <em>Cellular Radio</em>.
+                                    </li>
+                                    <li><strong>Network (Jaringan):</strong> Kumpulan komputer dan perangkat yang
+                                        terhubung bersama (baik dengan kabel maupun nirkabel) untuk saling berbagi
+                                        sumber daya, data, dan informasi.</li>
+                                </ul>
+                            </li>
 
-        <li><strong>3. The World Wide Web (WWW):</strong>
-            <ul>
-                <li><strong>World Wide Web (Web):</strong> Kumpulan dokumen elektronik global yang terdiri dari halaman web (*webpage*) dan situs web (*website*)[cite: 32].</li>
-                <li><strong>Web Server:</strong> Komputer yang bertugas menyimpan dan mengirimkan halaman web yang diminta ke perangkat pengguna[cite: 32].</li>
-                <li><strong>Browser & Homepage:</strong> *Browser* adalah aplikasi untuk mengakses dan melihat halaman web (contoh: Chrome, Firefox, Safari, Edge)[cite: 32], sedangkan *homepage* adalah halaman utama yang pertama kali muncul saat sebuah situs web diakses[cite: 32].</li>
-                <li><strong>Web App & Cloud Storage:</strong> Aplikasi web diakses melalui browser yang datanya disimpan di server pusat, dikenal sebagai penyimpanan awan (*cloud storage*)[cite: 32].</li>
-            </ul>
-        </li>
+                            <li><strong>8. Technology Uses in Society (Penerapan Teknologi):</strong>
+                                <ul>
+                                    <li>Penggunaan teknologi informasi telah mencakup berbagai bidang utama masyarakat,
+                                        yaitu: <strong>Education (Pendidikan), Government (Pemerintahan), Finance
+                                            (Keuangan), Retail (Perdagangan), Entertainment (Hiburan), Health Care
+                                            (Kesehatan), Science (Sains), Travel (Perjalanan), Publishing
+                                            (Penerbitan),</strong> dan <strong>Manufacturing (Manufaktur)</strong>.</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </article>
 
-        <li><strong>4. Types of Websites (Macam-macam Situs Web):</strong>
-            <ul>
-                <li><strong>Search Engine & Subject Directory:</strong> Mesin pencari untuk menemukan informasi web, sedangkan direktori subjek mengklasifikasikan halaman web ke dalam kategori terorganisir[cite: 33].</li>
-                <li>Berbagai jenis situs web meliputi: <em>Search Engine, Online Social Network, Informational and Research, Media Sharing, Bookmarking, News/Weather/Sports, Educational, Business/Governmental, Blogs, Wiki and Collaboration, Health and Fitness, Science, Banking and Finance, Mapping, Travel and Tourism,</em> serta <em>Retail and Auctions</em>[cite: 34].</li>
-            </ul>
-        </li>
+                <!-- Tombol Materi 2 -->
+                <article class="archive-item" data-category="module">
+                    <button type="button" class="materi-btn archive-toggle" aria-controls="materi2"
+                        aria-expanded="false" onclick="toggleMateri('materi2')">
+                        <span class="archive-toggle-copy">
+                            <span class="archive-card-badge">MODUL 02</span>
+                            <span class="archive-card-title">Connecting and Communicating Online: The Internet,
+                                Websites, and Media</span>
+                        </span>
+                        <span class="archive-chevron" aria-hidden="true">⌄</span>
+                    </button>
 
-        <li><strong>5. Digital Media On The Web:</strong>
-            <ul>
-                <li><strong>Multimedia:</strong> Aplikasi yang menggabungkan teks dengan berbagai format media digital, yaitu:
-                    <ul>
-                        <li><strong>Graphics:</strong> Tampilan visual digital.</li>
-                        <li><strong>Animation:</strong> Efek gerak pada gambar atau teks.</li>
-                        <li><strong>Audio:</strong> Suara, musik, atau rekaman digital.</li>
-                        <li><strong>Video:</strong> Rangkaian frame visual bergerak.</li>
-                        <li><strong>Virtual Reality (VR):</strong> Simulasi lingkungan tiga dimensi interaktif komputer.</li>
-                    </ul>
-                </li>
-            </ul>
-        </li>
+                    <!-- Konten Rangkuman Materi 2 -->
+                    <div id="materi2" class="content-box" hidden>
+                        <h3>Modul 02 - Connecting and Communicating Online: The Internet, Websites, and Media</h3>
+                        <ul>
+                            <li><strong>1. Internet:</strong>
+                                <ul>
+                                    <li>Internet adalah jaringan global yang menghubungkan jutaan bisnis, instansi
+                                        pemerintah, institusi pendidikan, dan individu di seluruh dunia[cite: 31].</li>
+                                    <li>Berawal dari proyek <strong>ARPANET</strong> pada September 1969 dengan dua
+                                        tujuan utama: memungkinkan ilmuwan berbagi informasi lintas lokasi fisik dan
+                                        memastikan jaringan tetap berfungsi meskipun sebagian sistem rusak akibat
+                                        bencana[cite: 31].</li>
+                                </ul>
+                            </li>
 
-        <li><strong>6. Other Internet Services (Layanan Internet Lainnya):</strong>
-            <ul>
-                <li><strong>Email & Email List:</strong> Transmisi pesan dan file digital[cite: 35]; email list digunakan untuk distribusi pesan massal ke banyak alamat sekaligus[cite: 35].</li>
-                <li><strong>Instant Messaging & Chat:</strong> Layanan komunikasi waktu nyata (*real-time*) untuk bertukar pesan teks, file, atau bergabung dalam *chat room*[cite: 35].</li>
-                <li><strong>Online Discussion:</strong> Area diskusi terstruktur berbasis teks mengenai topik-topik tertentu[cite: 35].</li>
-                <li><strong>VoIP (Voice over IP):</strong> Teknologi yang memungkinkan pengguna melakukan percakapan suara melalui koneksi internet[cite: 36].</li>
-                <li><strong>FTP (File Transfer Protocol):</strong> Standar internet untuk proses *upload* (unggah) dan *download* (unduh) file antar komputer melalui *FTP Server*[cite: 36].</li>
-            </ul>
-        </li>
+                            <li><strong>2. Connecting to the Internet (Koneksi Internet):</strong>
+                                <ul>
+                                    <li><strong>Koneksi Kabel (Wired):</strong> Perangkat terhubung secara fisik
+                                        menggunakan kabel atau kawat ke perangkat komunikasi[cite: 31].</li>
+                                    <li><strong>Koneksi Nirkabel (Wireless):</strong> Perangkat tanpa kabel fisik dapat
+                                        terhubung menggunakan modem nirkabel (seperti modem USB) atau teknologi Wi-Fi
+                                        dan seluler[cite: 31, 32].</li>
+                                </ul>
+                            </li>
 
-        <li><strong>7. Netiquette (Etika Komunikasi Online):</strong>
-            <ul>
-                <li>Aturan sopan santun dalam komunikasi digital berpedoman pada *Golden Rule*: Perlakukan orang lain sebagaimana kamu ingin diperlakukan[cite: 36].</li>
-                <li>Poin penting netiket: Berlaku sopan, hindari bahasa kasar atau *flame* (pesan menghina), jangan menggunakan huruf kapital semua karena setara dengan BERTERIAK (*SHOUTING*), gunakan emotikon/akronim (seperti BTW, FYI, IMHO) untuk mengekspresikan nada, tandai *spoiler*, serta maklumi kesalahan orang lain[cite: 36].</li>
-            </ul>
-        </li>
-    </ul>
-</div>
- </article>
+                            <li><strong>3. The World Wide Web (WWW):</strong>
+                                <ul>
+                                    <li><strong>World Wide Web (Web):</strong> Kumpulan dokumen elektronik global yang
+                                        terdiri dari halaman web (*webpage*) dan situs web (*website*)[cite: 32].</li>
+                                    <li><strong>Web Server:</strong> Komputer yang bertugas menyimpan dan mengirimkan
+                                        halaman web yang diminta ke perangkat pengguna[cite: 32].</li>
+                                    <li><strong>Browser & Homepage:</strong> *Browser* adalah aplikasi untuk mengakses
+                                        dan melihat halaman web (contoh: Chrome, Firefox, Safari, Edge)[cite: 32],
+                                        sedangkan *homepage* adalah halaman utama yang pertama kali muncul saat sebuah
+                                        situs web diakses[cite: 32].</li>
+                                    <li><strong>Web App & Cloud Storage:</strong> Aplikasi web diakses melalui browser
+                                        yang datanya disimpan di server pusat, dikenal sebagai penyimpanan awan (*cloud
+                                        storage*)[cite: 32].</li>
+                                </ul>
+                            </li>
 
-    <!-- Tombol Materi 3 -->
-<article class="archive-item" data-category="module">
-<button type="button" class="materi-btn archive-toggle" aria-controls="materi3" aria-expanded="false" onclick="toggleMateri('materi3')">
-    <span class="archive-toggle-copy">
-        <span class="archive-card-badge">MODUL 03</span>
-        <span class="archive-card-title">Computers and Mobile Devices</span>
-    </span>
-    <span class="archive-chevron" aria-hidden="true">⌄</span>
-</button>
+                            <li><strong>4. Types of Websites (Macam-macam Situs Web):</strong>
+                                <ul>
+                                    <li><strong>Search Engine & Subject Directory:</strong> Mesin pencari untuk
+                                        menemukan informasi web, sedangkan direktori subjek mengklasifikasikan halaman
+                                        web ke dalam kategori terorganisir[cite: 33].</li>
+                                    <li>Berbagai jenis situs web meliputi: <em>Search Engine, Online Social Network,
+                                            Informational and Research, Media Sharing, Bookmarking, News/Weather/Sports,
+                                            Educational, Business/Governmental, Blogs, Wiki and Collaboration, Health
+                                            and Fitness, Science, Banking and Finance, Mapping, Travel and Tourism,</em>
+                                        serta <em>Retail and Auctions</em>[cite: 34].</li>
+                                </ul>
+                            </li>
 
-<!-- Konten Rangkuman Materi 3 -->
-<div id="materi3" class="content-box" hidden>
-    <h3>Modul 03 - Computers and Mobile Devices</h3>
-    <ul>
-        <li><strong>1. Computer and Mobile Devices (Pengantar):</strong> Membahas berbagai jenis perangkat komputasi modern yang digunakan dalam kehidupan sehari-hari, mulai dari komputer pribadi, server, perangkat seluler, perangkat game, hingga komputer tertanam (*embedded computers*)[cite: 39, 40].</li>
-        
-        <li><strong>2. Mobile Computers and Desktops:</strong>
-            <ul>
-                <li><strong>Mobile Computer:</strong> Komputer pribadi portabel yang dirancang agar mudah dibawa berpindah tempat oleh pengguna[cite: 40].</li>
-                <li><strong>Personal Computer (PC):</strong> Komputer bergerak atau desktop mandiri yang mampu melakukan aktivitas *input, processing, output,* dan *storage* secara mandiri serta dirancang untuk digunakan oleh satu orang dalam satu waktu[cite: 40].</li>
-            </ul>
-        </li>
+                            <li><strong>5. Digital Media On The Web:</strong>
+                                <ul>
+                                    <li><strong>Multimedia:</strong> Aplikasi yang menggabungkan teks dengan berbagai
+                                        format media digital, yaitu:
+                                        <ul>
+                                            <li><strong>Graphics:</strong> Tampilan visual digital.</li>
+                                            <li><strong>Animation:</strong> Efek gerak pada gambar atau teks.</li>
+                                            <li><strong>Audio:</strong> Suara, musik, atau rekaman digital.</li>
+                                            <li><strong>Video:</strong> Rangkaian frame visual bergerak.</li>
+                                            <li><strong>Virtual Reality (VR):</strong> Simulasi lingkungan tiga dimensi
+                                                interaktif komputer.</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
 
-        <li><strong>3. Servers:</strong>
-            <ul>
-                <li>Server adalah komputer yang didedikasikan untuk menyediakan satu atau beberapa layanan kepada komputer atau perangkat lain di dalam jaringan[cite: 40].</li>
-                <li><strong>Virtualisasi:</strong> Praktik berbagi atau menggabungkan sumber daya komputasi. *Server virtualization* menggunakan perangkat lunak agar satu server fisik dapat meniru kemampuan beberapa server virtual[cite: 40].</li>
-                <li><strong>Server Farm:</strong> Jaringan yang terdiri dari banyak server dalam satu lokasi fisik[cite: 40].</li>
-                <li>Jenis server khusus (*Dedicated Servers*) meliputi: *Application server, Backup server, Database server, Domain name server (DNS), File server, FTP server, Game server, Home server, List server, Mail server, Network server, Print server,* dan *Web server*[cite: 41].</li>
-            </ul>
-        </li>
+                            <li><strong>6. Other Internet Services (Layanan Internet Lainnya):</strong>
+                                <ul>
+                                    <li><strong>Email & Email List:</strong> Transmisi pesan dan file digital[cite: 35];
+                                        email list digunakan untuk distribusi pesan massal ke banyak alamat
+                                        sekaligus[cite: 35].</li>
+                                    <li><strong>Instant Messaging & Chat:</strong> Layanan komunikasi waktu nyata
+                                        (*real-time*) untuk bertukar pesan teks, file, atau bergabung dalam *chat
+                                        room*[cite: 35].</li>
+                                    <li><strong>Online Discussion:</strong> Area diskusi terstruktur berbasis teks
+                                        mengenai topik-topik tertentu[cite: 35].</li>
+                                    <li><strong>VoIP (Voice over IP):</strong> Teknologi yang memungkinkan pengguna
+                                        melakukan percakapan suara melalui koneksi internet[cite: 36].</li>
+                                    <li><strong>FTP (File Transfer Protocol):</strong> Standar internet untuk proses
+                                        *upload* (unggah) dan *download* (unduh) file antar komputer melalui *FTP
+                                        Server*[cite: 36].</li>
+                                </ul>
+                            </li>
 
-        <li><strong>4. Terminals:</strong>
-            <ul>
-                <li>Terminal adalah komputer dengan kekuatan pemrosesan terbatas yang memungkinkan pengguna mengirim dan menerima data dari komputer host atau server[cite: 41].</li>
-                <li><strong>Thin Client:</strong> Terminal yang menyerupai desktop namun memiliki keterbatasan komponen dan kemampuan[cite: 41].</li>
-                <li><strong>ATM (Automated Teller Machine):</strong> Terminal perbankan swalayan yang terhubung ke komputer host via jaringan[cite: 41].</li>
-                <li><strong>Kios Swalayan:</strong> Terminal mandiri yang biasanya dilengkapi layar sentuh (*touchscreen*) untuk interaksi pengguna[cite: 41].</li>
-            </ul>
-        </li>
+                            <li><strong>7. Netiquette (Etika Komunikasi Online):</strong>
+                                <ul>
+                                    <li>Aturan sopan santun dalam komunikasi digital berpedoman pada *Golden Rule*:
+                                        Perlakukan orang lain sebagaimana kamu ingin diperlakukan[cite: 36].</li>
+                                    <li>Poin penting netiket: Berlaku sopan, hindari bahasa kasar atau *flame* (pesan
+                                        menghina), jangan menggunakan huruf kapital semua karena setara dengan BERTERIAK
+                                        (*SHOUTING*), gunakan emotikon/akronim (seperti BTW, FYI, IMHO) untuk
+                                        mengekspresikan nada, tandai *spoiler*, serta maklumi kesalahan orang lain[cite:
+                                        36].</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </article>
 
-        <li><strong>5. Supercomputers:</strong>
-            <ul>
-                <li>Superkomputer adalah jenis komputer yang paling cepat, paling kuat, sekaligus paling mahal[cite: 42].</li>
-                <li>Mampu memproses banyak triliunan instruksi dalam waktu hanya satu detik[cite: 42].</li>
-            </ul>
-        </li>
+                <!-- Tombol Materi 3 -->
+                <article class="archive-item" data-category="module">
+                    <button type="button" class="materi-btn archive-toggle" aria-controls="materi3"
+                        aria-expanded="false" onclick="toggleMateri('materi3')">
+                        <span class="archive-toggle-copy">
+                            <span class="archive-card-badge">MODUL 03</span>
+                            <span class="archive-card-title">Computers and Mobile Devices</span>
+                        </span>
+                        <span class="archive-chevron" aria-hidden="true">⌄</span>
+                    </button>
 
-        <li><strong>6. Cloud Computing (Komputasi Awan):</strong>
-            <ul>
-                <li>Mengacu pada lingkungan yang menyediakan sumber daya dan layanan komputasi (seperti penyimpanan, aplikasi, server, backup, dan database) yang dapat diakses melalui internet[cite: 42].</li>
-            </ul>
-        </li>
+                    <!-- Konten Rangkuman Materi 3 -->
+                    <div id="materi3" class="content-box" hidden>
+                        <h3>Modul 03 - Computers and Mobile Devices</h3>
+                        <ul>
+                            <li><strong>1. Computer and Mobile Devices (Pengantar):</strong> Membahas berbagai jenis
+                                perangkat komputasi modern yang digunakan dalam kehidupan sehari-hari, mulai dari
+                                komputer pribadi, server, perangkat seluler, perangkat game, hingga komputer tertanam
+                                (*embedded computers*)[cite: 39, 40].</li>
 
-        <li><strong>7. Mobile Devices:</strong>
-            <ul>
-                <li>Perangkat seluler dilengkapi berbagai metode input teks seperti *on-screen keyboard, swipe keyboard app, mini keyboard, keypad, slide out keyboard, portable keyboard, virtual keyboard,* hingga teknologi *speech to text*[cite: 43].</li>
-            </ul>
-        </li>
+                            <li><strong>2. Mobile Computers and Desktops:</strong>
+                                <ul>
+                                    <li><strong>Mobile Computer:</strong> Komputer pribadi portabel yang dirancang agar
+                                        mudah dibawa berpindah tempat oleh pengguna[cite: 40].</li>
+                                    <li><strong>Personal Computer (PC):</strong> Komputer bergerak atau desktop mandiri
+                                        yang mampu melakukan aktivitas *input, processing, output,* dan *storage* secara
+                                        mandiri serta dirancang untuk digunakan oleh satu orang dalam satu waktu[cite:
+                                        40].</li>
+                                </ul>
+                            </li>
 
-        <li><strong>8. Game Devices:</strong>
-                <ul>
-                <li><strong>Konsol Game:</strong> Perangkat komputasi seluler yang dirancang khusus untuk permainan video tunggal atau *multiplayer*[cite: 44].</li>
-                <li><strong>Perangkat Game Genggam (*Handheld*):</strong> Perangkat seluler kecil yang menyatukan layar, speaker, kontrol, dan konsol dalam satu unit[cite: 44].</li>
-                <li><strong>Pengontrol Game:</strong> Meliputi *gamepad, joystick and wheels, dance pads,* hingga pengontrol berbasis sensor gerak (*motion-sensing controllers* dan *balance board*)[cite: 43, 44].</li>
-            </ul>
-        </li>
+                            <li><strong>3. Servers:</strong>
+                                <ul>
+                                    <li>Server adalah komputer yang didedikasikan untuk menyediakan satu atau beberapa
+                                        layanan kepada komputer atau perangkat lain di dalam jaringan[cite: 40].</li>
+                                    <li><strong>Virtualisasi:</strong> Praktik berbagi atau menggabungkan sumber daya
+                                        komputasi. *Server virtualization* menggunakan perangkat lunak agar satu server
+                                        fisik dapat meniru kemampuan beberapa server virtual[cite: 40].</li>
+                                    <li><strong>Server Farm:</strong> Jaringan yang terdiri dari banyak server dalam
+                                        satu lokasi fisik[cite: 40].</li>
+                                    <li>Jenis server khusus (*Dedicated Servers*) meliputi: *Application server, Backup
+                                        server, Database server, Domain name server (DNS), File server, FTP server, Game
+                                        server, Home server, List server, Mail server, Network server, Print server,*
+                                        dan *Web server*[cite: 41].</li>
+                                </ul>
+                            </li>
 
-        <li><strong>9. Embedded Computers (Komputer Tersemat):</strong>
-            <ul>
-                <li>Komputer tujuan khusus yang berfungsi sebagai komponen internal di dalam produk yang lebih besar[cite: 44].</li>
-                <li>Contoh penerapannya meliputi: elektronik konsumen, perangkat otomatisasi rumah, mobil, penerima GPS, pemutar DVD/MP3, *router nirkabel*, *set-top boxes*, konsol game, mesin fotokopi, *microwave*, hingga robot industri[cite: 44].</li>
-            </ul>
-        </li>
+                            <li><strong>4. Terminals:</strong>
+                                <ul>
+                                    <li>Terminal adalah komputer dengan kekuatan pemrosesan terbatas yang memungkinkan
+                                        pengguna mengirim dan menerima data dari komputer host atau server[cite: 41].
+                                    </li>
+                                    <li><strong>Thin Client:</strong> Terminal yang menyerupai desktop namun memiliki
+                                        keterbatasan komponen dan kemampuan[cite: 41].</li>
+                                    <li><strong>ATM (Automated Teller Machine):</strong> Terminal perbankan swalayan
+                                        yang terhubung ke komputer host via jaringan[cite: 41].</li>
+                                    <li><strong>Kios Swalayan:</strong> Terminal mandiri yang biasanya dilengkapi layar
+                                        sentuh (*touchscreen*) untuk interaksi pengguna[cite: 41].</li>
+                                </ul>
+                            </li>
 
-        <li><strong>10. Ports and Connections:</strong>
-            <ul>
-                <li><strong>Port:</strong> Titik fisik atau nirkabel tempat perangkat periferal terhubung dan berkomunikasi dengan komputer/perangkat seluler untuk mengirim serta menerima data[cite: 44].</li>
-                <li>Berbagai jenis port populer meliputi: *DisplayPort, DVI, HDMI, Headphones, Lightning, Microphone, Micro USB, Mini USB, Mini HDMI, Network (Ethernet), Speaker, Thunderbolt, USB (Type A & B), VGA,* dan *Mini DisplayPort*[cite: 45].</li>
-            </ul>
-        </li>
+                            <li><strong>5. Supercomputers:</strong>
+                                <ul>
+                                    <li>Superkomputer adalah jenis komputer yang paling cepat, paling kuat, sekaligus
+                                        paling mahal[cite: 42].</li>
+                                    <li>Mampu memproses banyak triliunan instruksi dalam waktu hanya satu detik[cite:
+                                        42].</li>
+                                </ul>
+                            </li>
 
-        <li><strong>11. Protecting Hardware:</strong>
-            <ul>
-                <li>Langkah-langkah pengamanan untuk mengurangi risiko pencurian dan kerusakan perangkat meliputi: *Physical access controls, alarm systems, physical security devices, security/device-tracking apps,* verifikasi identitas (seperti *fingerprint reader*), serta keharusan menunjukkan identitas[cite: 45].</li>
-            </ul>
-        </li>
+                            <li><strong>6. Cloud Computing (Komputasi Awan):</strong>
+                                <ul>
+                                    <li>Mengacu pada lingkungan yang menyediakan sumber daya dan layanan komputasi
+                                        (seperti penyimpanan, aplikasi, server, backup, dan database) yang dapat diakses
+                                        melalui internet[cite: 42].</li>
+                                </ul>
+                            </li>
 
-        <li><strong>12. Health Concerns of Using Technology (Kesehatan & Ergonomi):</strong>
-            <ul>
-                <li><strong>RSI (Repetitive Strain Injury):</strong> Gangguan atau cedera pada otot, saraf, tendon, ligamen, dan persendian akibat gerakan berulang[cite: 46].</li>
-                <li><strong>CVS (Computer Vision Syndrome):</strong> Masalah kesehatan mata yang berkaitan dengan penggunaan layar teknologi[cite: 46].</li>
-                <li><strong>Ergonomi:</strong> Ilmu terapan untuk merancang lingkungan kerja yang nyaman, efisien, dan aman (misalnya posisi duduk siku membentuk sudut 90°, jarak pandang layar 18-28 inci, kursi stabil berkaki 4-5, serta posisi kaki rata di lantai)[cite: 46].</li>
-                <li><strong>Kecanduan Teknologi:</strong> Kondisi ketika penggunaan teknologi menyita seluruh waktu dan kehidupan sosial seseorang[cite: 46].</li>
-            </ul>
-        </li>
-    </ul>
-</div>
- </article>
+                            <li><strong>7. Mobile Devices:</strong>
+                                <ul>
+                                    <li>Perangkat seluler dilengkapi berbagai metode input teks seperti *on-screen
+                                        keyboard, swipe keyboard app, mini keyboard, keypad, slide out keyboard,
+                                        portable keyboard, virtual keyboard,* hingga teknologi *speech to text*[cite:
+                                        43].</li>
+                                </ul>
+                            </li>
 
-    <!-- Tombol Materi 4 -->
-<article class="archive-item" data-category="module">
-<button type="button" class="materi-btn archive-toggle" aria-controls="materi4" aria-expanded="false" onclick="toggleMateri('materi4')">
-    <span class="archive-toggle-copy">
-        <span class="archive-card-badge">MODUL 04</span>
-        <span class="archive-card-title">Programs and Apps</span>
-    </span>
-    <span class="archive-chevron" aria-hidden="true">⌄</span>
-</button>
+                            <li><strong>8. Game Devices:</strong>
+                                <ul>
+                                    <li><strong>Konsol Game:</strong> Perangkat komputasi seluler yang dirancang khusus
+                                        untuk permainan video tunggal atau *multiplayer*[cite: 44].</li>
+                                    <li><strong>Perangkat Game Genggam (*Handheld*):</strong> Perangkat seluler kecil
+                                        yang menyatukan layar, speaker, kontrol, dan konsol dalam satu unit[cite: 44].
+                                    </li>
+                                    <li><strong>Pengontrol Game:</strong> Meliputi *gamepad, joystick and wheels, dance
+                                        pads,* hingga pengontrol berbasis sensor gerak (*motion-sensing controllers* dan
+                                        *balance board*)[cite: 43, 44].</li>
+                                </ul>
+                            </li>
 
-<!-- Konten Rangkuman Materi 4 -->
-<div id="materi4" class="content-box" hidden>
-    <h3>Modul 04 - Programs and Apps</h3>
-    <ul>
-        <li><strong>1. Programs and Apps (Pengantar Perangkat Lunak):</strong>
-            <ul>
-                <li><strong>Program / Software:</strong> Serangkaian instruksi terkait yang disusun untuk tujuan bersama guna memberi tahu komputer mengenai tugas apa yang harus dilakukan dan cara melakukannya[cite: 50].</li>
-                <li><strong>App / Aplikasi:</strong> Perangkat lunak aplikasi yang dirancang untuk membuat pengguna lebih produktif dan/atau membantu menyelesaikan tugas-tugas pribadi[cite: 50].</li>
-                <li><strong>Sistem Operasi (OS):</strong> Seperangkat program yang mengkoordinasikan seluruh aktivitas di antara perangkat keras komputer atau perangkat seluler[cite: 50].</li>
-                <li><strong>Bentuk Distribusi Perangkat Lunak:</strong> <em>Retail, Custom, Web app, Mobile app, Mobile web app, Shareware, Freeware, Open source,</em> dan <em>Domain public</em>[cite: 50].</li>
-            </ul>
-        </li>
+                            <li><strong>9. Embedded Computers (Komputer Tersemat):</strong>
+                                <ul>
+                                    <li>Komputer tujuan khusus yang berfungsi sebagai komponen internal di dalam produk
+                                        yang lebih besar[cite: 44].</li>
+                                    <li>Contoh penerapannya meliputi: elektronik konsumen, perangkat otomatisasi rumah,
+                                        mobil, penerima GPS, pemutar DVD/MP3, *router nirkabel*, *set-top boxes*, konsol
+                                        game, mesin fotokopi, *microwave*, hingga robot industri[cite: 44].</li>
+                                </ul>
+                            </li>
 
-        <li><strong>2. Productivity Applications (Aplikasi Produktivitas):</strong>
-            <ul>
-                <li>Membantu pengguna menjadi lebih efektif dan efisien dalam melakukan aktivitas sehari-hari di tempat kerja, sekolah, maupun rumah[cite: 51].</li>
-                <li>Jenis-jenis aplikasi produktivitas meliputi:
-                    <ul>
-                        <li><strong>Word processing:</strong> Pengolahan kata untuk dokumen teks.</li>
-                        <li><strong>Presentation:</strong> Pembuatan media presentasi visual.</li>
-                        <li><strong>Spreadsheet:</strong> Pengolahan data angka, tabel, dan rumus matematis.</li>
-                        <li><strong>Database:</strong> Pengelolaan kumpulan data terstruktur.</li>
-                        <li><strong>Note taking:</strong> Pencatatan digital.</li>
-                        <li><strong>Calendar and contact management:</strong> Manajemen jadwal dan kontak.</li>
-                        <li><strong>Project management:</strong> Pengelolaan dan penjadwalan proyek.</li>
-                        <li><strong>Accounting & Personal finance:</strong> Pengelolaan keuangan bisnis maupun pribadi.</li>
-                        <li><strong>Legal & Tax preparation:</strong> Dokumen hukum dan persiapan perhitungan pajak.</li>
-                        <li><strong>Document management & Enterprise computing:</strong> Pengelolaan dokumen skala besar untuk kebutuhan perusahaan[cite: 51].</li>
-                    </ul>
-                </li>
-            </ul>
-        </li>
+                            <li><strong>10. Ports and Connections:</strong>
+                                <ul>
+                                    <li><strong>Port:</strong> Titik fisik atau nirkabel tempat perangkat periferal
+                                        terhubung dan berkomunikasi dengan komputer/perangkat seluler untuk mengirim
+                                        serta menerima data[cite: 44].</li>
+                                    <li>Berbagai jenis port populer meliputi: *DisplayPort, DVI, HDMI, Headphones,
+                                        Lightning, Microphone, Micro USB, Mini USB, Mini HDMI, Network (Ethernet),
+                                        Speaker, Thunderbolt, USB (Type A & B), VGA,* dan *Mini DisplayPort*[cite: 45].
+                                    </li>
+                                </ul>
+                            </li>
 
-        <li><strong>3. Graphics and Media Applications:</strong>
-            <ul>
-                <li>Perangkat lunak yang berfokus pada pengolahan visual, audio, dan multimedia, meliputi:
-                    <ul>
-                        <li><strong>Computer-aided design (CAD) software:</strong> Perangkat lunak desain teknik/arsitektur[cite: 52].</li>
-                        <li><strong>Desktop publishing software:</strong> Tata letak halaman cetak/publikasi[cite: 52].</li>
-                        <li><strong>Paint/Image editing software:</strong> Pembuatan dan pengeditan gambar digital[cite: 52].</li>
-                        <li><strong>Photo editing and photo management software:</strong> Pengeditan dan pengelolaan galeri foto[cite: 52].</li>
-                        <li><strong>Video and audio editing software:</strong> Penyuntingan berkas suara dan video[cite: 52].</li>
-                        <li>Penciptaan multimedia/situs web, pemutar media, serta pembakaran disk (*disc burning*)[cite: 48].</li>
-                    </ul>
-                </li>
-            </ul>
-        </li>
+                            <li><strong>11. Protecting Hardware:</strong>
+                                <ul>
+                                    <li>Langkah-langkah pengamanan untuk mengurangi risiko pencurian dan kerusakan
+                                        perangkat meliputi: *Physical access controls, alarm systems, physical security
+                                        devices, security/device-tracking apps,* verifikasi identitas (seperti
+                                        *fingerprint reader*), serta keharusan menunjukkan identitas[cite: 45].</li>
+                                </ul>
+                            </li>
 
-        <li><strong>4. Personal Interests Applications (Aplikasi Minat Pribadi):</strong>
-            <ul>
-                <li>Aplikasi pendukung gaya hidup (*lifestyle*), kesehatan (*medical*), hiburan (*entertainment*), kenyamanan (*convenience*), dan pendidikan (*education*)[cite: 52].</li>
-            </ul>
-        </li>
+                            <li><strong>12. Health Concerns of Using Technology (Kesehatan & Ergonomi):</strong>
+                                <ul>
+                                    <li><strong>RSI (Repetitive Strain Injury):</strong> Gangguan atau cedera pada otot,
+                                        saraf, tendon, ligamen, dan persendian akibat gerakan berulang[cite: 46].</li>
+                                    <li><strong>CVS (Computer Vision Syndrome):</strong> Masalah kesehatan mata yang
+                                        berkaitan dengan penggunaan layar teknologi[cite: 46].</li>
+                                    <li><strong>Ergonomi:</strong> Ilmu terapan untuk merancang lingkungan kerja yang
+                                        nyaman, efisien, dan aman (misalnya posisi duduk siku membentuk sudut 90°, jarak
+                                        pandang layar 18-28 inci, kursi stabil berkaki 4-5, serta posisi kaki rata di
+                                        lantai)[cite: 46].</li>
+                                    <li><strong>Kecanduan Teknologi:</strong> Kondisi ketika penggunaan teknologi
+                                        menyita seluruh waktu dan kehidupan sosial seseorang[cite: 46].</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </article>
 
-        <li><strong>5. Communications Applications:</strong>
-            <ul>
-                <li>Perangkat lunak yang memfasilitasi komunikasi antar pengguna, meliputi: <em>Blog, Web Browsing, Chat, Online Discussion, Email, File Transfer, Internet Phone, Instant Messaging, Mobile Messaging, Video conference,</em> dan <em>Web Feeds</em>[cite: 52].</li>
-            </ul>
-        </li>
+                <!-- Tombol Materi 4 -->
+                <article class="archive-item" data-category="module">
+                    <button type="button" class="materi-btn archive-toggle" aria-controls="materi4"
+                        aria-expanded="false" onclick="toggleMateri('materi4')">
+                        <span class="archive-toggle-copy">
+                            <span class="archive-card-badge">MODUL 04</span>
+                            <span class="archive-card-title">Programs and Apps</span>
+                        </span>
+                        <span class="archive-chevron" aria-hidden="true">⌄</span>
+                    </button>
 
-        <li><strong>6. Security Tools (Alat Keamanan):</strong>
-            <ul>
-                <li><strong>Personal Firewall:</strong> Alat keamanan yang mendeteksi dan melindungi komputer beserta datanya dari akses atau gangguan tidak sah[cite: 52, 54].</li>
-                <li><strong>Antivirus:</strong> Melindungi komputer dari virus, worm, trojan, dan spyware dengan cara mengidentifikasi serta menghapusnya dari memori atau media penyimpanan[cite: 53].</li>
-                <li><strong>Tanda Infeksi Virus:</strong> Muncul pesan/gambar tak biasa, suara acak, memori cepat habis, file hilang/berubah ukuran secara misterius, file korup, properti sistem berubah, hingga komputer melambat drastis[cite: 53].</li>
-                <li><strong>Spyware & Adware Remover:</strong> Program untuk mendeteksi dan menghapus program pengumpul data tersembunyi (*spyware*) serta penampil iklan mengganggu (*adware*)[cite: 53, 54].</li>
-                <li>Alat keamanan tambahan lainnya: <em>Anti-spam programs, Web filtering software, Phishing filters,</em> serta <em>Pop-up and pop-under blockers</em>[cite: 54].</li>
-            </ul>
-        </li>
+                    <!-- Konten Rangkuman Materi 4 -->
+                    <div id="materi4" class="content-box" hidden>
+                        <h3>Modul 04 - Programs and Apps</h3>
+                        <ul>
+                            <li><strong>1. Programs and Apps (Pengantar Perangkat Lunak):</strong>
+                                <ul>
+                                    <li><strong>Program / Software:</strong> Serangkaian instruksi terkait yang disusun
+                                        untuk tujuan bersama guna memberi tahu komputer mengenai tugas apa yang harus
+                                        dilakukan dan cara melakukannya[cite: 50].</li>
+                                    <li><strong>App / Aplikasi:</strong> Perangkat lunak aplikasi yang dirancang untuk
+                                        membuat pengguna lebih produktif dan/atau membantu menyelesaikan tugas-tugas
+                                        pribadi[cite: 50].</li>
+                                    <li><strong>Sistem Operasi (OS):</strong> Seperangkat program yang mengkoordinasikan
+                                        seluruh aktivitas di antara perangkat keras komputer atau perangkat
+                                        seluler[cite: 50].</li>
+                                    <li><strong>Bentuk Distribusi Perangkat Lunak:</strong> <em>Retail, Custom, Web app,
+                                            Mobile app, Mobile web app, Shareware, Freeware, Open source,</em> dan
+                                        <em>Domain public</em>[cite: 50].
+                                    </li>
+                                </ul>
+                            </li>
 
-        <li><strong>7. File, Disk, and System Management Tools:</strong>
-            <ul>
-                <li>Berbagai utilitas sistem untuk mengoptimalkan kinerja perangkat, meliputi:
-                    <ul>
-                        <li><strong>File manager:</strong> Mengelola file dan folder[cite: 54].</li>
-                        <li><strong>Search tool:</strong> Pencarian data[cite: 54].</li>
-                        <li><strong>Image viewer:</strong> Menampilkan pratinjau gambar[cite: 54].</li>
-                        <li><strong>Uninstaller:</strong> Menghapus bersih aplikasi terinstal[cite: 54].</li>
-                        <li><strong>Disk cleanup & Disk defragmenter:</strong> Membersihkan sampah sistem dan merapikan fragmentasi data disk[cite: 54].</li>
-                        <li><strong>Screen saver:</strong> Pelindung layar aktif[cite: 54].</li>
-                        <li><strong>File compression:</strong> Memadatkan ukuran file[cite: 54].</li>
-                        <li><strong>PC maintenance tool:</strong> Perawatan rutin performa PC[cite: 54].</li>
-                        <li><strong>Back up and restore tool:</strong> Pencadangan dan pemulihan data[cite: 54].</li>
-                    </ul>
-                </li>
-            </ul>
-        </li>
-    </ul>
-</div>
- </article>
+                            <li><strong>2. Productivity Applications (Aplikasi Produktivitas):</strong>
+                                <ul>
+                                    <li>Membantu pengguna menjadi lebih efektif dan efisien dalam melakukan aktivitas
+                                        sehari-hari di tempat kerja, sekolah, maupun rumah[cite: 51].</li>
+                                    <li>Jenis-jenis aplikasi produktivitas meliputi:
+                                        <ul>
+                                            <li><strong>Word processing:</strong> Pengolahan kata untuk dokumen teks.
+                                            </li>
+                                            <li><strong>Presentation:</strong> Pembuatan media presentasi visual.</li>
+                                            <li><strong>Spreadsheet:</strong> Pengolahan data angka, tabel, dan rumus
+                                                matematis.</li>
+                                            <li><strong>Database:</strong> Pengelolaan kumpulan data terstruktur.</li>
+                                            <li><strong>Note taking:</strong> Pencatatan digital.</li>
+                                            <li><strong>Calendar and contact management:</strong> Manajemen jadwal dan
+                                                kontak.</li>
+                                            <li><strong>Project management:</strong> Pengelolaan dan penjadwalan proyek.
+                                            </li>
+                                            <li><strong>Accounting & Personal finance:</strong> Pengelolaan keuangan
+                                                bisnis maupun pribadi.</li>
+                                            <li><strong>Legal & Tax preparation:</strong> Dokumen hukum dan persiapan
+                                                perhitungan pajak.</li>
+                                            <li><strong>Document management & Enterprise computing:</strong> Pengelolaan
+                                                dokumen skala besar untuk kebutuhan perusahaan[cite: 51].</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
 
-    <!-- Tombol Materi 5 -->
-<article class="archive-item" data-category="module">
-<button type="button" class="materi-btn archive-toggle" aria-controls="materi5" aria-expanded="false" onclick="toggleMateri('materi5')">
-    <span class="archive-toggle-copy">
-        <span class="archive-card-badge">MODUL 05</span>
-        <span class="archive-card-title">Digital Security, Ethics, and Privacy</span>
-    </span>
-    <span class="archive-chevron" aria-hidden="true">⌄</span>
-</button>
+                            <li><strong>3. Graphics and Media Applications:</strong>
+                                <ul>
+                                    <li>Perangkat lunak yang berfokus pada pengolahan visual, audio, dan multimedia,
+                                        meliputi:
+                                        <ul>
+                                            <li><strong>Computer-aided design (CAD) software:</strong> Perangkat lunak
+                                                desain teknik/arsitektur[cite: 52].</li>
+                                            <li><strong>Desktop publishing software:</strong> Tata letak halaman
+                                                cetak/publikasi[cite: 52].</li>
+                                            <li><strong>Paint/Image editing software:</strong> Pembuatan dan pengeditan
+                                                gambar digital[cite: 52].</li>
+                                            <li><strong>Photo editing and photo management software:</strong> Pengeditan
+                                                dan pengelolaan galeri foto[cite: 52].</li>
+                                            <li><strong>Video and audio editing software:</strong> Penyuntingan berkas
+                                                suara dan video[cite: 52].</li>
+                                            <li>Penciptaan multimedia/situs web, pemutar media, serta pembakaran disk
+                                                (*disc burning*)[cite: 48].</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
 
-<!-- Konten Rangkuman Materi 5 -->
-<div id="materi5" class="content-box" hidden>
-    <h3>Modul 05 - Digital Security, Ethics, dan Privacy</h3>
-    <ul>
-        <li><strong>1. Risiko Keamanan Digital (Digital Security Risks):</strong>
-            <ul>
-                <li><strong>Pengertian:</strong> Kejadian atau tindakan yang dapat menyebabkan hilangnya atau kerusakan pada perangkat keras, perangkat lunak, data, informasi, atau kemampuan operasional komputer dan perangkat seluler[cite: 58]. Tindakan ilegal yang melibatkan komputer disebut kejahatan komputer, sedangkan *cybercrime* adalah tindakan ilegal berbasis online/internet[cite: 58].</li>
-                <li><strong>Jenis Pelaku / Ancaman Keamanan:</strong>
-                    <ul>
-                        <li><strong>Hacker:</strong> Seseorang dengan keahlian sistem komputer dan pemrograman[cite: 58, 59]. Dikelompokkan menjadi 5 jenis: <em>White Hat Hacker</em> (penguji sistem beretika/konsultan), <em>Black Hat Hacker</em> / <em>Cracker</em> (perusak sistem dan pencuri data), <em>Grey Hat Hacker</em> (memiliki standar etika ganda), <em>Script Kiddie</em> (pemula yang menggunakan *tools* buatan orang lain), dan <em>Hacktivist</em> (penyebar pesan politis/ideologi melalui *deface*)[cite: 59, 60].</li>
-                        <li><strong>Corporate Spies:</strong> Mata-mata perusahaan yang melakukan akses ilegal untuk mengetahui kelemahan rival bisnis[cite: 60].</li>
-                        <li><strong>Unethical Employee:</strong> Karyawan tidak beretika yang mencuri data perusahaan secara diam-diam untuk keuntungan pribadi atau balas dendam[cite: 60].</li>
-                        <li><strong>Cyberextortionist:</strong> Pihak yang mengancam individu atau organisasi lewat email dan meminta tebusan uang[cite: 61].</li>
-                        <li><strong>Cyberterrorist:</strong> Orang yang merusak komputer atau infrastruktur vital negara (seperti sistem penerbangan, pembangkit listrik, telekomunikasi) karena alasan politik[cite: 61].</li>
-                    </ul>
-                </li>
-            </ul>
-        </li>
+                            <li><strong>4. Personal Interests Applications (Aplikasi Minat Pribadi):</strong>
+                                <ul>
+                                    <li>Aplikasi pendukung gaya hidup (*lifestyle*), kesehatan (*medical*), hiburan
+                                        (*entertainment*), kenyamanan (*convenience*), dan pendidikan
+                                        (*education*)[cite: 52].</li>
+                                </ul>
+                            </li>
 
-        <li><strong>2. Serangan Internet dan Jaringan (Internet and Network Attacks):</strong>
-            <ul>
-                <li>Informasi yang dikirimkan melalui jaringan memiliki risiko keamanan yang lebih tinggi daripada data yang tersimpan lokal[cite: 61].</li>
-                <li><strong>Malware (Malicious Software):</strong> Program berbahaya yang beroperasi tanpa sepengetahuan pengguna untuk mengubah fungsi sistem[cite: 61]. Jenis-jenisnya meliputi:
-                    <ul>
-                        <li><strong>Virus:</strong> Program yang menggandakan diri dengan menyisipkan salinan ke program atau dokumen lain[cite: 61, 62].</li>
-                        <li><strong>Worm:</strong> Menggandakan diri secara terus-menerus melalui jaringan (LAN/WAN/Internet) tanpa campur tangan pengguna hingga menghabiskan ruang *hard disk*, memori, dan *bandwidth*[cite: 62].</li>
-                        <li><strong>Trojan Horse:</strong> Program penyamar yang mencuri informasi rahasia (seperti *password* dan data) serta memberikan hak akses kendali kepada pihak luar[cite: 62].</li>
-                        <li><strong>Rootkit:</strong> Aplikasi tersembunyi yang memberikan akses penuh tidak sah kepada penyerang atas komputer korban[cite: 62].</li>
-                        <li><strong>Spyware:</strong> Program yang diam-diam menghimpun informasi pengguna saat online dan mengirimkannya ke pihak tak bertanggung jawab[cite: 62].</li>
-                        <li><strong>Adware:</strong> Program yang otomatis menginstal diri dan menampilkan iklan *pop-up* mengganggu saat pengguna berselancar di internet[cite: 62].</li>
-                    </ul>
-                </li>
-                <li><strong>Serangan Jaringan Lainnya:</strong>
-                    <ul>
-                        <li><strong>Botnet:</strong> Sekelompok komputer/perangkat terkompromi yang dikenal sebagai *zombie* dan terhubung ke jaringan[cite: 63].</li>
-                        <li><strong>Serangan DoS (Denial of Service):</strong> Serangan penolakan layanan yang mengganggu akses internet suatu sistem[cite: 63].</li>
-                        <li><strong>Back Door:</strong> Program atau instruksi tersembunyi untuk memotong kontrol keamanan sistem[cite: 63].</li>
-                        <li><strong>Spoofing:</strong> Teknik menyamar agar transmisi jaringan atau internet tampak sah/akurat[cite: 63].</li>
-                    </ul>
-                </li>
-                <li><strong>Firewall:</strong> Perangkat keras dan/atau perangkat lunak yang berfungsi melindungi sumber daya jaringan dari gangguan luar[cite: 64].</li>
-            </ul>
-        </li>
+                            <li><strong>5. Communications Applications:</strong>
+                                <ul>
+                                    <li>Perangkat lunak yang memfasilitasi komunikasi antar pengguna, meliputi:
+                                        <em>Blog, Web Browsing, Chat, Online Discussion, Email, File Transfer, Internet
+                                            Phone, Instant Messaging, Mobile Messaging, Video conference,</em> dan
+                                        <em>Web Feeds</em>[cite: 52].
+                                    </li>
+                                </ul>
+                            </li>
 
-        <li><strong>3. Pencurian Perangkat Lunak (Software Theft):</strong>
-            <ul>
-                <li>Terjadi saat seseorang mencuri media perangkat lunak, sengaja menghapus program, mendaftarkan/mengaktifkan program secara ilegal, atau menyalin program tanpa izin[cite: 64].</li>
-                <li><strong>Aktivasi Produk (Product Activation):</strong> Proses verifikasi online atau via telepon menggunakan nomor identifikasi produk untuk memastikan software tidak diinstal melebihi batas lisensi[cite: 64].</li>
-                <li><strong>License Agreement:</strong> Ketentuan hukum hak penggunaan perangkat lunak (contoh lisensi *single-user* memperbolehkan instalasi di satu perangkat dan satu salinan cadangan, serta melarang instalasi di jaringan lab sekolah atau diperjualbelikan tanpa menghapus versi asal)[cite: 64, 65].</li>
-            </ul>
-        </li>
+                            <li><strong>6. Security Tools (Alat Keamanan):</strong>
+                                <ul>
+                                    <li><strong>Personal Firewall:</strong> Alat keamanan yang mendeteksi dan melindungi
+                                        komputer beserta datanya dari akses atau gangguan tidak sah[cite: 52, 54].</li>
+                                    <li><strong>Antivirus:</strong> Melindungi komputer dari virus, worm, trojan, dan
+                                        spyware dengan cara mengidentifikasi serta menghapusnya dari memori atau media
+                                        penyimpanan[cite: 53].</li>
+                                    <li><strong>Tanda Infeksi Virus:</strong> Muncul pesan/gambar tak biasa, suara acak,
+                                        memori cepat habis, file hilang/berubah ukuran secara misterius, file korup,
+                                        properti sistem berubah, hingga komputer melambat drastis[cite: 53].</li>
+                                    <li><strong>Spyware & Adware Remover:</strong> Program untuk mendeteksi dan
+                                        menghapus program pengumpul data tersembunyi (*spyware*) serta penampil iklan
+                                        mengganggu (*adware*)[cite: 53, 54].</li>
+                                    <li>Alat keamanan tambahan lainnya: <em>Anti-spam programs, Web filtering software,
+                                            Phishing filters,</em> serta <em>Pop-up and pop-under blockers</em>[cite:
+                                        54].</li>
+                                </ul>
+                            </li>
 
-        <li><strong>4. Etika Teknologi (Technology Ethics):</strong>
-            <ul>
-                <li>Pedoman moral yang mengatur penggunaan komputer, perangkat bergerak, dan sistem informasi[cite: 65].</li>
-                <li><strong>Kekayaan Intelektual (Intellectual Property):</strong> Karya unik dan orisinil (gagasan, seni, tulisan, logo) yang dilindungi oleh hak cipta (*copyrights*) dan strategi manajemen hak digital (*DRM / Digital Rights Management*) untuk mencegah penyebaran ilegal[cite: 65].</li>
-                <li><strong>Code of Conduct (Kode Etik):</strong> Pedoman tertulis organisasi/perusahaan yang menetapkan batasan perilaku etis dalam pemanfaatan teknologi (misalnya tidak menggunakan teknologi untuk mencuri, merugikan orang lain, melanggar hak cipta, atau mengintip file orang lain)[cite: 65, 66].</li>
-                <li><strong>Green Computing:</strong> Upaya mengurangi konsumsi listrik dan limbah lingkungan dengan menggunakan perangkat berstandar *ENERGY STAR*, mematikan perangkat saat tidak digunakan, serta mendaur ulang komponen dan kertas[cite: 66].</li>
-            </ul>
-        </li>
+                            <li><strong>7. File, Disk, and System Management Tools:</strong>
+                                <ul>
+                                    <li>Berbagai utilitas sistem untuk mengoptimalkan kinerja perangkat, meliputi:
+                                        <ul>
+                                            <li><strong>File manager:</strong> Mengelola file dan folder[cite: 54].</li>
+                                            <li><strong>Search tool:</strong> Pencarian data[cite: 54].</li>
+                                            <li><strong>Image viewer:</strong> Menampilkan pratinjau gambar[cite: 54].
+                                            </li>
+                                            <li><strong>Uninstaller:</strong> Menghapus bersih aplikasi terinstal[cite:
+                                                54].</li>
+                                            <li><strong>Disk cleanup & Disk defragmenter:</strong> Membersihkan sampah
+                                                sistem dan merapikan fragmentasi data disk[cite: 54].</li>
+                                            <li><strong>Screen saver:</strong> Pelindung layar aktif[cite: 54].</li>
+                                            <li><strong>File compression:</strong> Memadatkan ukuran file[cite: 54].
+                                            </li>
+                                            <li><strong>PC maintenance tool:</strong> Perawatan rutin performa PC[cite:
+                                                54].</li>
+                                            <li><strong>Back up and restore tool:</strong> Pencadangan dan pemulihan
+                                                data[cite: 54].</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </article>
 
-        <li><strong>5. Privasi (Information Privacy):</strong>
-            <ul>
-                <li>Hak individu atau perusahaan untuk membatasi pengumpulan, penggunaan, dan penyebaran informasi pribadi[cite: 66].</li>
-                <li><strong>Cookies:</strong> File teks kecil yang disimpan oleh server web di komputer pengguna untuk keperluan personalisasi, menyimpan *password*, membantu belanja online, dan menargetkan iklan[cite: 67].</li>
-                <li><strong>Ancaman Privasi Lainnya:</strong>
-                    <ul>
-                        <li><strong>Phishing:</strong> Penipuan pengiriman email palsu untuk mencuri data pribadi dan finansial pengguna[cite: 68].</li>
-                        <li><strong>Clickjacking:</strong> Objek yang dapat diklik di situs web ternyata menyembunyikan program jahat[cite: 68].</li>
-                        <li><strong>Social Engineering:</strong> Memanfaatkan sifat percaya atau kenaifan korban untuk mendapatkan akses dan informasi rahasia[cite: 68].</li>
-                        <li><strong>Employee Monitoring:</strong> Penggunaan perangkat teknologi atau kamera oleh perusahaan untuk memantau aktivitas kerja karyawan[cite: 68].</li>
-                        <li><strong>Content & Web Filtering:</strong> Proses penyaringan untuk membatasi akses ke situs web atau materi tertentu[cite: 68].</li>
-                    </ul>
-                </li>
-            </ul>
-        </li>
-    </ul>
-</div>
- </article>
-  
-<!-- Tombol Materi 6 -->
-<article class="archive-item" data-category="module">
-<button type="button" class="materi-btn archive-toggle" aria-controls="materi6" aria-expanded="false" onclick="toggleMateri('materi6')">
-    <span class="archive-toggle-copy">
-        <span class="archive-card-badge">MODUL 06</span>
-        <span class="archive-card-title">Komponen Komputer &amp; Representasi Data</span>
-    </span>
-    <span class="archive-chevron" aria-hidden="true">⌄</span>
-</button>
+                <!-- Tombol Materi 5 -->
+                <article class="archive-item" data-category="module">
+                    <button type="button" class="materi-btn archive-toggle" aria-controls="materi5"
+                        aria-expanded="false" onclick="toggleMateri('materi5')">
+                        <span class="archive-toggle-copy">
+                            <span class="archive-card-badge">MODUL 05</span>
+                            <span class="archive-card-title">Digital Security, Ethics, and Privacy</span>
+                        </span>
+                        <span class="archive-chevron" aria-hidden="true">⌄</span>
+                    </button>
 
-<!-- Konten Rangkuman Materi 6 -->
-<div id="materi6" class="content-box" hidden>
-    <h3>Modul 6 - Komponen Komputer dan Representasi Data</h3>
-    <ul>
-        <li><strong>1. Komponen Komputer dalam Casing:</strong>
-            <ul>
-                <li>Casing berisi perangkat elektronik komputer desktop, laptop, atau perangkat seluler dan berfungsi melindungi perangkat keras dari kerusakan fisik[cite: 3].</li>
-                <li><strong>Motherboard:</strong> Papan sirkuit utama tempat terintegrasinya komponen-komponen komputer lainnya seperti RAM, prosesor, slot ekspansi, serta baterai CMOS[cite: 3].</li>
-                <li><strong>Processor (Central Processing Unit / CPU):</strong> Menafsirkan dan melaksanakan instruksi dasar pengoperasian komputer[cite: 4]. Terbagi atas dua unit utama[cite: 4]:
-                    <ul>
-                        <li><em>Control Unit (Unit Kontrol):</em> Mengarahkan dan mengkoordinasikan sebagian besar operasi dalam sistem komputer[cite: 5]. Siklus mesinnya meliputi tahapan <strong>Fetch, Decode, Execute,</strong> dan <strong>Store</strong>[cite: 5].</li>
-                        <li><em>Arithmetic Logic Unit (ALU):</em> Melakukan empat operasi aritmatika dasar (penjumlahan/ADD, pengurangan/SUB, perkalian/MUL, pembagian/DIV) serta operasi perbandingan dan logika[cite: 5, 13].</li>
-                    </ul>
-                </li>
-                <li><strong>Fitur & Pendingin Prosesor:</strong> Memiliki *Multi-core processor* (chip dengan dua atau lebih inti terpisah)[cite: 4], *Register* (penyimpanan instruksi sementara)[cite: 5], serta *System Clock* (mengontrol waktu operasi komputer dengan kecepatan diukur dalam Gigahertz/GHz)[cite: 5]. Karena menghasilkan panas, prosesor membutuhkan komponen pendingin seperti *heat sink fan* atau *cooling pad*[cite: 5].</li>
-                <li><strong>Memory:</strong> Komponen elektronik penampung tiga kategori item dasar: sistem operasi/program, aplikasi, dan data yang sedang diproses[cite: 6]. Ukuran memori diukur dalam GB atau TB, di mana setiap lokasi memori memiliki alamat tersendiri[cite: 6]. Terbagi menjadi dua kategori[cite: 6, 7]:
-                    <ul>
-                        <li><em>Volatile Memory:</em> Bersifat sementara dan data hilang bila aliran listrik terputus[cite: 6]. Contoh utama adalah <strong>RAM</strong>[cite: 6]. Jenis RAM meliputi SRAM dan DRAM[cite: 8], dengan variasi DRAM meliputi SDRAM, DDR SDRAM, DDR2, DDR3, DDR4, hingga RDRAM[cite: 8]. Memori ini juga dilengkapi <strong>Memory Cache</strong> (L1, L2, L3) untuk mempercepat kinerja prosesor[cite: 8].</li>
-                        <li><em>Non-Volatile Memory:</em> Bersifat permanen dan data tetap ada meski tanpa arus listrik[cite: 7]. Contohnya adalah <strong>ROM</strong> (penyimpanan permanen)[cite: 9], <strong>Flash Memory</strong> (dapat dihapus/diprogram ulang secara elektronik)[cite: 9], dan <strong>CMOS</strong> (menggunakan baterai untuk menyimpan konfigurasi sistem saat mati)[cite: 9].</li>
-                    </ul>
-                </li>
-                <li><strong>Waktu Akses Memori (Access Time):</strong> Waktu yang dibutuhkan prosesor untuk membaca data dalam memori[cite: 9], diukur dalam satuan kecepatan seperti *millisecond* (ms), *microsecond* ($\mu$s), *nanosecond* (ns), dan *picosecond* (ps)[cite: 9].</li>
-                <li><strong>Adapter Card:</strong> Kartu eksternal yang dipasang pada *expansion slot* di motherboard untuk memberikan/memperluas koneksi ke perangkat lain[cite: 10]. Contoh tipe adapter meliputi <em>Bluetooth, MIDI, Modem, Network card, Sound card, TV tuner, USB adapter, Video card,</em> dan <em>Video capture card</em>[cite: 10]. Fitur *Plug and Play* memungkinkan sistem langsung mengenali adapter baru[cite: 10].</li>
-                <li><strong>Power Supply & Baterai:</strong> Desktop power supply maupun laptop AC adapter berfungsi mengubah arus AC listrik rumah menjadi arus DC[cite: 11]. Perangkat portable menggunakan baterai recharge berjenis *Lithium Ion*[cite: 12].</li>
-            </ul>
-        </li>
-        <li><strong>2. Representasi Data dan Sistem Bilangan:</strong>
-            <ul>
-                <li>Komputer hanya mengenali sinyal elektronik biner, sehingga pemrosesan data oleh ALU mesin menggunakan sistem basis bilangan yang berbeda dengan manusia[cite: 13].</li>
-                <li><strong>Sistem Bilangan Utama:</strong>
-                    <ul>
-                        <li><em>Desimal (Basis 10 / DEC):</em> Digunakan oleh manusia, terdiri dari 10 digit (0 sampai 9)[cite: 13].</li>
-                        <li><em>Biner (Basis 2 / BIN / Bit):</em> Bahasa mesin yang hanya terdiri dari dua angka (0 dan 1), umumnya digunakan dalam komunikasi data[cite: 13].</li>
-                        <li><em>Oktal / Oktadesimal (Basis 8 / OCT):</em> Terdiri dari angka 0 sampai 7, biasa digunakan dalam pengalamatan memori[cite: 13].</li>
-                        <li><em>Heksadesimal (Basis 16 / HEX):</em> Terdiri dari 10 angka (0–9) dan 6 huruf (A–F yang mewakili nilai 10–15), digunakan untuk pengalamatan memori dan pengkodean warna[cite: 13, 14].</li>
-                    </ul>
-                </li>
-                <li><strong>Konversi Sistem Bilangan:</strong>
-                    <ul>
-                        <li><em>Ke Desimal:</em> Konversi dari biner, oktal, atau heksadesimal ke desimal dilakukan dengan menjumlahkan hasil kali tiap digit dengan basis berpangkat urutan posisi ($2^i, 8^i, 16^i$)[cite: 14, 15].</li>
-                        <li><em>Dari Desimal Ke Basis Lain:</em> Dilakukan dengan metode pembagian berulang terhadap basis tujuan (dibagi 2, 8, atau 16) sampai habis, kemudian mencatat sisa pembagian dari sisa terakhir (Most Significant Bit/Digit - MSB/MSD) hingga sisa pertama (Least Significant Bit/Digit - LSB/LSD)[cite: 15].</li>
-                    </ul>
-                </li>
-            </ul>
-        </li>
-    </ul>
-</div>
- </article>
+                    <!-- Konten Rangkuman Materi 5 -->
+                    <div id="materi5" class="content-box" hidden>
+                        <h3>Modul 05 - Digital Security, Ethics, dan Privacy</h3>
+                        <ul>
+                            <li><strong>1. Risiko Keamanan Digital (Digital Security Risks):</strong>
+                                <ul>
+                                    <li><strong>Pengertian:</strong> Kejadian atau tindakan yang dapat menyebabkan
+                                        hilangnya atau kerusakan pada perangkat keras, perangkat lunak, data, informasi,
+                                        atau kemampuan operasional komputer dan perangkat seluler[cite: 58]. Tindakan
+                                        ilegal yang melibatkan komputer disebut kejahatan komputer, sedangkan
+                                        *cybercrime* adalah tindakan ilegal berbasis online/internet[cite: 58].</li>
+                                    <li><strong>Jenis Pelaku / Ancaman Keamanan:</strong>
+                                        <ul>
+                                            <li><strong>Hacker:</strong> Seseorang dengan keahlian sistem komputer dan
+                                                pemrograman[cite: 58, 59]. Dikelompokkan menjadi 5 jenis: <em>White Hat
+                                                    Hacker</em> (penguji sistem beretika/konsultan), <em>Black Hat
+                                                    Hacker</em> / <em>Cracker</em> (perusak sistem dan pencuri data),
+                                                <em>Grey Hat Hacker</em> (memiliki standar etika ganda), <em>Script
+                                                    Kiddie</em> (pemula yang menggunakan *tools* buatan orang lain), dan
+                                                <em>Hacktivist</em> (penyebar pesan politis/ideologi melalui
+                                                *deface*)[cite: 59, 60].
+                                            </li>
+                                            <li><strong>Corporate Spies:</strong> Mata-mata perusahaan yang melakukan
+                                                akses ilegal untuk mengetahui kelemahan rival bisnis[cite: 60].</li>
+                                            <li><strong>Unethical Employee:</strong> Karyawan tidak beretika yang
+                                                mencuri data perusahaan secara diam-diam untuk keuntungan pribadi atau
+                                                balas dendam[cite: 60].</li>
+                                            <li><strong>Cyberextortionist:</strong> Pihak yang mengancam individu atau
+                                                organisasi lewat email dan meminta tebusan uang[cite: 61].</li>
+                                            <li><strong>Cyberterrorist:</strong> Orang yang merusak komputer atau
+                                                infrastruktur vital negara (seperti sistem penerbangan, pembangkit
+                                                listrik, telekomunikasi) karena alasan politik[cite: 61].</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
 
-<!-- Tombol Materi 7 -->
-<article class="archive-item" data-category="module">
-<button type="button" class="materi-btn archive-toggle" aria-controls="materi7" aria-expanded="false" onclick="toggleMateri('materi7')">
-    <span class="archive-toggle-copy">
-        <span class="archive-card-badge">MODUL 07</span>
-        <span class="archive-card-title">Sistem Input-Output (I/O) Komprehensif</span>
-    </span>
-    <span class="archive-chevron" aria-hidden="true">⌄</span>
-</button>
+                            <li><strong>2. Serangan Internet dan Jaringan (Internet and Network Attacks):</strong>
+                                <ul>
+                                    <li>Informasi yang dikirimkan melalui jaringan memiliki risiko keamanan yang lebih
+                                        tinggi daripada data yang tersimpan lokal[cite: 61].</li>
+                                    <li><strong>Malware (Malicious Software):</strong> Program berbahaya yang beroperasi
+                                        tanpa sepengetahuan pengguna untuk mengubah fungsi sistem[cite: 61].
+                                        Jenis-jenisnya meliputi:
+                                        <ul>
+                                            <li><strong>Virus:</strong> Program yang menggandakan diri dengan
+                                                menyisipkan salinan ke program atau dokumen lain[cite: 61, 62].</li>
+                                            <li><strong>Worm:</strong> Menggandakan diri secara terus-menerus melalui
+                                                jaringan (LAN/WAN/Internet) tanpa campur tangan pengguna hingga
+                                                menghabiskan ruang *hard disk*, memori, dan *bandwidth*[cite: 62].</li>
+                                            <li><strong>Trojan Horse:</strong> Program penyamar yang mencuri informasi
+                                                rahasia (seperti *password* dan data) serta memberikan hak akses kendali
+                                                kepada pihak luar[cite: 62].</li>
+                                            <li><strong>Rootkit:</strong> Aplikasi tersembunyi yang memberikan akses
+                                                penuh tidak sah kepada penyerang atas komputer korban[cite: 62].</li>
+                                            <li><strong>Spyware:</strong> Program yang diam-diam menghimpun informasi
+                                                pengguna saat online dan mengirimkannya ke pihak tak bertanggung
+                                                jawab[cite: 62].</li>
+                                            <li><strong>Adware:</strong> Program yang otomatis menginstal diri dan
+                                                menampilkan iklan *pop-up* mengganggu saat pengguna berselancar di
+                                                internet[cite: 62].</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Serangan Jaringan Lainnya:</strong>
+                                        <ul>
+                                            <li><strong>Botnet:</strong> Sekelompok komputer/perangkat terkompromi yang
+                                                dikenal sebagai *zombie* dan terhubung ke jaringan[cite: 63].</li>
+                                            <li><strong>Serangan DoS (Denial of Service):</strong> Serangan penolakan
+                                                layanan yang mengganggu akses internet suatu sistem[cite: 63].</li>
+                                            <li><strong>Back Door:</strong> Program atau instruksi tersembunyi untuk
+                                                memotong kontrol keamanan sistem[cite: 63].</li>
+                                            <li><strong>Spoofing:</strong> Teknik menyamar agar transmisi jaringan atau
+                                                internet tampak sah/akurat[cite: 63].</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Firewall:</strong> Perangkat keras dan/atau perangkat lunak yang
+                                        berfungsi melindungi sumber daya jaringan dari gangguan luar[cite: 64].</li>
+                                </ul>
+                            </li>
 
-<!-- Konten Rangkuman Materi 7 -->
-<div id="materi7" class="content-box" hidden>
-    <h3>Modul 7 - Sistem Input-Output (I/O) Komprehensif</h3>
-    <ul>
-        <li><strong>1. Komponen dan Konsep Dasar Sistem I/O:</strong>
-            <ul>
-                <li>Sistem Input-Output (I/O) berfungsi sebagai gerbang atau jangkauan penghubung antara sistem pemrosesan internal komputer (CPU dan memori utama) dengan dunia luar (pengguna, perangkat penyimpanan, sensor, aktuator, atau sistem lain).</li>
-                <li><strong>Input (Masukan):</strong> Data, sinyal, atau instruksi mentah yang dikirim dari perangkat luar ke dalam sistem komputer untuk diproses lebih lanjut oleh CPU.</li>
-                <li><strong>Output (Keluaran):</strong> Hasil pemrosesan data dari sistem komputer yang dikirim keluar untuk disajikan kepada pengguna secara visual/audio atau untuk mengontrol perangkat fisik di dunia nyata.</li>
-                <li><strong>Arsitektur Dasar:</strong> Alur interaksi melibatkan CPU, memori utama, dan bus sistem yang terhubung ke modul I/O, di mana modul I/O bertindak sebagai perantara cerdas agar CPU tidak terbebani langsung oleh karakteristik perangkat keras luar yang lambat.</li>
-            </ul>
-        </li>
-        <li><strong>2. Modul I/O (*I/O Controller / Interface*) dan Fungsinya:</strong>
-            <ul>
-                <li>Modul I/O adalah papan sirkuit atau chip antarmuka yang berada di antara bus sistem dan perangkat eksternal dengan fungsi utama mengelola komunikasi dua arah.</li>
-                <li><strong>Kontrol dan Timing:</strong> Mengatur jalannya koordinasi alur kerja serta sinkronisasi waktu pertukaran data antara CPU, memori, dan perangkat perifer.</li>
-                <li><strong>Komunikasi CPU:</strong> Meliputi proses arbitrase bus, penerimaan alamat (*addressing*), dan penerjemahan perintah kontrol dari CPU.</li>
-                <li><strong>Komunikasi Perangkat:</strong> Mengirimkan sinyal perintah, status, dan pertukaran data fisik ke perangkat eksternal terkait.</li>
-                <li><strong>Buffering Data:</strong> Menyimpan data sementara (*buffer*) untuk menjembatani perbedaan kecepatan yang sangat drastis antara CPU yang sangat cepat dengan perangkat I/O yang relatif lambat.</li>
-                <li><strong>Deteksi Error:</strong> Berperan mendeteksi kesalahan transmisi data (seperti menggunakan bit paritas atau *Cyclic Redundancy Check* / CRC) untuk menjaga integritas data.</li>
-            </ul>
-        </li>
-        <li><strong>3. Perangkat Eksternal (Periferal):</strong>
-            <ul>
-                <li><em>Human Readable (Dibaca Manusia):</em> Perangkat yang dirancang untuk komunikasi langsung dengan pengguna. Contoh meliputi <strong>Keyboard, Mouse, Monitor, Touchscreen, Printer, dan Scanner</strong>.</li>
-                <li><em>Machine Readable (Dibaca Mesin):</em> Perangkat yang digunakan untuk komunikasi otomatis dengan peralatan mesin atau sistem kontrol industri. Contoh meliputi <strong>Sensor suhu/kelembapan, aktuator, disk drive (HDD/SSD), dan Network Interface Card (NIC)</strong>.</li>
-                <li><em>Communication (Komunikasi):</em> Perangkat yang memfasilitasi pertukaran data jarak jauh antar sistem komputer. Contoh meliputi <strong>Modem, Router, Switch, dan Bluetooth transceiver</strong>.</li>
-            </ul>
-        </li>
-        <li><strong>4. Teknik dan Metode Operasi I/O:</strong>
-            <ul>
-                <li><strong>Programmed I/O (I/O Terprogram):</strong> CPU mengeluarkan perintah I/O secara langsung dan terus-menerus memantau (<em>polling / busy-wait</em>) status perangkat I/O sampai siap. Metode ini sangat sederhana namun boros waktu CPU.</li>
-                <li><strong>Interrupt-Driven I/O (I/O Berbasis Interupsi):</strong> CPU dapat mendelegasikan tugas dan leluasa mengerjakan proses lain. Perangkat I/O akan mengirimkan sinyal interupsi (<em>interrupt request</em>) ke CPU begitu data siap dikirim atau diterima, sehingga efisiensi waktu meningkat drastis.</li>
-                <li><strong>Direct Memory Access (DMA):</strong> Digunakan untuk transfer data berukuran besar (seperti pembacaan/penulisan *Hard Drive* atau SSD) secara langsung antara perangkat I/O dan memori utama menggunakan chip *DMA Controller* khusus tanpa membebani siklus kerja CPU.</li>
-            </ul>
-        </li>
-        <li><strong>5. Pemetaan I/O (*I/O Addressing*) dan Ruang Alamat:</strong>
-            <ul>
-                <li><strong>Memory-Mapped I/O (MMIO):</strong> Ruang alamat memori fisik dan ruang alamat I/O digabung menjadi satu kesatuan ruang alamat tunggal. Perangkat I/O diberi alamat memori khusus sehingga instruksi akses memori standar (seperti <code>LOAD</code> dan <code>STORE</code>) dapat digunakan.</li>
-                <li><strong>Isolated / Port-Mapped I/O:</strong> Ruang alamat memori utama dan ruang alamat I/O dipisah secara terpisah total, serta menggunakan instruksi khusus kendali I/O (seperti instruksi <code>IN</code> dan <code>OUT</code> pada arsitektur x86) tanpa memakan kapasitas ruang memori utama.</li>
-            </ul>
-        </li>
-        <li><strong>6. Aspek Kinerja, *Bottleneck*, dan Optimalisasi Sistem I/O:</strong>
-            <ul>
-                <li><strong>Masalah Bottleneck:</strong> Penurunan kinerja sistem komputer modern paling sering terjadi bukan pada kecepatan inti CPU, melainkan pada hambatan kecepatan transfer data di jalur I/O (*Disk I/O* dan *Network I/O*).</li>
-                <li><strong>Buffering & Caching:</strong> Teknik menampung atau menyimpan data yang sering diakses ke dalam memori cepat (*cache*) untuk menghindari pembacaan berulang ke media fisik yang lambat.</li>
-                <li><strong>Asynchronous I/O (Async/Await):</strong> Mekanisme pemrograman yang mengizinkan sistem mengirim permintaan I/O dan langsung melanjutkan eksekusi tugas lain tanpa harus menunggu proses I/O selesai sepenuhnya.</li>
-                <li><strong>Spooling (Simultaneous Peripheral Operations On-Line):</strong> Teknik penampungan antrean data I/O sementara (misalnya antrean dokumen cetak pada printer) ke dalam *disk* sistem agar perangkat pengirim tidak perlu menunggu perangkat tujuan menyelesaikan tugasnya satu per satu.</li>
-            </ul>
-        </li>
-    </ul>
-</div>
+                            <li><strong>3. Pencurian Perangkat Lunak (Software Theft):</strong>
+                                <ul>
+                                    <li>Terjadi saat seseorang mencuri media perangkat lunak, sengaja menghapus program,
+                                        mendaftarkan/mengaktifkan program secara ilegal, atau menyalin program tanpa
+                                        izin[cite: 64].</li>
+                                    <li><strong>Aktivasi Produk (Product Activation):</strong> Proses verifikasi online
+                                        atau via telepon menggunakan nomor identifikasi produk untuk memastikan software
+                                        tidak diinstal melebihi batas lisensi[cite: 64].</li>
+                                    <li><strong>License Agreement:</strong> Ketentuan hukum hak penggunaan perangkat
+                                        lunak (contoh lisensi *single-user* memperbolehkan instalasi di satu perangkat
+                                        dan satu salinan cadangan, serta melarang instalasi di jaringan lab sekolah atau
+                                        diperjualbelikan tanpa menghapus versi asal)[cite: 64, 65].</li>
+                                </ul>
+                            </li>
 
- </article>
+                            <li><strong>4. Etika Teknologi (Technology Ethics):</strong>
+                                <ul>
+                                    <li>Pedoman moral yang mengatur penggunaan komputer, perangkat bergerak, dan sistem
+                                        informasi[cite: 65].</li>
+                                    <li><strong>Kekayaan Intelektual (Intellectual Property):</strong> Karya unik dan
+                                        orisinil (gagasan, seni, tulisan, logo) yang dilindungi oleh hak cipta
+                                        (*copyrights*) dan strategi manajemen hak digital (*DRM / Digital Rights
+                                        Management*) untuk mencegah penyebaran ilegal[cite: 65].</li>
+                                    <li><strong>Code of Conduct (Kode Etik):</strong> Pedoman tertulis
+                                        organisasi/perusahaan yang menetapkan batasan perilaku etis dalam pemanfaatan
+                                        teknologi (misalnya tidak menggunakan teknologi untuk mencuri, merugikan orang
+                                        lain, melanggar hak cipta, atau mengintip file orang lain)[cite: 65, 66].</li>
+                                    <li><strong>Green Computing:</strong> Upaya mengurangi konsumsi listrik dan limbah
+                                        lingkungan dengan menggunakan perangkat berstandar *ENERGY STAR*, mematikan
+                                        perangkat saat tidak digunakan, serta mendaur ulang komponen dan kertas[cite:
+                                        66].</li>
+                                </ul>
+                            </li>
 
-    <!-- Rangkuman UTS -->
-<article id="Uts" class="archive-item" data-category="uts">
-    <button type="button" class="materi-btn archive-toggle" aria-controls="uts-content" aria-expanded="false" onclick="toggleMateri('uts-content')">
-        <span class="archive-toggle-copy">
-            <span class="archive-card-badge">RANGKUMAN UTS</span>
-            <span class="archive-card-title">UTS Tren Teknologi Informasi (TTI)</span>
-            <span class="archive-card-subtitle">Essay — 5 November 2026</span>
-        </span>
-        <span class="archive-chevron" aria-hidden="true">⌄</span>
-    </button>
-    <div id="uts-content" class="content-box" hidden>
-        <h3>UTS TREN TEKNOLOGI INFORMASI (TTI)</h3>
-        <p><strong>Essay — 5 November 2026</strong></p>
-        <p><strong>Nama:</strong> Amjad Dhiya Ulhaq Zamri · <strong>Program Studi:</strong> Sistem Informasi · <strong>Universitas:</strong> Budi Luhur</p>
+                            <li><strong>5. Privasi (Information Privacy):</strong>
+                                <ul>
+                                    <li>Hak individu atau perusahaan untuk membatasi pengumpulan, penggunaan, dan
+                                        penyebaran informasi pribadi[cite: 66].</li>
+                                    <li><strong>Cookies:</strong> File teks kecil yang disimpan oleh server web di
+                                        komputer pengguna untuk keperluan personalisasi, menyimpan *password*, membantu
+                                        belanja online, dan menargetkan iklan[cite: 67].</li>
+                                    <li><strong>Ancaman Privasi Lainnya:</strong>
+                                        <ul>
+                                            <li><strong>Phishing:</strong> Penipuan pengiriman email palsu untuk mencuri
+                                                data pribadi dan finansial pengguna[cite: 68].</li>
+                                            <li><strong>Clickjacking:</strong> Objek yang dapat diklik di situs web
+                                                ternyata menyembunyikan program jahat[cite: 68].</li>
+                                            <li><strong>Social Engineering:</strong> Memanfaatkan sifat percaya atau
+                                                kenaifan korban untuk mendapatkan akses dan informasi rahasia[cite: 68].
+                                            </li>
+                                            <li><strong>Employee Monitoring:</strong> Penggunaan perangkat teknologi
+                                                atau kamera oleh perusahaan untuk memantau aktivitas kerja
+                                                karyawan[cite: 68].</li>
+                                            <li><strong>Content & Web Filtering:</strong> Proses penyaringan untuk
+                                                membatasi akses ke situs web atau materi tertentu[cite: 68].</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </article>
 
-        <ol>
-            <li><strong>Scanner:</strong> Perangkat masukan (input) untuk memindai dokumen/gambar fisik menjadi berkas digital.</li>
-            <li><strong>Monitor:</strong> Perangkat keluaran (output) berupa layar tampilan visual komputer.</li>
-            <li><strong>Modem:</strong> Perangkat untuk mengonversi sinyal analog dan digital guna menghubungkan komputer ke internet.</li>
-            <li><strong>Flashdisk:</strong> Media penyimpanan luar portabel berbasis memori kilat yang dihubungkan melalui port USB.</li>
-            <li><strong>Data Projector:</strong> Perangkat keluaran yang memproyeksikan tampilan visual komputer ke layar lebar atau dinding.</li>
-            <li><strong>Touch Pad:</strong> Perangkat penunjuk berbasis sentuhan jari pada laptop sebagai pengganti tetikus (mouse).</li>
-            <li><strong>Scanner:</strong> Perangkat pemindai dokumen/gambar fisik menjadi format digital.</li>
-            <li><strong>Bar Code Reader:</strong> Perangkat masukan untuk membaca garis kode batang (barcode) pada produk.</li>
-            <li><strong>Tape:</strong> Media penyimpanan pita magnetik yang digunakan untuk pengarsipan data kapasitas besar.</li>
-            <li><strong>Modem:</strong> Perangkat modulator demodulator penghubung jaringan internet.</li>
-            <li><strong>Data Projector:</strong> Perangkat pemroyeksi tampilan visual komputer ke media layar lebar.</li>
-            <li><strong>Sound Card:</strong> Komponen papan induk pengolah data audio untuk input (mikrofon) dan output (speaker).</li>
-            <li><strong>Personal Digital Assistant:</strong> Perangkat komputer genggam kecil untuk manajemen agenda dan kontak populer dekade 1990-2000an.</li>
-            <li><strong>Personal Data Assistant:</strong> Istilah variasi/salah kaprah dari Personal Digital Assistant.</li>
-            <li><strong>Person Digital Assistant:</strong> Penulisan tidak baku atau tipografi dari Personal Digital Assistant.</li>
-            <li><strong>Program Digital Assistant:</strong> Penulisan tidak baku atau tipografi dari Personal Digital Assistant.</li>
-            <li><strong>Programmer:</strong> Seseorang yang menulis dan mengembangkan instruksi kode (source code) perangkat lunak.</li>
-            <li><strong>Hacker:</strong> Seseorang dengan keahlian mendalam pemrograman dan jaringan untuk menganalisis dan memahami sistem.</li>
-            <li><strong>Cracker:</strong> Peretas yang membobol keamanan sistem secara ilegal demi keuntungan pribadi (hacker bertindak merusak).</li>
-            <li><strong>Central Processing Unit:</strong> Otak atau unit pemroses utama komputer yang mengeksekusi instruksi program.</li>
-            <li><strong>Communication Processing Unit:</strong> Kepanjangan yang keliru untuk akronim CPU.</li>
-            <li><strong>Complication Processing Unit:</strong> Kepanjangan yang keliru untuk akronim CPU.</li>
-            <li><strong>Central Production Unit:</strong> Kepanjangan yang keliru untuk akronim CPU.</li>
-            <li><strong>E-mail:</strong> Surat elektronik untuk mengirim pesan atau dokumen melalui jaringan komputer.</li>
-            <li><strong>Hacking:</strong> Aktivitas mengeksplorasi atau menerobos celah sistem komputer.</li>
-            <li><strong>Cracking:</strong> Tindakan membobol sistem atau meretas hak cipta perangkat lunak secara ilegal/merusak.</li>
-            <li><strong>Netiquette:</strong> Etika dan sopan santun berkomunikasi dalam jaringan internet.</li>
-            <li><strong>Zeta Byte (ZB):</strong> Satuan kapasitas memori raksasa setara 1.024 Terabyte dikali 1.000.000 (10^21 Byte).</li>
-            <li><strong>Mega Byte (MB):</strong> Satuan kapasitas data sebesar 1.024 Kilobyte atau sekitar 1 juta Byte.</li>
-            <li><strong>Giga Byte (GB):</strong> Satuan kapasitas data sebesar 1.024 Megabyte atau sekitar 1 miliar Byte.</li>
-            <li><strong>Tera Byte (TB):</strong> Satuan kapasitas data sebesar 1.024 Gigabyte atau sekitar 1 triliun Byte.</li>
-            <li><strong>Bit:</strong> Unit data terkecil dalam komputer bernilai biner 0 atau 1.</li>
-            <li><strong>Byte:</strong> Satuan data yang terdiri dari 8 bit (mewakili 1 karakter).</li>
-            <li><strong>Character:</strong> Simbol tunggal (huruf, angka, atau tanda baca) yang disimpan dalam memori.</li>
-            <li><strong>Kilo Byte:</strong> Satuan kapasitas data sebesar 1.024 Byte.</li>
-            <li><strong>Kilo Byte:</strong> Satuan kapasitas data sebesar 1.024 Byte.</li>
-            <li><strong>Kilo Bit:</strong> Satuan kecepatan atau ukuran data sebesar 1.000 bit (10^3 bit).</li>
-            <li><strong>Bit:</strong> Unit data terkecil sistem biner (0 atau 1).</li>
-            <li><strong>256 Byte:</strong> Ukuran memori sebesar 256 karakter dasar.</li>
-            <li><strong>512 Byte:</strong> Ukuran memori standar untuk sektor drive hard disk tradisional.</li>
-            <li><strong>1024 Byte:</strong> Ukuran tepat dari 1 Kilobyte (1 KB = 2^10 Byte).</li>
-            <li><strong>.mp3:</strong> Format berkas kompresi audio digital.</li>
-            <li><strong>.docx:</strong> Format berkas dokumen teks Microsoft Word berbasis XML.</li>
-            <li><strong>.xls:</strong> Format lembar kerja Microsoft Excel versi lama (pre-2007).</li>
-            <li><strong>.psd:</strong> Format berkas gambar asli ciptaan Adobe Photoshop.</li>
-            <li><strong>www.http://yahoo.com:</strong> Format penulisan URL salah karena protokol http:// diletakkan setelah www.</li>
-            <li><strong>http://mail~yahoo.com:</strong> Format penulisan URL salah karena tanda gelombang ~ bukan domain valid.</li>
-            <li><strong>www.mail.yahoo.com:</strong> Subdomain resmi untuk mengakses layanan email Yahoo.</li>
-            <li><strong>http://id.yahoo.com:</strong> URL resmi portal Yahoo khusus wilayah Indonesia.</li>
-            <li><strong>Scanner:</strong> Perangkat pemindai dokumen/gambar fisik menjadi bentuk digital.</li>
-            <li><strong>Monitor:</strong> Perangkat keluaran berupa layar visual komputer.</li>
-            <li><strong>Barcode Reader:</strong> Perangkat pemindai garis kode batang pada barang/produk.</li>
-            <li><strong>Touch Screen:</strong> Layar sentuh yang berfungsi ganda sebagai masukan dan keluaran visual.</li>
-            <li><strong>Data Projector:</strong> Perangkat proyektor visual dari komputer ke layar lebar.</li>
-            <li><strong>Printer:</strong> Perangkat keluaran untuk mencetak teks atau gambar ke media kertas.</li>
-            <li><strong>Speaker:</strong> Perangkat keluaran audio yang menghasilkan getaran suara.</li>
-            <li><strong>Bar Code Reader:</strong> Perangkat pembaca garis kode batang.</li>
-            <li><strong>ccTLD &amp; gTLD:</strong> TLD (Top Level Domain) adalah ekstensi di akhir nama domain. gTLD (Generic TLD) bersifat umum/global tanpa batas negara (contoh: .com, .org, .biz). ccTLD (Country Code TLD) ditujukan khusus untuk identitas negara berbasis kode ISO 2 huruf (contoh: .id untuk Indonesia, .sg untuk Singapura, .my untuk Malaysia, .tv untuk Tuvalu).</li>
-            <li><strong>Control Unit (CU):</strong> Bagian internal CPU yang mengontrol dan mengoordinasikan seluruh lalu lintas instruksi komputer.</li>
-            <li><strong>Buffer dalam CPU:</strong> Area memori transit sementara di CPU/sistem untuk menampung data sebelum diproses.</li>
-            <li><strong>Arithmetic and Logic Unit (ALU):</strong> Bagian internal CPU yang melakukan operasi perhitungan matematika dan logika.</li>
-            <li><strong>Register:</strong> Memori internal CPU berkecepatan sangat tinggi untuk menyimpan data temporer yang sedang diproses ALU.</li>
-            <li><strong>Oracle:</strong> Sistem Manajemen Basis Data Relasional (RDBMS) skala enterprise ciptaan Oracle Corporation.</li>
-            <li><strong>MYSQL:</strong> Sistem basis data relasional (RDBMS) open-source yang populer untuk pengembangan web.</li>
-            <li><strong>JAVA:</strong> Bahasa pemrograman tingkat tinggi multiplatform yang berjalan di Java Virtual Machine.</li>
-            <li><strong>UNIX:</strong> Sistem operasi berbasis multi-user dan multi-tasking yang dikembangkan sejak dekade 1970-an.</li>
-            <li><strong>Perl:</strong> Bahasa pemrograman interpretatif yang populer untuk manipulasi teks dan skrip sistem.</li>
-            <li><strong>MS-Office 2000:</strong> Paket aplikasi perkantoran buatan Microsoft yang dirilis tahun 1999.</li>
-            <li><strong>Xenix:</strong> Sistem operasi turunan UNIX yang dikembangkan oleh Microsoft pada awal 1980-an.</li>
-            <li><strong>PHP:</strong> Bahasa pemrograman skrip server-side khusus pengembangan situs web dinamis.</li>
-            <li><strong>http://:</strong> Hypertext Transfer Protocol, aturan protokol transfer data standar di web.</li>
-            <li><strong>www:</strong> World Wide Web, sistem dokumen yang saling terhubung dalam jaringan internet global.</li>
-            <li><strong>co.id:</strong> Sub-domain ccTLD khusus untuk entitas perusahaan/bisnis berbadan hukum di Indonesia.</li>
-            <li><strong>.tv:</strong> ccTLD milik negara Tuvalu yang sering digunakan untuk situs web media/televisi.</li>
-            <li><strong>.idn:</strong> Singkatan nama negara Indonesia atau format Internationalized Domain Name.</li>
-            <li><strong>.co:</strong> ccTLD milik negara Kolombia yang sering dipakai secara umum sebagai pengganti singkat dari company.</li>
-            <li><strong>.to:</strong> ccTLD resmi milik negara kepulauan Tonga.</li>
-            <li><strong>www.news.tv:</strong> Alamat web portal berita yang menggunakan ccTLD negara Tuvalu (.tv).</li>
-            <li><strong>www.news.com.sg:</strong> Alamat web portal berita komersial berbasis di Singapura (.sg).</li>
-            <li><strong>www.news.com.my:</strong> Alamat web portal berita komersial berbasis di Malaysia (.my).</li>
-            <li><strong>www.news.biz:</strong> Alamat web portal berita yang menggunakan gTLD komersial .biz.</li>
-        </ol>
+                <!-- Tombol Materi 6 -->
+                <article class="archive-item" data-category="module">
+                    <button type="button" class="materi-btn archive-toggle" aria-controls="materi6"
+                        aria-expanded="false" onclick="toggleMateri('materi6')">
+                        <span class="archive-toggle-copy">
+                            <span class="archive-card-badge">MODUL 06</span>
+                            <span class="archive-card-title">Komponen Komputer &amp; Representasi Data</span>
+                        </span>
+                        <span class="archive-chevron" aria-hidden="true">⌄</span>
+                    </button>
 
-        <h3>Kesimpulan</h3>
-        <p>Seluruh materi di atas mencakup 5 pilar utama ilmu komputer:</p>
-        <ol>
-            <li><strong>Hardware &amp; CPU:</strong> Perangkat fisik untuk alur input-proses-output dengan CPU sebagai otak utamanya.</li>
-            <li><strong>Satuan Data:</strong> Ukuran kapasitas informasi digital, mulai dari Bit hingga Zettabyte.</li>
-            <li><strong>Software &amp; Data:</strong> Program pengoperasian sistem (OS, basis data, bahasa pemrograman) serta format berkas.</li>
-            <li><strong>SDM &amp; Etika:</strong> Peran manusia dalam teknologi (Programmer, Hacker, Cracker) dan etika berinternet (Netiquette).</li>
-            <li><strong>Jaringan &amp; Domain:</strong> Aturan penulisan alamat web (URL/HTTP) serta ekstensi domain global (gTLD) dan negara (ccTLD).</li>
-        </ol>
-    </div>
-</article>
-        </div>
-    </section>
+                    <!-- Konten Rangkuman Materi 6 -->
+                    <div id="materi6" class="content-box" hidden>
+                        <h3>Modul 6 - Komponen Komputer dan Representasi Data</h3>
+                        <ul>
+                            <li><strong>1. Komponen Komputer dalam Casing:</strong>
+                                <ul>
+                                    <li>Casing berisi perangkat elektronik komputer desktop, laptop, atau perangkat
+                                        seluler dan berfungsi melindungi perangkat keras dari kerusakan fisik[cite: 3].
+                                    </li>
+                                    <li><strong>Motherboard:</strong> Papan sirkuit utama tempat terintegrasinya
+                                        komponen-komponen komputer lainnya seperti RAM, prosesor, slot ekspansi, serta
+                                        baterai CMOS[cite: 3].</li>
+                                    <li><strong>Processor (Central Processing Unit / CPU):</strong> Menafsirkan dan
+                                        melaksanakan instruksi dasar pengoperasian komputer[cite: 4]. Terbagi atas dua
+                                        unit utama[cite: 4]:
+                                        <ul>
+                                            <li><em>Control Unit (Unit Kontrol):</em> Mengarahkan dan mengkoordinasikan
+                                                sebagian besar operasi dalam sistem komputer[cite: 5]. Siklus mesinnya
+                                                meliputi tahapan <strong>Fetch, Decode, Execute,</strong> dan
+                                                <strong>Store</strong>[cite: 5].
+                                            </li>
+                                            <li><em>Arithmetic Logic Unit (ALU):</em> Melakukan empat operasi aritmatika
+                                                dasar (penjumlahan/ADD, pengurangan/SUB, perkalian/MUL, pembagian/DIV)
+                                                serta operasi perbandingan dan logika[cite: 5, 13].</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Fitur & Pendingin Prosesor:</strong> Memiliki *Multi-core processor*
+                                        (chip dengan dua atau lebih inti terpisah)[cite: 4], *Register* (penyimpanan
+                                        instruksi sementara)[cite: 5], serta *System Clock* (mengontrol waktu operasi
+                                        komputer dengan kecepatan diukur dalam Gigahertz/GHz)[cite: 5]. Karena
+                                        menghasilkan panas, prosesor membutuhkan komponen pendingin seperti *heat sink
+                                        fan* atau *cooling pad*[cite: 5].</li>
+                                    <li><strong>Memory:</strong> Komponen elektronik penampung tiga kategori item dasar:
+                                        sistem operasi/program, aplikasi, dan data yang sedang diproses[cite: 6]. Ukuran
+                                        memori diukur dalam GB atau TB, di mana setiap lokasi memori memiliki alamat
+                                        tersendiri[cite: 6]. Terbagi menjadi dua kategori[cite: 6, 7]:
+                                        <ul>
+                                            <li><em>Volatile Memory:</em> Bersifat sementara dan data hilang bila aliran
+                                                listrik terputus[cite: 6]. Contoh utama adalah
+                                                <strong>RAM</strong>[cite: 6]. Jenis RAM meliputi SRAM dan DRAM[cite:
+                                                8], dengan variasi DRAM meliputi SDRAM, DDR SDRAM, DDR2, DDR3, DDR4,
+                                                hingga RDRAM[cite: 8]. Memori ini juga dilengkapi <strong>Memory
+                                                    Cache</strong> (L1, L2, L3) untuk mempercepat kinerja prosesor[cite:
+                                                8].
+                                            </li>
+                                            <li><em>Non-Volatile Memory:</em> Bersifat permanen dan data tetap ada meski
+                                                tanpa arus listrik[cite: 7]. Contohnya adalah <strong>ROM</strong>
+                                                (penyimpanan permanen)[cite: 9], <strong>Flash Memory</strong> (dapat
+                                                dihapus/diprogram ulang secara elektronik)[cite: 9], dan
+                                                <strong>CMOS</strong> (menggunakan baterai untuk menyimpan konfigurasi
+                                                sistem saat mati)[cite: 9].
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Waktu Akses Memori (Access Time):</strong> Waktu yang dibutuhkan
+                                        prosesor untuk membaca data dalam memori[cite: 9], diukur dalam satuan kecepatan
+                                        seperti *millisecond* (ms), *microsecond* ($\mu$s), *nanosecond* (ns), dan
+                                        *picosecond* (ps)[cite: 9].</li>
+                                    <li><strong>Adapter Card:</strong> Kartu eksternal yang dipasang pada *expansion
+                                        slot* di motherboard untuk memberikan/memperluas koneksi ke perangkat lain[cite:
+                                        10]. Contoh tipe adapter meliputi <em>Bluetooth, MIDI, Modem, Network card,
+                                            Sound card, TV tuner, USB adapter, Video card,</em> dan <em>Video capture
+                                            card</em>[cite: 10]. Fitur *Plug and Play* memungkinkan sistem langsung
+                                        mengenali adapter baru[cite: 10].</li>
+                                    <li><strong>Power Supply & Baterai:</strong> Desktop power supply maupun laptop AC
+                                        adapter berfungsi mengubah arus AC listrik rumah menjadi arus DC[cite: 11].
+                                        Perangkat portable menggunakan baterai recharge berjenis *Lithium Ion*[cite:
+                                        12].</li>
+                                </ul>
+                            </li>
+                            <li><strong>2. Representasi Data dan Sistem Bilangan:</strong>
+                                <ul>
+                                    <li>Komputer hanya mengenali sinyal elektronik biner, sehingga pemrosesan data oleh
+                                        ALU mesin menggunakan sistem basis bilangan yang berbeda dengan manusia[cite:
+                                        13].</li>
+                                    <li><strong>Sistem Bilangan Utama:</strong>
+                                        <ul>
+                                            <li><em>Desimal (Basis 10 / DEC):</em> Digunakan oleh manusia, terdiri dari
+                                                10 digit (0 sampai 9)[cite: 13].</li>
+                                            <li><em>Biner (Basis 2 / BIN / Bit):</em> Bahasa mesin yang hanya terdiri
+                                                dari dua angka (0 dan 1), umumnya digunakan dalam komunikasi data[cite:
+                                                13].</li>
+                                            <li><em>Oktal / Oktadesimal (Basis 8 / OCT):</em> Terdiri dari angka 0
+                                                sampai 7, biasa digunakan dalam pengalamatan memori[cite: 13].</li>
+                                            <li><em>Heksadesimal (Basis 16 / HEX):</em> Terdiri dari 10 angka (0–9) dan
+                                                6 huruf (A–F yang mewakili nilai 10–15), digunakan untuk pengalamatan
+                                                memori dan pengkodean warna[cite: 13, 14].</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Konversi Sistem Bilangan:</strong>
+                                        <ul>
+                                            <li><em>Ke Desimal:</em> Konversi dari biner, oktal, atau heksadesimal ke
+                                                desimal dilakukan dengan menjumlahkan hasil kali tiap digit dengan basis
+                                                berpangkat urutan posisi ($2^i, 8^i, 16^i$)[cite: 14, 15].</li>
+                                            <li><em>Dari Desimal Ke Basis Lain:</em> Dilakukan dengan metode pembagian
+                                                berulang terhadap basis tujuan (dibagi 2, 8, atau 16) sampai habis,
+                                                kemudian mencatat sisa pembagian dari sisa terakhir (Most Significant
+                                                Bit/Digit - MSB/MSD) hingga sisa pertama (Least Significant Bit/Digit -
+                                                LSB/LSD)[cite: 15].</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </article>
 
-    <button id="back-to-top" class="back-to-top" type="button" aria-label="Kembali ke atas" title="Kembali ke atas">^</button>
+                <!-- Tombol Materi 7 -->
+                <article class="archive-item" data-category="module">
+                    <button type="button" class="materi-btn archive-toggle" aria-controls="materi7"
+                        aria-expanded="false" onclick="toggleMateri('materi7')">
+                        <span class="archive-toggle-copy">
+                            <span class="archive-card-badge">MODUL 07</span>
+                            <span class="archive-card-title">Sistem Input-Output (I/O) Komprehensif</span>
+                        </span>
+                        <span class="archive-chevron" aria-hidden="true">⌄</span>
+                    </button>
 
-     <!-- Contact Section -->
-<section id="contact" class="py-16 px-6 max-w-xl mx-auto relative z-10 text-center">
-    <h2 class="text-3xl font-bold mb-8">
-        Hubungi <span class="text-accent">Saya</span>
-    </h2>
-    
-    <!-- Tombol Logo Sosial Media (Lurus ke Samping / Horizontal) -->
-    <div class="flex flex-row gap-6 justify-center items-center">
-        
-        <!-- Instagram -->
-        <a href="https://www.instagram.com/aduzamri/" target="_blank" class="w-14 h-14 flex items-center justify-center bg-card/70 rounded-full border border-accent/20 hover:border-accent hover:bg-accent hover:text-white transition text-accent text-2xl shadow-lg">
-            <i class="fa-brands fa-instagram"></i>
-        </a>
+                    <!-- Konten Rangkuman Materi 7 -->
+                    <div id="materi7" class="content-box" hidden>
+                        <h3>Modul 7 - Sistem Input-Output (I/O) Komprehensif</h3>
+                        <ul>
+                            <li><strong>1. Komponen dan Konsep Dasar Sistem I/O:</strong>
+                                <ul>
+                                    <li>Sistem Input-Output (I/O) berfungsi sebagai gerbang atau jangkauan penghubung
+                                        antara sistem pemrosesan internal komputer (CPU dan memori utama) dengan dunia
+                                        luar (pengguna, perangkat penyimpanan, sensor, aktuator, atau sistem lain).</li>
+                                    <li><strong>Input (Masukan):</strong> Data, sinyal, atau instruksi mentah yang
+                                        dikirim dari perangkat luar ke dalam sistem komputer untuk diproses lebih lanjut
+                                        oleh CPU.</li>
+                                    <li><strong>Output (Keluaran):</strong> Hasil pemrosesan data dari sistem komputer
+                                        yang dikirim keluar untuk disajikan kepada pengguna secara visual/audio atau
+                                        untuk mengontrol perangkat fisik di dunia nyata.</li>
+                                    <li><strong>Arsitektur Dasar:</strong> Alur interaksi melibatkan CPU, memori utama,
+                                        dan bus sistem yang terhubung ke modul I/O, di mana modul I/O bertindak sebagai
+                                        perantara cerdas agar CPU tidak terbebani langsung oleh karakteristik perangkat
+                                        keras luar yang lambat.</li>
+                                </ul>
+                            </li>
+                            <li><strong>2. Modul I/O (*I/O Controller / Interface*) dan Fungsinya:</strong>
+                                <ul>
+                                    <li>Modul I/O adalah papan sirkuit atau chip antarmuka yang berada di antara bus
+                                        sistem dan perangkat eksternal dengan fungsi utama mengelola komunikasi dua
+                                        arah.</li>
+                                    <li><strong>Kontrol dan Timing:</strong> Mengatur jalannya koordinasi alur kerja
+                                        serta sinkronisasi waktu pertukaran data antara CPU, memori, dan perangkat
+                                        perifer.</li>
+                                    <li><strong>Komunikasi CPU:</strong> Meliputi proses arbitrase bus, penerimaan
+                                        alamat (*addressing*), dan penerjemahan perintah kontrol dari CPU.</li>
+                                    <li><strong>Komunikasi Perangkat:</strong> Mengirimkan sinyal perintah, status, dan
+                                        pertukaran data fisik ke perangkat eksternal terkait.</li>
+                                    <li><strong>Buffering Data:</strong> Menyimpan data sementara (*buffer*) untuk
+                                        menjembatani perbedaan kecepatan yang sangat drastis antara CPU yang sangat
+                                        cepat dengan perangkat I/O yang relatif lambat.</li>
+                                    <li><strong>Deteksi Error:</strong> Berperan mendeteksi kesalahan transmisi data
+                                        (seperti menggunakan bit paritas atau *Cyclic Redundancy Check* / CRC) untuk
+                                        menjaga integritas data.</li>
+                                </ul>
+                            </li>
+                            <li><strong>3. Perangkat Eksternal (Periferal):</strong>
+                                <ul>
+                                    <li><em>Human Readable (Dibaca Manusia):</em> Perangkat yang dirancang untuk
+                                        komunikasi langsung dengan pengguna. Contoh meliputi <strong>Keyboard, Mouse,
+                                            Monitor, Touchscreen, Printer, dan Scanner</strong>.</li>
+                                    <li><em>Machine Readable (Dibaca Mesin):</em> Perangkat yang digunakan untuk
+                                        komunikasi otomatis dengan peralatan mesin atau sistem kontrol industri. Contoh
+                                        meliputi <strong>Sensor suhu/kelembapan, aktuator, disk drive (HDD/SSD), dan
+                                            Network Interface Card (NIC)</strong>.</li>
+                                    <li><em>Communication (Komunikasi):</em> Perangkat yang memfasilitasi pertukaran
+                                        data jarak jauh antar sistem komputer. Contoh meliputi <strong>Modem, Router,
+                                            Switch, dan Bluetooth transceiver</strong>.</li>
+                                </ul>
+                            </li>
+                            <li><strong>4. Teknik dan Metode Operasi I/O:</strong>
+                                <ul>
+                                    <li><strong>Programmed I/O (I/O Terprogram):</strong> CPU mengeluarkan perintah I/O
+                                        secara langsung dan terus-menerus memantau (<em>polling / busy-wait</em>) status
+                                        perangkat I/O sampai siap. Metode ini sangat sederhana namun boros waktu CPU.
+                                    </li>
+                                    <li><strong>Interrupt-Driven I/O (I/O Berbasis Interupsi):</strong> CPU dapat
+                                        mendelegasikan tugas dan leluasa mengerjakan proses lain. Perangkat I/O akan
+                                        mengirimkan sinyal interupsi (<em>interrupt request</em>) ke CPU begitu data
+                                        siap dikirim atau diterima, sehingga efisiensi waktu meningkat drastis.</li>
+                                    <li><strong>Direct Memory Access (DMA):</strong> Digunakan untuk transfer data
+                                        berukuran besar (seperti pembacaan/penulisan *Hard Drive* atau SSD) secara
+                                        langsung antara perangkat I/O dan memori utama menggunakan chip *DMA Controller*
+                                        khusus tanpa membebani siklus kerja CPU.</li>
+                                </ul>
+                            </li>
+                            <li><strong>5. Pemetaan I/O (*I/O Addressing*) dan Ruang Alamat:</strong>
+                                <ul>
+                                    <li><strong>Memory-Mapped I/O (MMIO):</strong> Ruang alamat memori fisik dan ruang
+                                        alamat I/O digabung menjadi satu kesatuan ruang alamat tunggal. Perangkat I/O
+                                        diberi alamat memori khusus sehingga instruksi akses memori standar (seperti
+                                        <code>LOAD</code> dan <code>STORE</code>) dapat digunakan.
+                                    </li>
+                                    <li><strong>Isolated / Port-Mapped I/O:</strong> Ruang alamat memori utama dan ruang
+                                        alamat I/O dipisah secara terpisah total, serta menggunakan instruksi khusus
+                                        kendali I/O (seperti instruksi <code>IN</code> dan <code>OUT</code> pada
+                                        arsitektur x86) tanpa memakan kapasitas ruang memori utama.</li>
+                                </ul>
+                            </li>
+                            <li><strong>6. Aspek Kinerja, *Bottleneck*, dan Optimalisasi Sistem I/O:</strong>
+                                <ul>
+                                    <li><strong>Masalah Bottleneck:</strong> Penurunan kinerja sistem komputer modern
+                                        paling sering terjadi bukan pada kecepatan inti CPU, melainkan pada hambatan
+                                        kecepatan transfer data di jalur I/O (*Disk I/O* dan *Network I/O*).</li>
+                                    <li><strong>Buffering & Caching:</strong> Teknik menampung atau menyimpan data yang
+                                        sering diakses ke dalam memori cepat (*cache*) untuk menghindari pembacaan
+                                        berulang ke media fisik yang lambat.</li>
+                                    <li><strong>Asynchronous I/O (Async/Await):</strong> Mekanisme pemrograman yang
+                                        mengizinkan sistem mengirim permintaan I/O dan langsung melanjutkan eksekusi
+                                        tugas lain tanpa harus menunggu proses I/O selesai sepenuhnya.</li>
+                                    <li><strong>Spooling (Simultaneous Peripheral Operations On-Line):</strong> Teknik
+                                        penampungan antrean data I/O sementara (misalnya antrean dokumen cetak pada
+                                        printer) ke dalam *disk* sistem agar perangkat pengirim tidak perlu menunggu
+                                        perangkat tujuan menyelesaikan tugasnya satu per satu.</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </article>
 
-        <!-- TikTok -->
-        <a href="https://www.tiktok.com/@otong_jad" target="_blank" class="w-14 h-14 flex items-center justify-center bg-card/70 rounded-full border border-accent/20 hover:border-accent hover:bg-accent hover:text-white transition text-accent text-2xl shadow-lg">
-            <i class="fa-brands fa-tiktok"></i>
-        </a>
+                <article class="archive-item" data-category="module">
+                    <button type="button" class="materi-btn archive-toggle" aria-controls="materi8"
+                        aria-expanded="false" onclick="toggleMateri('materi8')">
+                        <span class="archive-toggle-copy">
+                            <span class="archive-card-badge">MODUL 08</span>
+                            <span class="archive-card-title">Sistem Input-Output (I/O) Komprehensif</span>
+                        </span>
+                        <span class="archive-chevron" aria-hidden="true">⌄</span>
+                    </button>
 
-    </div>
-</section>
 
-    <!-- Footer -->
-    <footer class="py-6 text-center text-xs text-gray-500 border-t border-accent/10 relative z-10">
-        © 2026 Amjad Dhiya Ulhaq Zamri. Built with Space Theme.
-    </footer>
+                    <!-- Rangkuman UTS -->
+                    <article id="Uts" class="archive-item" data-category="uts">
+                        <button type="button" class="materi-btn archive-toggle" aria-controls="uts-content"
+                            aria-expanded="false" onclick="toggleMateri('uts-content')">
+                            <span class="archive-toggle-copy">
+                                <span class="archive-card-badge">RANGKUMAN UTS</span>
+                                <span class="archive-card-title">UTS Tren Teknologi Informasi (TTI)</span>
+                                <span class="archive-card-subtitle">Essay — 5 November 2026</span>
+                            </span>
+                            <span class="archive-chevron" aria-hidden="true">⌄</span>
+                        </button>
+                        <div id="uts-content" class="content-box" hidden>
+                            <h3>UTS TREN TEKNOLOGI INFORMASI (TTI)</h3>
+                            <p><strong>Essay — 5 November 2026</strong></p>
+                            <p><strong>Nama:</strong> Amjad Dhiya Ulhaq Zamri · <strong>Program Studi:</strong> Sistem
+                                Informasi · <strong>Universitas:</strong> Budi Luhur</p>
+
+                            <ol>
+                                <li><strong>Scanner:</strong> Perangkat masukan (input) untuk memindai dokumen/gambar
+                                    fisik menjadi berkas digital.</li>
+                                <li><strong>Monitor:</strong> Perangkat keluaran (output) berupa layar tampilan visual
+                                    komputer.</li>
+                                <li><strong>Modem:</strong> Perangkat untuk mengonversi sinyal analog dan digital guna
+                                    menghubungkan komputer ke internet.</li>
+                                <li><strong>Flashdisk:</strong> Media penyimpanan luar portabel berbasis memori kilat
+                                    yang dihubungkan melalui port USB.</li>
+                                <li><strong>Data Projector:</strong> Perangkat keluaran yang memproyeksikan tampilan
+                                    visual komputer ke layar lebar atau dinding.</li>
+                                <li><strong>Touch Pad:</strong> Perangkat penunjuk berbasis sentuhan jari pada laptop
+                                    sebagai pengganti tetikus (mouse).</li>
+                                <li><strong>Scanner:</strong> Perangkat pemindai dokumen/gambar fisik menjadi format
+                                    digital.</li>
+                                <li><strong>Bar Code Reader:</strong> Perangkat masukan untuk membaca garis kode batang
+                                    (barcode) pada produk.</li>
+                                <li><strong>Tape:</strong> Media penyimpanan pita magnetik yang digunakan untuk
+                                    pengarsipan data kapasitas besar.</li>
+                                <li><strong>Modem:</strong> Perangkat modulator demodulator penghubung jaringan
+                                    internet.</li>
+                                <li><strong>Data Projector:</strong> Perangkat pemroyeksi tampilan visual komputer ke
+                                    media layar lebar.</li>
+                                <li><strong>Sound Card:</strong> Komponen papan induk pengolah data audio untuk input
+                                    (mikrofon) dan output (speaker).</li>
+                                <li><strong>Personal Digital Assistant:</strong> Perangkat komputer genggam kecil untuk
+                                    manajemen agenda dan kontak populer dekade 1990-2000an.</li>
+                                <li><strong>Personal Data Assistant:</strong> Istilah variasi/salah kaprah dari Personal
+                                    Digital Assistant.</li>
+                                <li><strong>Person Digital Assistant:</strong> Penulisan tidak baku atau tipografi dari
+                                    Personal Digital Assistant.</li>
+                                <li><strong>Program Digital Assistant:</strong> Penulisan tidak baku atau tipografi dari
+                                    Personal Digital Assistant.</li>
+                                <li><strong>Programmer:</strong> Seseorang yang menulis dan mengembangkan instruksi kode
+                                    (source code) perangkat lunak.</li>
+                                <li><strong>Hacker:</strong> Seseorang dengan keahlian mendalam pemrograman dan jaringan
+                                    untuk menganalisis dan memahami sistem.</li>
+                                <li><strong>Cracker:</strong> Peretas yang membobol keamanan sistem secara ilegal demi
+                                    keuntungan pribadi (hacker bertindak merusak).</li>
+                                <li><strong>Central Processing Unit:</strong> Otak atau unit pemroses utama komputer
+                                    yang mengeksekusi instruksi program.</li>
+                                <li><strong>Communication Processing Unit:</strong> Kepanjangan yang keliru untuk
+                                    akronim CPU.</li>
+                                <li><strong>Complication Processing Unit:</strong> Kepanjangan yang keliru untuk akronim
+                                    CPU.</li>
+                                <li><strong>Central Production Unit:</strong> Kepanjangan yang keliru untuk akronim CPU.
+                                </li>
+                                <li><strong>E-mail:</strong> Surat elektronik untuk mengirim pesan atau dokumen melalui
+                                    jaringan komputer.</li>
+                                <li><strong>Hacking:</strong> Aktivitas mengeksplorasi atau menerobos celah sistem
+                                    komputer.</li>
+                                <li><strong>Cracking:</strong> Tindakan membobol sistem atau meretas hak cipta perangkat
+                                    lunak secara ilegal/merusak.</li>
+                                <li><strong>Netiquette:</strong> Etika dan sopan santun berkomunikasi dalam jaringan
+                                    internet.</li>
+                                <li><strong>Zeta Byte (ZB):</strong> Satuan kapasitas memori raksasa setara 1.024
+                                    Terabyte dikali 1.000.000 (10^21 Byte).</li>
+                                <li><strong>Mega Byte (MB):</strong> Satuan kapasitas data sebesar 1.024 Kilobyte atau
+                                    sekitar 1 juta Byte.</li>
+                                <li><strong>Giga Byte (GB):</strong> Satuan kapasitas data sebesar 1.024 Megabyte atau
+                                    sekitar 1 miliar Byte.</li>
+                                <li><strong>Tera Byte (TB):</strong> Satuan kapasitas data sebesar 1.024 Gigabyte atau
+                                    sekitar 1 triliun Byte.</li>
+                                <li><strong>Bit:</strong> Unit data terkecil dalam komputer bernilai biner 0 atau 1.
+                                </li>
+                                <li><strong>Byte:</strong> Satuan data yang terdiri dari 8 bit (mewakili 1 karakter).
+                                </li>
+                                <li><strong>Character:</strong> Simbol tunggal (huruf, angka, atau tanda baca) yang
+                                    disimpan dalam memori.</li>
+                                <li><strong>Kilo Byte:</strong> Satuan kapasitas data sebesar 1.024 Byte.</li>
+                                <li><strong>Kilo Byte:</strong> Satuan kapasitas data sebesar 1.024 Byte.</li>
+                                <li><strong>Kilo Bit:</strong> Satuan kecepatan atau ukuran data sebesar 1.000 bit (10^3
+                                    bit).</li>
+                                <li><strong>Bit:</strong> Unit data terkecil sistem biner (0 atau 1).</li>
+                                <li><strong>256 Byte:</strong> Ukuran memori sebesar 256 karakter dasar.</li>
+                                <li><strong>512 Byte:</strong> Ukuran memori standar untuk sektor drive hard disk
+                                    tradisional.</li>
+                                <li><strong>1024 Byte:</strong> Ukuran tepat dari 1 Kilobyte (1 KB = 2^10 Byte).</li>
+                                <li><strong>.mp3:</strong> Format berkas kompresi audio digital.</li>
+                                <li><strong>.docx:</strong> Format berkas dokumen teks Microsoft Word berbasis XML.</li>
+                                <li><strong>.xls:</strong> Format lembar kerja Microsoft Excel versi lama (pre-2007).
+                                </li>
+                                <li><strong>.psd:</strong> Format berkas gambar asli ciptaan Adobe Photoshop.</li>
+                                <li><strong>www.http://yahoo.com:</strong> Format penulisan URL salah karena protokol
+                                    http:// diletakkan setelah www.</li>
+                                <li><strong>http://mail~yahoo.com:</strong> Format penulisan URL salah karena tanda
+                                    gelombang ~ bukan domain valid.</li>
+                                <li><strong>www.mail.yahoo.com:</strong> Subdomain resmi untuk mengakses layanan email
+                                    Yahoo.</li>
+                                <li><strong>http://id.yahoo.com:</strong> URL resmi portal Yahoo khusus wilayah
+                                    Indonesia.</li>
+                                <li><strong>Scanner:</strong> Perangkat pemindai dokumen/gambar fisik menjadi bentuk
+                                    digital.</li>
+                                <li><strong>Monitor:</strong> Perangkat keluaran berupa layar visual komputer.</li>
+                                <li><strong>Barcode Reader:</strong> Perangkat pemindai garis kode batang pada
+                                    barang/produk.</li>
+                                <li><strong>Touch Screen:</strong> Layar sentuh yang berfungsi ganda sebagai masukan dan
+                                    keluaran visual.</li>
+                                <li><strong>Data Projector:</strong> Perangkat proyektor visual dari komputer ke layar
+                                    lebar.</li>
+                                <li><strong>Printer:</strong> Perangkat keluaran untuk mencetak teks atau gambar ke
+                                    media kertas.</li>
+                                <li><strong>Speaker:</strong> Perangkat keluaran audio yang menghasilkan getaran suara.
+                                </li>
+                                <li><strong>Bar Code Reader:</strong> Perangkat pembaca garis kode batang.</li>
+                                <li><strong>ccTLD &amp; gTLD:</strong> TLD (Top Level Domain) adalah ekstensi di akhir
+                                    nama domain. gTLD (Generic TLD) bersifat umum/global tanpa batas negara (contoh:
+                                    .com, .org, .biz). ccTLD (Country Code TLD) ditujukan khusus untuk identitas negara
+                                    berbasis kode ISO 2 huruf (contoh: .id untuk Indonesia, .sg untuk Singapura, .my
+                                    untuk Malaysia, .tv untuk Tuvalu).</li>
+                                <li><strong>Control Unit (CU):</strong> Bagian internal CPU yang mengontrol dan
+                                    mengoordinasikan seluruh lalu lintas instruksi komputer.</li>
+                                <li><strong>Buffer dalam CPU:</strong> Area memori transit sementara di CPU/sistem untuk
+                                    menampung data sebelum diproses.</li>
+                                <li><strong>Arithmetic and Logic Unit (ALU):</strong> Bagian internal CPU yang melakukan
+                                    operasi perhitungan matematika dan logika.</li>
+                                <li><strong>Register:</strong> Memori internal CPU berkecepatan sangat tinggi untuk
+                                    menyimpan data temporer yang sedang diproses ALU.</li>
+                                <li><strong>Oracle:</strong> Sistem Manajemen Basis Data Relasional (RDBMS) skala
+                                    enterprise ciptaan Oracle Corporation.</li>
+                                <li><strong>MYSQL:</strong> Sistem basis data relasional (RDBMS) open-source yang
+                                    populer untuk pengembangan web.</li>
+                                <li><strong>JAVA:</strong> Bahasa pemrograman tingkat tinggi multiplatform yang berjalan
+                                    di Java Virtual Machine.</li>
+                                <li><strong>UNIX:</strong> Sistem operasi berbasis multi-user dan multi-tasking yang
+                                    dikembangkan sejak dekade 1970-an.</li>
+                                <li><strong>Perl:</strong> Bahasa pemrograman interpretatif yang populer untuk
+                                    manipulasi teks dan skrip sistem.</li>
+                                <li><strong>MS-Office 2000:</strong> Paket aplikasi perkantoran buatan Microsoft yang
+                                    dirilis tahun 1999.</li>
+                                <li><strong>Xenix:</strong> Sistem operasi turunan UNIX yang dikembangkan oleh Microsoft
+                                    pada awal 1980-an.</li>
+                                <li><strong>PHP:</strong> Bahasa pemrograman skrip server-side khusus pengembangan situs
+                                    web dinamis.</li>
+                                <li><strong>http://:</strong> Hypertext Transfer Protocol, aturan protokol transfer data
+                                    standar di web.</li>
+                                <li><strong>www:</strong> World Wide Web, sistem dokumen yang saling terhubung dalam
+                                    jaringan internet global.</li>
+                                <li><strong>co.id:</strong> Sub-domain ccTLD khusus untuk entitas perusahaan/bisnis
+                                    berbadan hukum di Indonesia.</li>
+                                <li><strong>.tv:</strong> ccTLD milik negara Tuvalu yang sering digunakan untuk situs
+                                    web media/televisi.</li>
+                                <li><strong>.idn:</strong> Singkatan nama negara Indonesia atau format Internationalized
+                                    Domain Name.</li>
+                                <li><strong>.co:</strong> ccTLD milik negara Kolombia yang sering dipakai secara umum
+                                    sebagai pengganti singkat dari company.</li>
+                                <li><strong>.to:</strong> ccTLD resmi milik negara kepulauan Tonga.</li>
+                                <li><strong>www.news.tv:</strong> Alamat web portal berita yang menggunakan ccTLD negara
+                                    Tuvalu (.tv).</li>
+                                <li><strong>www.news.com.sg:</strong> Alamat web portal berita komersial berbasis di
+                                    Singapura (.sg).</li>
+                                <li><strong>www.news.com.my:</strong> Alamat web portal berita komersial berbasis di
+                                    Malaysia (.my).</li>
+                                <li><strong>www.news.biz:</strong> Alamat web portal berita yang menggunakan gTLD
+                                    komersial .biz.</li>
+                            </ol>
+
+                            <h3>Kesimpulan</h3>
+                            <p>Seluruh materi di atas mencakup 5 pilar utama ilmu komputer:</p>
+                            <ol>
+                                <li><strong>Hardware &amp; CPU:</strong> Perangkat fisik untuk alur input-proses-output
+                                    dengan CPU sebagai otak utamanya.</li>
+                                <li><strong>Satuan Data:</strong> Ukuran kapasitas informasi digital, mulai dari Bit
+                                    hingga Zettabyte.</li>
+                                <li><strong>Software &amp; Data:</strong> Program pengoperasian sistem (OS, basis data,
+                                    bahasa pemrograman) serta format berkas.</li>
+                                <li><strong>SDM &amp; Etika:</strong> Peran manusia dalam teknologi (Programmer, Hacker,
+                                    Cracker) dan etika berinternet (Netiquette).</li>
+                                <li><strong>Jaringan &amp; Domain:</strong> Aturan penulisan alamat web (URL/HTTP) serta
+                                    ekstensi domain global (gTLD) dan negara (ccTLD).</li>
+                            </ol>
+                        </div>
+                    </article>
+            </div>
+        </section>
+
+        <button id="back-to-top" class="back-to-top" type="button" aria-label="Kembali ke atas"
+            title="Kembali ke atas">^</button>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-16 px-6 max-w-xl mx-auto relative z-10 text-center">
+            <h2 class="text-3xl font-bold mb-8">
+                Hubungi <span class="text-accent">Saya</span>
+            </h2>
+
+            <!-- Tombol Logo Sosial Media (Lurus ke Samping / Horizontal) -->
+            <div class="flex flex-row gap-6 justify-center items-center">
+
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/aduzamri/" target="_blank"
+                    class="w-14 h-14 flex items-center justify-center bg-card/70 rounded-full border border-accent/20 hover:border-accent hover:bg-accent hover:text-white transition text-accent text-2xl shadow-lg">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <!-- TikTok -->
+                <a href="https://www.tiktok.com/@otong_jad" target="_blank"
+                    class="w-14 h-14 flex items-center justify-center bg-card/70 rounded-full border border-accent/20 hover:border-accent hover:bg-accent hover:text-white transition text-accent text-2xl shadow-lg">
+                    <i class="fa-brands fa-tiktok"></i>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-6 text-center text-xs text-gray-500 border-t border-accent/10 relative z-10">
+            © 2026 Amjad Dhiya Ulhaq Zamri. Built with Space Theme.
+        </footer>
 
         <script>
-    const hamburgerBtn = document.getElementById('hamburger-btn');
-    const navMenu = document.getElementById('nav-menu');
+            function toggleMateri(materiId) {
+                const content = document.getElementById(materiId);
+                const button = document.querySelector(`.materi-btn[aria-controls="${materiId}"]`);
 
-    if (hamburgerBtn && navMenu) {
-        hamburgerBtn.addEventListener('click', () => {
-        const isExpanded = hamburgerBtn.getAttribute('aria-expanded') === 'true';
-        hamburgerBtn.setAttribute('aria-expanded', String(!isExpanded));
-        hamburgerBtn.setAttribute('aria-label', isExpanded ? 'Buka menu navigasi' : 'Tutup menu navigasi');
-        navMenu.classList.toggle('hidden', isExpanded);
-        navMenu.classList.toggle('flex', !isExpanded);
-    });
+                if (!content || !button) {
+                    console.error(`Materi tidak ditemukan: ${materiId}`);
+                    return;
+                }
 
-    navMenu.addEventListener('click', (event) => {
-        if (event.target.closest('a')) {
-            navMenu.classList.add('hidden');
-            navMenu.classList.remove('flex');
-            hamburgerBtn.setAttribute('aria-expanded', 'false');
-            hamburgerBtn.setAttribute('aria-label', 'Buka menu navigasi');
-        }
-    });
+                const shouldOpen = content.hidden;
+                document.querySelectorAll('.content-box').forEach((item) => {
+                    item.hidden = true;
+                });
+                document.querySelectorAll('.materi-btn').forEach((item) => {
+                    item.setAttribute('aria-expanded', 'false');
+                    item.classList.remove('active');
+                });
 
-    document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && hamburgerBtn.getAttribute('aria-expanded') === 'true') {
-            navMenu.classList.add('hidden');
-            navMenu.classList.remove('flex');
-            hamburgerBtn.setAttribute('aria-expanded', 'false');
-            hamburgerBtn.setAttribute('aria-label', 'Buka menu navigasi');
-            hamburgerBtn.focus();
-        }
-    });
-    }
+                if (shouldOpen) {
+                    content.hidden = false;
+                    button.setAttribute('aria-expanded', 'true');
+                    button.classList.add('active');
+                }
+            }
+        </script>
+        <script src="script.js"></script>
+</body>
 
-    function toggleMateri(materiId) {
-        const content = document.getElementById(materiId);
-        const button = document.querySelector(`.materi-btn[aria-controls="${materiId}"]`);
-
-        if (!content || !button) {
-            console.error(`Materi tidak ditemukan: ${materiId}`);
-            return;
-        }
-
-        const shouldOpen = content.hidden;
-        document.querySelectorAll('.content-box').forEach((item) => {
-            item.hidden = true;
-        });
-        document.querySelectorAll('.materi-btn').forEach((item) => {
-            item.setAttribute('aria-expanded', 'false');
-            item.classList.remove('active');
-        });
-
-        if (shouldOpen) {
-            content.hidden = false;
-            button.setAttribute('aria-expanded', 'true');
-            button.classList.add('active');
-        }
-    }
-       </script>
-    <script src="script.js"></script>
-    </body>
 </html>

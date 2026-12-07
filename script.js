@@ -8,7 +8,7 @@ const nameTypingElement = document.getElementById("name-typing-text");
 
 function typeEffect() {
     const currentWord = words[wordIndex];
-    
+
     if (isDeleting) {
         typingElement.textContent = currentWord.substring(0, charIndex - 1);
         charIndex--;
@@ -159,4 +159,116 @@ document.addEventListener("DOMContentLoaded", () => {
     updateDigitalClock();
     setInterval(updateDigitalClock, 1000);
     initializeStudyArchive();
+});
+// === NAVIGASI ORBIT GALAKSI ===
+document.addEventListener("DOMContentLoaded", () => {
+    const hamburgerBtn = document.getElementById("hamburger-btn");
+    const navMenu = document.getElementById("nav-menu");
+    const orbitSvg = navMenu && navMenu.querySelector(".nav-orbit");
+    const orbitPath = orbitSvg && orbitSvg.querySelector(".nav-orbit-track");
+    const orbitItems = navMenu ? Array.from(navMenu.querySelectorAll(".orbit-item")) : [];
+
+    if (!hamburgerBtn || !navMenu || !orbitSvg || !orbitPath || orbitItems.length === 0) {
+        return;
+    }
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const hoveredItems = new Set();
+    const orbitLength = orbitPath.getTotalLength();
+    let targetOpen = false;
+    let openProgress = 0;
+    let orbitProgress = 0;
+    let previousFrame = 0;
+
+    function setMenuOpen(isOpen) {
+        targetOpen = isOpen;
+        hamburgerBtn.setAttribute("aria-expanded", String(isOpen));
+        hamburgerBtn.setAttribute("aria-label", isOpen ? "Tutup menu navigasi" : "Buka menu navigasi");
+        // Kelas ini memicu perubahan ikon sekaligus efek cahaya tombol.
+        hamburgerBtn.classList.toggle("is-open", isOpen);
+        navMenu.classList.toggle("is-open", isOpen);
+        navMenu.classList.toggle("is-closing", !isOpen && openProgress > 0);
+        navMenu.setAttribute("aria-hidden", String(!isOpen));
+        navMenu.inert = !isOpen;
+
+        if (isOpen) {
+            orbitItems.forEach((item) => {
+                item.tabIndex = -1;
+            });
+        }
+    }
+
+    hamburgerBtn.addEventListener("click", () => {
+        setMenuOpen(!targetOpen);
+    });
+
+    orbitItems.forEach((item) => {
+        item.addEventListener("pointerenter", () => hoveredItems.add(item));
+        item.addEventListener("pointerleave", () => hoveredItems.delete(item));
+        item.addEventListener("focus", () => hoveredItems.add(item));
+        item.addEventListener("blur", () => hoveredItems.delete(item));
+        item.addEventListener("click", () => setMenuOpen(false));
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && targetOpen) {
+            setMenuOpen(false);
+            hamburgerBtn.focus();
+        }
+    });
+
+    function animateOrbit(timestamp) {
+        const elapsed = previousFrame ? Math.min(timestamp - previousFrame, 50) : 0;
+        previousFrame = timestamp;
+
+        if (!reducedMotion.matches && targetOpen && hoveredItems.size === 0) {
+            orbitProgress = (orbitProgress + elapsed * 0.00006) % 1;
+        }
+
+        const progressDelta = targetOpen ? 1 - openProgress : -openProgress;
+        openProgress = reducedMotion.matches
+            ? Number(targetOpen)
+            : openProgress + progressDelta * Math.min(1, elapsed * 0.008);
+
+        if (!targetOpen && openProgress < 0.002) {
+            openProgress = 0;
+            navMenu.classList.remove("is-closing");
+        }
+
+        const buttonRect = hamburgerBtn.getBoundingClientRect();
+        const orbitSize = orbitSvg.clientWidth;
+        const centerX = orbitSize / 2;
+        const centerY = orbitSvg.clientHeight / 2;
+        navMenu.style.left = `${buttonRect.left + buttonRect.width / 2 - centerX}px`;
+        navMenu.style.top = `${buttonRect.top + buttonRect.height / 2 - centerY}px`;
+
+        orbitSvg.style.opacity = String(openProgress);
+        orbitSvg.style.transformOrigin = `${centerX}px ${centerY}px`;
+        orbitSvg.style.transform = `scale(${openProgress})`;
+        orbitItems.forEach((item, index) => {
+            const itemProgress = (orbitProgress + index / orbitItems.length) % 1;
+            const point = orbitPath.getPointAtLength(itemProgress * orbitLength);
+            const fadeIn = Math.min(1, itemProgress / 0.12);
+            const fadeOut = Math.min(1, (1 - itemProgress) / 0.14);
+            const visibility = Math.max(0, Math.min(fadeIn, fadeOut)) * openProgress;
+            const x = point.x;
+            const y = point.y;
+            const itemX = centerX + (x - centerX) * openProgress;
+            const itemY = centerY + (y - centerY) * openProgress;
+            const hovered = hoveredItems.has(item);
+            const scale = (0.55 + 0.45 * openProgress) * (hovered ? 1.1 : 1);
+
+            item.style.left = `${itemX}px`;
+            item.style.top = `${itemY}px`;
+            item.style.opacity = String(visibility);
+            item.style.zIndex = hovered ? "2" : "1";
+            item.style.transform = `translate(-50%, -50%) scale(${scale})`;
+            item.style.pointerEvents = visibility > 0.35 ? "auto" : "none";
+            item.tabIndex = targetOpen && visibility > 0.35 ? 0 : -1;
+        });
+
+        requestAnimationFrame(animateOrbit);
+    }
+
+    requestAnimationFrame(animateOrbit);
 });

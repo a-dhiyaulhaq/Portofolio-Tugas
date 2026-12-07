@@ -47,25 +47,21 @@ body {
 }
 
 #aurora-container::before {
-    background: linear-gradient(
-        115deg,
-        transparent 28%,
-        rgba(28, 150, 255, 0.18) 42%,
-        rgba(69, 91, 255, 0.3) 50%,
-        rgba(151, 58, 255, 0.2) 58%,
-        transparent 72%
-    );
+    background: linear-gradient(115deg,
+            transparent 28%,
+            rgba(28, 150, 255, 0.18) 42%,
+            rgba(69, 91, 255, 0.3) 50%,
+            rgba(151, 58, 255, 0.2) 58%,
+            transparent 72%);
     animation: aurora-drift 18s ease-in-out infinite alternate;
 }
 
 #aurora-container::after {
-    background: linear-gradient(
-        70deg,
-        transparent 34%,
-        rgba(0, 220, 255, 0.13) 46%,
-        rgba(114, 65, 255, 0.18) 54%,
-        transparent 68%
-    );
+    background: linear-gradient(70deg,
+            transparent 34%,
+            rgba(0, 220, 255, 0.13) 46%,
+            rgba(114, 65, 255, 0.18) 54%,
+            transparent 68%);
     animation: aurora-drift 24s ease-in-out -8s infinite alternate-reverse;
 }
 
@@ -73,6 +69,7 @@ body {
     from {
         transform: translate3d(-5%, -2%, 0) rotate(-8deg) scale(1);
     }
+
     to {
         transform: translate3d(5%, 4%, 0) rotate(8deg) scale(1.12);
     }
@@ -119,23 +116,97 @@ body {
     animation: star-twinkle var(--twinkle-duration) ease-in-out var(--twinkle-delay) infinite;
 }
 
-.twinkle-star-1 { --star-top: 8vh; --star-left: 12vw; --twinkle-duration: 3.2s; --twinkle-delay: 0s; }
-.twinkle-star-2 { --star-top: 18vh; --star-left: 74vw; --twinkle-duration: 4.1s; --twinkle-delay: 1.2s; }
-.twinkle-star-3 { --star-top: 30vh; --star-left: 36vw; --twinkle-duration: 3.7s; --twinkle-delay: 2.4s; }
-.twinkle-star-4 { --star-top: 43vh; --star-left: 88vw; --twinkle-duration: 4.4s; --twinkle-delay: 0.7s; }
-.twinkle-star-5 { --star-top: 55vh; --star-left: 21vw; --twinkle-duration: 3.5s; --twinkle-delay: 1.8s; }
-.twinkle-star-6 { --star-top: 67vh; --star-left: 62vw; --twinkle-duration: 4.6s; --twinkle-delay: 3.1s; }
-.twinkle-star-7 { --star-top: 78vh; --star-left: 8vw; --twinkle-duration: 3.9s; --twinkle-delay: 0.4s; }
-.twinkle-star-8 { --star-top: 88vh; --star-left: 47vw; --twinkle-duration: 4.2s; --twinkle-delay: 2.1s; }
-.twinkle-star-9 { --star-top: 13vh; --star-left: 49vw; --twinkle-duration: 3.4s; --twinkle-delay: 2.8s; }
-.twinkle-star-10 { --star-top: 38vh; --star-left: 5vw; --twinkle-duration: 4.8s; --twinkle-delay: 1.5s; }
-.twinkle-star-11 { --star-top: 72vh; --star-left: 91vw; --twinkle-duration: 3.6s; --twinkle-delay: 3.5s; }
-.twinkle-star-12 { --star-top: 94vh; --star-left: 78vw; --twinkle-duration: 4.3s; --twinkle-delay: 0.9s; }
+.twinkle-star-1 {
+    --star-top: 8vh;
+    --star-left: 12vw;
+    --twinkle-duration: 3.2s;
+    --twinkle-delay: 0s;
+}
+
+.twinkle-star-2 {
+    --star-top: 18vh;
+    --star-left: 74vw;
+    --twinkle-duration: 4.1s;
+    --twinkle-delay: 1.2s;
+}
+
+.twinkle-star-3 {
+    --star-top: 30vh;
+    --star-left: 36vw;
+    --twinkle-duration: 3.7s;
+    --twinkle-delay: 2.4s;
+}
+
+.twinkle-star-4 {
+    --star-top: 43vh;
+    --star-left: 88vw;
+    --twinkle-duration: 4.4s;
+    --twinkle-delay: 0.7s;
+}
+
+.twinkle-star-5 {
+    --star-top: 55vh;
+    --star-left: 21vw;
+    --twinkle-duration: 3.5s;
+    --twinkle-delay: 1.8s;
+}
+
+.twinkle-star-6 {
+    --star-top: 67vh;
+    --star-left: 62vw;
+    --twinkle-duration: 4.6s;
+    --twinkle-delay: 3.1s;
+}
+
+.twinkle-star-7 {
+    --star-top: 78vh;
+    --star-left: 8vw;
+    --twinkle-duration: 3.9s;
+    --twinkle-delay: 0.4s;
+}
+
+.twinkle-star-8 {
+    --star-top: 88vh;
+    --star-left: 47vw;
+    --twinkle-duration: 4.2s;
+    --twinkle-delay: 2.1s;
+}
+
+.twinkle-star-9 {
+    --star-top: 13vh;
+    --star-left: 49vw;
+    --twinkle-duration: 3.4s;
+    --twinkle-delay: 2.8s;
+}
+
+.twinkle-star-10 {
+    --star-top: 38vh;
+    --star-left: 5vw;
+    --twinkle-duration: 4.8s;
+    --twinkle-delay: 1.5s;
+}
+
+.twinkle-star-11 {
+    --star-top: 72vh;
+    --star-left: 91vw;
+    --twinkle-duration: 3.6s;
+    --twinkle-delay: 3.5s;
+}
+
+.twinkle-star-12 {
+    --star-top: 94vh;
+    --star-left: 78vw;
+    --twinkle-duration: 4.3s;
+    --twinkle-delay: 0.9s;
+}
 
 @keyframes star-twinkle {
-    0%, 100% {
+
+    0%,
+    100% {
         opacity: 0;
     }
+
     50% {
         opacity: 1;
     }
@@ -181,13 +252,16 @@ body {
         opacity: 0;
         transform: translate3d(0, 0, 0) rotate(45deg);
     }
+
     8% {
         opacity: 0.95;
     }
+
     35% {
         opacity: 0;
         transform: translate3d(var(--star-travel-x, 115vw), var(--star-travel-y, 105vh), 0) rotate(45deg);
     }
+
     100% {
         opacity: 0;
         transform: translate3d(var(--star-travel-x, 115vw), var(--star-travel-y, 105vh), 0) rotate(45deg);
@@ -301,50 +375,11 @@ html {
 .content-box li {
     font-size: 14px;
     color: #c9d1d9;
-    margin-bottom: 2em; 
+    margin-bottom: 2em;
 }
 
 .content-box li:last-child {
     margin-bottom: 0;
-}
-/* =========================================
-   GAYA UNTUK HAMBURGER MENU & DROPDOWN NAVBAR
-   ========================================= */
-
-/* Styling tambahan untuk menu dropdown saat dibuka di HP / Laptop */
-#nav-menu {
-    background-color: rgba(22, 27, 34, 0.95) !important;
-    backdrop-filter: blur(8px);
-    border: 1px solid #30363d !important;
-    border-radius: 15px !important;
-    padding: 20px !important;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-}
-
-/* Styling untuk setiap link di dalam menu hamburger */
-#nav-menu a {
-    color: #c9d1d9;
-    padding: 10px 15px;
-    border-radius: 8px;
-    transition: all 0.3s ease;
-}
-
-#nav-menu a:hover {
-    background-color: rgba(0, 210, 255, 0.1);
-    color: #00d2ff;
-    box-shadow: 0 0 10px rgba(0, 210, 255, 0.2);
-}
-
-/* Tombol Hamburger (Ikon 3 Garis) */
-#hamburger-btn {
-    background: none;
-    border: none;
-    cursor: pointer;
-    transition: transform 0.2s ease;
-}
-
-#hamburger-btn:active {
-    transform: scale(0.9);
 }
 
 .aduz-brand {
@@ -732,15 +767,19 @@ html {
 }
 
 @keyframes aduz-float {
-    0%, 100% {
+
+    0%,
+    100% {
         transform: translateY(0);
     }
+
     50% {
         transform: translateY(-7px);
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .aduz-logo,
     .name-typing-text,
     .welcome-badge,
@@ -772,5 +811,222 @@ html {
 
     .aduz-clock {
         font-size: 14px;
+    }
+}
+
+#hamburger-btn {
+    position: fixed;
+    z-index: 102;
+    top: 20px;
+    right: clamp(18px, calc((100vw - 72rem) / 2 + 24px), 80px);
+    display: grid;
+    width: 56px;
+    height: 56px;
+    place-items: center;
+    border: 1px solid rgba(103, 232, 249, 0.55);
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 32%, #2563eb 0, #111b3a 42%, #050a18 76%);
+    color: #e0f2fe;
+    cursor: pointer;
+    box-shadow: 0 0 16px rgba(44, 103, 237, 0.65), 0 0 36px rgba(34, 211, 238, 0.2),
+        inset 0 0 12px rgba(103, 232, 249, 0.24);
+    transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+}
+
+#hamburger-btn::before,
+#hamburger-btn::after {
+    position: absolute;
+    inset: -6px 5px;
+    border: 1px solid rgba(96, 165, 250, 0.58);
+    border-radius: 50%;
+    content: "";
+    transform: rotate(-32deg);
+    pointer-events: none;
+}
+
+#hamburger-btn::after {
+    inset: -3px -7px;
+    border-color: rgba(103, 232, 249, 0.28);
+    transform: rotate(38deg);
+}
+
+#hamburger-btn:hover,
+#hamburger-btn.is-open {
+    border-color: #67e8f9;
+    box-shadow: 0 0 22px rgba(44, 103, 237, 0.9), 0 0 46px rgba(34, 211, 238, 0.38),
+        inset 0 0 16px rgba(103, 232, 249, 0.38);
+    transform: scale(1.05);
+}
+
+#hamburger-btn:focus-visible {
+    outline: 2px solid #a5f3fc;
+    outline-offset: 5px;
+}
+
+/* Kedua ikon bertumpuk; kelas .is-open pada tombol mengatur transisi di antaranya. */
+.nav-toggle-hamburger,
+.nav-toggle-star {
+    position: absolute;
+    transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.nav-toggle-hamburger {
+    display: grid;
+    width: 20px;
+    gap: 5px;
+    opacity: 1;
+    transform: rotate(0) scale(1);
+}
+
+.nav-toggle-hamburger span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background: #e0f2fe;
+    box-shadow: 0 0 6px rgba(103, 232, 249, 0.7);
+}
+
+.nav-toggle-hamburger span:nth-child(2) {
+    width: 14px;
+    justify-self: center;
+}
+
+.nav-toggle-star {
+    color: #e0f2fe;
+    font-size: 25px;
+    line-height: 1;
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.45);
+    text-shadow: 0 0 8px #67e8f9, 0 0 18px #2c67ed;
+}
+
+#hamburger-btn.is-open .nav-toggle-hamburger {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.45);
+}
+
+#hamburger-btn.is-open .nav-toggle-star {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+}
+
+#nav-menu {
+    position: fixed;
+    z-index: 101;
+    top: 0;
+    left: 0;
+    width: 320px;
+    height: 320px;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+#nav-menu.is-open,
+#nav-menu.is-closing {
+    visibility: visible;
+}
+
+.nav-orbit {
+    position: absolute;
+    inset: 0;
+    width: 320px;
+    height: 320px;
+    overflow: visible;
+    opacity: 0;
+}
+
+.nav-orbit-track {
+    fill: none;
+    stroke: url("#nav-orbit-gradient");
+    stroke-width: 1.4;
+    stroke-dasharray: 4 7;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 5px rgba(44, 103, 237, 0.9));
+}
+
+.nav-orbit-spark {
+    fill: #a5f3fc;
+    filter: drop-shadow(0 0 5px #22d3ee);
+    animation: orbit-sparkle 2.8s ease-in-out infinite;
+}
+
+.nav-orbit-spark-two {
+    animation-delay: -1s;
+}
+
+.nav-orbit-spark-three {
+    animation-delay: -1.8s;
+}
+
+@keyframes orbit-sparkle {
+    0%,
+    100% {
+        opacity: 0.25;
+        transform: scale(0.75);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.35);
+    }
+}
+
+#nav-menu .orbit-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: inline-flex;
+    min-width: 92px;
+    min-height: 38px;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 13px 7px 24px;
+    border: 1px solid rgba(44, 103, 237, 0.82);
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(12, 24, 53, 0.9), rgba(7, 15, 32, 0.78));
+    color: #e0f2fe;
+    font-size: 0.8rem;
+    font-weight: 650;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 0 14px rgba(44, 103, 237, 0.35), inset 0 0 12px rgba(103, 232, 249, 0.08);
+    transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+#nav-menu .orbit-item::before {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #67e8f9;
+    box-shadow: 0 0 6px 2px rgba(103, 232, 249, 0.7);
+    content: "";
+    transform: translateY(-50%);
+}
+
+#nav-menu .orbit-item:hover,
+#nav-menu .orbit-item:focus-visible {
+    border-color: #67e8f9;
+    background: rgba(24, 66, 135, 0.94);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(44, 103, 237, 0.9), 0 0 30px rgba(34, 211, 238, 0.32);
+    outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-orbit-spark,
+    .nav-toggle-hamburger,
+    .nav-toggle-star {
+        animation: none;
+        transition: none;
     }
 }
