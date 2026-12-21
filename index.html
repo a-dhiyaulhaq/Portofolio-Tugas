@@ -1124,7 +1124,8 @@
                                     <li><strong>Arsitektur Dasar:</strong> Alur interaksi melibatkan CPU, memori utama,
                                         dan bus sistem yang terhubung ke modul I/O, di mana modul I/O bertindak sebagai
                                         perantara cerdas agar CPU tidak terbebani langsung oleh karakteristik perangkat
-                                        keras luar yang lambat.</li>
+                                        keras luar yang lambat.
+                                    </li>
                                 </ul>
                             </li>
                             <li><strong>2. Modul I/O (*I/O Controller / Interface*) dan Fungsinya:</strong>
@@ -1136,15 +1137,16 @@
                                         serta sinkronisasi waktu pertukaran data antara CPU, memori, dan perangkat
                                         perifer.</li>
                                     <li><strong>Komunikasi CPU:</strong> Meliputi proses arbitrase bus, penerimaan
-                                        alamat (*addressing*), dan penerjemahan perintah kontrol dari CPU.</li>
+                                        alamat (addressing), dan penerjemahan perintah kontrol dari CPU.</li>
                                     <li><strong>Komunikasi Perangkat:</strong> Mengirimkan sinyal perintah, status, dan
                                         pertukaran data fisik ke perangkat eksternal terkait.</li>
-                                    <li><strong>Buffering Data:</strong> Menyimpan data sementara (*buffer*) untuk
+                                    <li><strong>Buffering Data:</strong> Menyimpan data sementara (buffer) untuk
                                         menjembatani perbedaan kecepatan yang sangat drastis antara CPU yang sangat
                                         cepat dengan perangkat I/O yang relatif lambat.</li>
                                     <li><strong>Deteksi Error:</strong> Berperan mendeteksi kesalahan transmisi data
-                                        (seperti menggunakan bit paritas atau *Cyclic Redundancy Check* / CRC) untuk
-                                        menjaga integritas data.</li>
+                                        (seperti menggunakan bit paritas atau Cyclic Redundancy Check / CRC) untuk
+                                        menjaga integritas data.
+                                    </li>
                                 </ul>
                             </li>
                             <li><strong>3. Perangkat Eksternal (Periferal):</strong>
@@ -1174,10 +1176,11 @@
                                     <li><strong>Direct Memory Access (DMA):</strong> Digunakan untuk transfer data
                                         berukuran besar (seperti pembacaan/penulisan *Hard Drive* atau SSD) secara
                                         langsung antara perangkat I/O dan memori utama menggunakan chip *DMA Controller*
-                                        khusus tanpa membebani siklus kerja CPU.</li>
+                                        khusus tanpa membebani siklus kerja CPU.
+                                    </li>
                                 </ul>
                             </li>
-                            <li><strong>5. Pemetaan I/O (*I/O Addressing*) dan Ruang Alamat:</strong>
+                            <li><strong>5. Pemetaan I/O (I/O Addressing) dan Ruang Alamat:</strong>
                                 <ul>
                                     <li><strong>Memory-Mapped I/O (MMIO):</strong> Ruang alamat memori fisik dan ruang
                                         alamat I/O digabung menjadi satu kesatuan ruang alamat tunggal. Perangkat I/O
@@ -1187,16 +1190,17 @@
                                     <li><strong>Isolated / Port-Mapped I/O:</strong> Ruang alamat memori utama dan ruang
                                         alamat I/O dipisah secara terpisah total, serta menggunakan instruksi khusus
                                         kendali I/O (seperti instruksi <code>IN</code> dan <code>OUT</code> pada
-                                        arsitektur x86) tanpa memakan kapasitas ruang memori utama.</li>
+                                        arsitektur x86) tanpa memakan kapasitas ruang memori utama.
+                                    </li>
                                 </ul>
                             </li>
-                            <li><strong>6. Aspek Kinerja, *Bottleneck*, dan Optimalisasi Sistem I/O:</strong>
+                            <li><strong>6. Aspek Kinerja, Bottleneck, dan Optimalisasi Sistem I/O:</strong>
                                 <ul>
                                     <li><strong>Masalah Bottleneck:</strong> Penurunan kinerja sistem komputer modern
                                         paling sering terjadi bukan pada kecepatan inti CPU, melainkan pada hambatan
                                         kecepatan transfer data di jalur I/O (*Disk I/O* dan *Network I/O*).</li>
                                     <li><strong>Buffering & Caching:</strong> Teknik menampung atau menyimpan data yang
-                                        sering diakses ke dalam memori cepat (*cache*) untuk menghindari pembacaan
+                                        sering diakses ke dalam memori cepat (cache) untuk menghindari pembacaan
                                         berulang ke media fisik yang lambat.</li>
                                     <li><strong>Asynchronous I/O (Async/Await):</strong> Mekanisme pemrograman yang
                                         mengizinkan sistem mengirim permintaan I/O dan langsung melanjutkan eksekusi
@@ -1204,7 +1208,8 @@
                                     <li><strong>Spooling (Simultaneous Peripheral Operations On-Line):</strong> Teknik
                                         penampungan antrean data I/O sementara (misalnya antrean dokumen cetak pada
                                         printer) ke dalam *disk* sistem agar perangkat pengirim tidak perlu menunggu
-                                        perangkat tujuan menyelesaikan tugasnya satu per satu.</li>
+                                        perangkat tujuan menyelesaikan tugasnya satu per satu.
+                                    </li>
                                 </ul>
                             </li>
                         </ul>
@@ -1216,7 +1221,7 @@
                         aria-expanded="false" onclick="toggleMateri('materi8')">
                         <span class="archive-toggle-copy">
                             <span class="archive-card-badge">MODUL 08</span>
-                            <span class="archive-card-title">Masih Di Proses</span>
+                            <span class="archive-card-title">Masih Sedang Diproses</span>
                         </span>
                         <span class="archive-chevron" aria-hidden="true">⌄</span>
                     </button>
@@ -1437,6 +1442,12 @@
                 <a href="https://www.tiktok.com/@otong_jad" target="_blank"
                     class="w-14 h-14 flex items-center justify-center bg-card/70 rounded-full border border-accent/20 hover:border-accent hover:bg-accent hover:text-white transition text-accent text-2xl shadow-lg">
                     <i class="fa-brands fa-tiktok"></i>
+                </a>
+
+                <!-- whatsapp -->
+                <a href="https://wa.me/081511495352" target="_blank"
+                    class="w-14 h-14 flex items-center justify-center bg-card/70 rounded-full border border-accent/20 hover:border-accent hover:bg-accent hover:text-white transition text-accent text-2xl shadow-lg">
+                    <i class="fa-brands fa-whatsapp"></i>
                 </a>
 
             </div>
