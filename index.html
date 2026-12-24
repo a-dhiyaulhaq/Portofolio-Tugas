@@ -249,11 +249,13 @@
                     placeholder="Cari modul, kata kunci (misal: Cloud, AI, I/O)..." autocomplete="off">
                 <div class="archive-filters" role="group" aria-label="Filter materi">
                     <button class="archive-filter is-active" type="button" data-filter="all" aria-pressed="true">Semua
-                        (<span id="archive-count">8</span>)</button>
+                        (<span id="archive-count">10</span>)</button>
                     <button class="archive-filter" type="button" data-filter="module" aria-pressed="false">Modul
                         01-08</button>
                     <button class="archive-filter" type="button" data-filter="uts" aria-pressed="false">Rangkuman
                         UTS</button>
+                    <button class="archive-filter" type="button" data-filter="uas" aria-pressed="false">Rangkuman
+                        UAS</button>
                 </div>
                 <p id="archive-empty" class="archive-empty" role="status" hidden>Tidak ada materi yang cocok dengan
                     pencarian.</p>
@@ -1417,11 +1419,123 @@
                         </ol>
                     </div>
                 </article>
+
+                <article id="Uas" class="archive-item" data-category="uas">
+                    <button type="button" class="materi-btn archive-toggle" aria-controls="uas-content"
+                        aria-expanded="false" onclick="toggleMateri('uas-content')">
+                        <span class="archive-toggle-copy">
+                            <span class="archive-card-badge">RANGKUMAN UAS</span>
+                            <span class="archive-card-title">UAS Tren Teknologi Informasi (TTI)</span>
+                            <span class="archive-card-subtitle">Essay 5 November 2026</span>
+                        </span>
+                        <span class="archive-chevron" aria-hidden="true">^</span>
+                    </button>
+                    <div id="uas-content" class="content-box" hidden>
+                        <h3>UAS TREN TEKNOLOGI INFORMASI (TTI)</h3>
+                        <p><strong>Essay 5 November 2026</strong></p>
+                        <ol>
+                            <li>
+                                <p><strong>Soal:</strong> Sebuah universitas ingin menerapkan AI untuk mendukung proses
+                                    pembelajaran. Jelaskan kebutuhan hardware, software, jaringan, dan data yang
+                                    diperlukan.</p>
+                                <p><strong>Jawaban:</strong></p>
+                                <ul>
+                                    <li><strong>Hardware:</strong> Server dengan kapasitas komputasi tinggi dilengkapi
+                                        GPU untuk melatih model AI, RAM besar, penyimpanan SSD cepat (NVMe), serta
+                                        perangkat komputer/laptop standar di kelas dan laboratorium.</li>
+                                    <li><strong>Software:</strong> Learning Management System (LMS) yang mendukung
+                                        integrasi API, framework AI/Machine Learning (TensorFlow, PyTorch, atau API
+                                        LLM), sistem manajemen basis data, serta perangkat lunak analitik dan keamanan
+                                        siber.</li>
+                                    <li><strong>Jaringan:</strong> Koneksi internet berkecepatan tinggi (fiber optik)
+                                        berlatensi rendah, Wi-Fi kampus yang merata untuk ribuan perangkat, serta
+                                        firewall dan VPN untuk keamanan lalu lintas data.</li>
+                                    <li><strong>Data:</strong> Dataset akademik yang terstruktur dan bersih (nilai,
+                                        kehadiran, interaksi LMS, materi kuliah), kebijakan tata kelola data (data
+                                        governance), serta sistem enkripsi untuk melindungi privasi.</li>
+                                </ul>
+                            </li>
+                            <li>
+                                <p><strong>Soal:</strong> Sebuah perusahaan memiliki 500 komputer dan ingin beralih ke
+                                    cloud computing. Analisis manfaat, biaya, dan tantangan yang mungkin dihadapi.</p>
+                                <p><strong>Jawaban:</strong></p>
+                                <ul>
+                                    <li><strong>Manfaat:</strong> Skalabilitas kapasitas penyimpanan/komputasi secara
+                                        fleksibel tanpa beli perangkat fisik baru, aksesibilitas kerja real-time dari
+                                        mana saja, serta pemeliharaan sistem dan backup otomatis ditangani penyedia
+                                        cloud.</li>
+                                    <li><strong>Biaya:</strong> Mengubah belanja modal awal yang besar (CapEx) menjadi
+                                        belanja operasional bulanan/tahunan berbasis pemakaian (OpEx / pay-as-you-go),
+                                        serta menghemat biaya listrik dan pendingin ruang server.</li>
+                                    <li><strong>Tantangan:</strong> Risiko keamanan dan privasi data jika konfigurasi
+                                        salah, ketergantungan penuh pada koneksi internet utama, serta kebutuhan
+                                        pelatihan ulang staf IT dan risiko vendor lock-in.</li>
+                                </ul>
+                            </li>
+                            <li>
+                                <p><strong>Soal:</strong> Pemerintah daerah ingin mengembangkan konsep smart city.
+                                    Jelaskan bagaimana IoT, big data, dan AI dapat diintegrasikan untuk meningkatkan
+                                    pelayanan masyarakat.</p>
+                                <p><strong>Jawaban:</strong></p>
+                                <ul>
+                                    <li><strong>IoT (Pengumpul Data):</strong> Sensor pintar (CCTV lalu lintas, sensor
+                                        kualitas udara, sensor banjir, meteran pintar) mengumpulkan data kondisi kota
+                                        secara real-time.</li>
+                                    <li><strong>Big Data (Penyimpan &amp; Pengolah):</strong> Menampung dan mengolah
+                                        volume data yang sangat besar dan cepat dari jutaan sensor IoT serta laporan
+                                        warga.</li>
+                                    <li><strong>AI (Pengambil Keputusan):</strong> Menganalisis Big Data untuk
+                                        mendeteksi pola dan bertindak otomatis, misalnya mengatur durasi lampu lalu
+                                        lintas secara otomatis saat terjadi kemacetan.</li>
+                                </ul>
+                            </li>
+                            <li>
+                                <p><strong>Soal:</strong> Sebuah rumah sakit ingin mengembangkan sistem informasi pasien
+                                    terintegrasi. Jelaskan kebutuhan perangkat komputer, database, dan infrastruktur
+                                    jaringan untuk mendukung sistem tersebut.</p>
+                                <p><strong>Jawaban:</strong></p>
+                                <ul>
+                                    <li><strong>Perangkat Komputer:</strong> Komputer klien (workstation) di
+                                        pendaftaran, poli, apotek, dan kasir; tablet/mobile cart untuk dokter dan
+                                        perawat saat visitasi; serta server utama/hybrid cloud dengan cadangan daya
+                                        (UPS/genset).</li>
+                                    <li><strong>Database:</strong> Sistem Manajemen Basis Data Relasional (RDBMS seperti
+                                        PostgreSQL/MySQL/Oracle) terpusat untuk rekam medis elektronik, hasil lab, dan
+                                        stok obat dengan fitur backup otomatis, replikasi, dan enkripsi tinggi.</li>
+                                    <li><strong>Infrastruktur Jaringan:</strong> Jaringan LAN/Intranet fiber optik/Cat6
+                                        berkecepatan tinggi antar-ruangan, Wi-Fi khusus staf medis dengan segmentasi
+                                        VLAN (terpisah dari Wi-Fi pengunjung), serta firewall dan kontrol akses berbasis
+                                        peran.</li>
+                                </ul>
+                            </li>
+                            <li>
+                                <p><strong>Soal:</strong> Perkembangan AI dan robotika berpotensi menggantikan sebagian
+                                    pekerjaan manusia. Analisis dampaknya terhadap dunia kerja dan kompetensi lulusan
+                                    perguruan tinggi.</p>
+                                <p><strong>Jawaban:</strong></p>
+                                <ul>
+                                    <li><strong>Dampak Dunia Kerja:</strong> Pekerjaan repetitif dan administratif
+                                        (entri data, operator standar, CS dasar) berpotensi tergantikan mesin, namun
+                                        muncul profesi baru seperti Data Analyst, AI Specialist, dan Cybersecurity
+                                        Analyst.</li>
+                                    <li><strong>Kompetensi Lulusan:</strong> Harus menguasai literasi digital dan
+                                        pemanfaatan AI secara etis, kemampuan berpikir kritis serta pemecahan masalah
+                                        kompleks, soft skills (komunikasi, kepemimpinan, empati, kreativitas), dan
+                                        kemauan terus belajar (lifelong learning).</li>
+                                </ul>
+                            </li>
+                        </ol>
+                    </div>
+                </article>
+
             </div>
         </section>
 
+
         <button id="back-to-top" class="back-to-top" type="button" aria-label="Kembali ke atas"
             title="Kembali ke atas">^</button>
+
+        <!-- Contact Section -->
 
         <!-- Contact Section -->
         <section id="contact" class="py-16 px-6 max-w-xl mx-auto relative z-10 text-center">
