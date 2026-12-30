@@ -240,7 +240,7 @@
                     <h3>Mata Kuliah: Tren Teknologi Informasi (TTI)</h3>
                     <p>Disusun oleh: Amjad Dhiya Ulhaq Zamri · Sistem Informasi · Universitas Budi Luhur</p>
                 </div>
-                <span class="archive-course-pill">Semester Ganjil · Modul 01-11 + UTS + UAS</span>
+                <span class="archive-course-pill">Semester Ganjil · Modul 01-15 + UTS + UAS</span>
             </article>
 
             <div class="archive-tools">
@@ -249,9 +249,9 @@
                     placeholder="Cari modul, kata kunci (misal: Cloud, AI, I/O)..." autocomplete="off">
                 <div class="archive-filters" role="group" aria-label="Filter materi">
                     <button class="archive-filter is-active" type="button" data-filter="all" aria-pressed="true">Semua
-                        (<span id="archive-count">12</span>)</button>
+                        (<span id="archive-count">17</span>)</button>
                     <button class="archive-filter" type="button" data-filter="module" aria-pressed="false">Modul
-                        01-11</button>
+                        01-15</button>
                     <button class="archive-filter" type="button" data-filter="uts" aria-pressed="false">Rangkuman
                         UTS</button>
                     <button class="archive-filter" type="button" data-filter="uas" aria-pressed="false">Rangkuman
@@ -1327,6 +1327,389 @@
                     </div>
                 </article>
 
+                <article class="archive-item" data-category="module">
+                    <button type="button" class="materi-btn archive-toggle" aria-controls="materi12"
+                        aria-expanded="false" onclick="toggleMateri('materi12')">
+                        <span class="archive-toggle-copy">
+                            <span class="archive-card-badge">MODUL 12</span>
+                            <span class="archive-card-title">Basis Data, Data, dan Informasi</span>
+                        </span>
+                        <span class="archive-chevron" aria-hidden="true">&#8964;</span>
+                    </button>
+                    <div id="materi12" class="hidden mt-4 text-sm text-gray-200 space-y-4 content-box" hidden>
+                        <h3 class="text-base font-bold text-cyan-300">Basis Data, Data, dan Informasi</h3>
+
+                        <div>
+                            <p class="font-semibold text-white">1. Basis Data, Data, dan Informasi</p>
+                            <ul class="list-disc pl-5 space-y-1 mt-1">
+                                <li><strong>Basis data (<em>database</em>):</strong> kumpulan data yang ditata agar
+                                    mudah diakses, dicari, dan digunakan (teks, angka, gambar, audio, video).</li>
+                                <li><strong>Informasi:</strong> data yang telah diproses sehingga teratur, berarti, dan
+                                    berguna.</li>
+                                <li><strong>DBMS (<em>Database Management System</em>):</strong> perangkat lunak untuk
+                                    membuat, menambah, mengubah, menghapus, mengurutkan, mencari data, serta membuat
+                                    formulir dan laporan.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <p class="font-semibold text-white">2. Hierarki Data</p>
+                            <ul class="list-disc pl-5 space-y-1 mt-1">
+                                <li><strong>Karakter:</strong> 1 <em>byte</em> (8 <em>bit</em>) yang merepresentasikan
+                                    huruf, angka, tanda baca, atau simbol (ASCII/EBCDIC).</li>
+                                <li><strong>Field:</strong> kombinasi satu karakter atau lebih yang saling terkait (unit
+                                    data terkecil yang dapat diakses pengguna).</li>
+                                <li><strong>Record:</strong> sekelompok <em>field</em> yang saling berhubungan;
+                                    <em>primary key</em> (<em>key field</em>) mengidentifikasi tiap <em>record</em>
+                                    secara unik.
+                                </li>
+                                <li><strong>File:</strong> kumpulan <em>record</em> terkait yang disimpan di media
+                                    penyimpanan.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <p class="font-semibold text-white">3. Memelihara Data (<em>File Maintenance</em>)</p>
+                            <ul class="list-disc pl-5 space-y-1 mt-1">
+                                <li>Prosedur menjaga data tetap terbaru: <strong>menambah</strong>,
+                                    <strong>mengubah</strong> (memperbaiki/memperbarui), dan <strong>menghapus</strong>
+                                    <em>record</em>.
+                                </li>
+                                <li><strong>Validasi data:</strong> membandingkan data dengan aturan/nilai tertentu
+                                    untuk memastikan kebenarannya.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <p class="font-semibold text-white">4. Pemrosesan File vs Basis Data</p>
+                            <ul class="list-disc pl-5 space-y-1 mt-1">
+                                <li><strong>Pemrosesan file:</strong> tiap departemen punya file terpisah. Kelemahannya:
+                                    <em>redundansi data</em> (duplikasi) dan <em>data terisolasi</em>.
+                                </li>
+                                <li><strong>Pendekatan basis data:</strong> banyak program dan pengguna berbagi data
+                                    yang sama, namun bisa lebih kompleks, butuh memori/pemrosesan lebih besar, dan data
+                                    lebih rentan.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <p class="font-semibold text-white">5. Sistem Pengelolaan Basis Data (DBMS)</p>
+                            <ul class="list-disc pl-5 space-y-1 mt-1">
+                                <li><strong>Kamus data (<em>data dictionary</em>):</strong> menyimpan metadata tentang
+                                    setiap file dan <em>field</em>.</li>
+                                <li><strong>Query &amp; SQL:</strong> permintaan data spesifik; SQL (<em>Structured
+                                        Query Language</em>) adalah bahasa query populer untuk mengelola dan mengambil
+                                    data.</li>
+                                <li><strong>Formulir (<em>form</em>):</strong> jendela untuk memasukkan atau
+                                    memodifikasi data.</li>
+                                <li><strong>Penulis laporan (<em>report writer</em>):</strong> alat untuk merancang,
+                                    menampilkan, dan mencetak laporan dari data.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <p class="font-semibold text-white">6. System Development (SDLC)</p>
+                            <ul class="list-disc pl-5 space-y-1 mt-1">
+                                <li><strong>Tahapan SDLC:</strong> <em>Planning</em>, <em>Analysis</em>,
+                                    <em>Design</em>, <em>Implementation</em> (pengembangan, instalasi, pengujian:
+                                    <em>unit, systems, integration, acceptance test</em>, pelatihan), serta <em>Support
+                                        and Security</em>.
+                                </li>
+                                <li><strong>Pedoman umum:</strong> kelompokkan kegiatan ke dalam fase, libatkan
+                                    pengguna, dan tentukan standar.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <p class="font-semibold text-white">7. Bahasa dan Alat Pengembangan Aplikasi</p>
+                            <ul class="list-disc pl-5 space-y-1 mt-1">
+                                <li><strong>Compiler vs Interpreter:</strong> <em>compiler</em> menerjemahkan seluruh
+                                    program sebelum dijalankan; <em>interpreter</em> menerjemahkan dan mengeksekusi satu
+                                    instruksi per waktu.</li>
+                                <li><strong>OOP (<em>Object-Oriented Programming</em>):</strong> menggunakan objek yang
+                                    dapat digunakan kembali (contoh: Java, C++, Visual Studio).</li>
+                                <li><strong>Alat lain:</strong> 4GL (nonprosedur untuk akses basis data),
+                                    <em>application generator</em>, makro (<em>record/write</em>), dan HTML untuk
+                                    memformat dokumen web.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="archive-item" data-category="module">
+                    <button type="button" class="materi-btn archive-toggle" aria-controls="materi13"
+                        aria-expanded="false" onclick="toggleMateri('materi13')">
+                        <span class="archive-toggle-copy">
+                            <span class="archive-card-badge">MODUL 13</span>
+                            <span class="archive-card-title">Working in the Enterprise</span>
+                        </span>
+                        <span class="archive-chevron" aria-hidden="true">&#8964;</span>
+                    </button>
+                    <div id="materi13" class="hidden mt-4 text-sm text-gray-200 space-y-4 content-box" hidden>
+                        <h3 class="text-base font-bold text-cyan-300">Working in the Enterprise</h3>
+
+                        <div>
+                            <p class="font-semibold text-white">1. Teknologi Industri</p>
+                            <ul class="list-disc pl-5 space-y-1 mt-1">
+                                <li>Hampir setiap pekerjaan memanfaatkan teknologi untuk proyek, komunikasi, dan layanan
+                                    pelanggan.</li>
+                                <li>Perusahaan mencari kandidat yang adaptif, mau belajar, dan nyaman memakai berbagai
+                                    teknologi (contoh peran: <em>systems analyst, web developer, cloud architect, data
+                                        scientist, security analyst</em>).</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <p class="font-semibold text-white">2. Sistem Informasi dalam Perusahaan</p>
+                            <ul class="list-disc pl-5 space-y-1 mt-1">
+                                <li><strong>Sistem informasi:</strong> gabungan perangkat keras, perangkat lunak, data,
+                                    manusia, dan prosedur untuk menghasilkan informasi bernilai (akurat, dapat
+                                    diverifikasi, tepat waktu, terorganisir, dapat diakses, berguna, dan hemat biaya).
+                                </li>
+                                <li><strong>ERP (<em>Enterprise Resource Planning</em>):</strong> mengintegrasikan
+                                    proses lintas departemen (keuangan, SDM, manufaktur, distribusi, penjualan, dukungan
+                                    pelanggan).</li>
+                                <li><strong>DMS &amp; CMS:</strong> DMS mengelola dokumen dan versi file; CMS mengatur
+                                    penerbitan, metadata, dan keamanan konten/halaman web.</li>
+                                <li><strong>TPS (<em>Transaction Processing System</em>):</strong> menangkap transaksi
+                                    harian lewat <em>batch processing</em> (dikelompokkan/akhir waktu) atau
+                                    <em>OLTP</em> (diproses langsung saat masuk).
+                                </li>
+                                <li><strong>MIS, DSS &amp; Expert System:</strong> MIS mendukung pemantauan/keputusan
+                                    rutin; DSS/OLAP membantu analisis data internal &amp; eksternal; <em>expert
+                                        system</em> meniru penalaran pakar menggunakan <em>knowledge base</em> dan
+                                    <em>inference rules</em>.
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <p class="font-semibold text-white">3. Technology Careers</p>
+                            <ul class="list-disc pl-5 space-y-1 mt-1">
+                                <li>Departemen IT terbagi ke bidang manajemen, R&amp;D perangkat lunak, dukungan teknis,
+                                    operasional, pelatihan/dukungan, keamanan informasi, dan pemasaran.</li>
+                                <li>Peluang kerja juga ada di peralatan teknologi, perangkat lunak/aplikasi, servis
+                                    &amp; perbaikan, penjualan teknologi, pendidik/<em>corporate trainer</em>, <em>help
+                                        desk</em>, dan konsultan IT.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <p class="font-semibold text-white">4. Technology Certifications</p>
+                            <ul class="list-disc pl-5 space-y-1 mt-1">
+                                <li>Membuktikan kompetensi dan menjaga keterampilan tetap mutakhir di mata pemberi
+                                    kerja.</li>
+                                <li>Mencakup sertifikasi perangkat lunak aplikasi, analisis data &amp; basis data
+                                    (termasuk forensik), perangkat keras, jaringan, sistem operasi,
+                                    pemrograman/pengembang, dan keamanan.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <p class="font-semibold text-white">5. Pencarian Pekerjaan dan Perencanaan Karier</p>
+                            <ul class="list-disc pl-5 space-y-1 mt-1">
+                                <li>Kerucutkan lowongan sesuai minat dan kualifikasi menggunakan pusat layanan karier,
+                                    situs perencanaan karier, dan jejaring sosial profesional.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="archive-item" data-category="module">
+                    <button type="button" class="materi-btn archive-toggle" aria-controls="materi14"
+                        aria-expanded="false" onclick="toggleMateri('materi14')">
+                        <span class="archive-toggle-copy">
+                            <span class="archive-card-badge">MODUL 14</span>
+                            <span class="archive-card-title">Sistem Bilangan &amp; Kode</span>
+                        </span>
+                        <span class="archive-chevron" aria-hidden="true">&#8964;</span>
+                    </button>
+                    <div id="materi14" class="hidden mt-4 text-sm text-gray-200 space-y-4 content-box" hidden>
+                        <h3 class="text-base font-bold text-cyan-300">Sistem Bilangan &amp; Kode</h3>
+
+                        <div>
+                            <p class="font-semibold text-white">1. Sistem Bilangan</p>
+                            <p class="text-gray-300 mt-1">
+                                Cara untuk mewakili besaran dari suatu item fisik. Logika komputer diwakili oleh elemen
+                                dua keadaan
+                                (<em>two-state elements</em>), yaitu keadaan <strong>off</strong> (tidak ada arus) dan
+                                <strong>on</strong> (ada arus).
+                            </p>
+                            <ul class="list-disc pl-5 space-y-2 mt-2">
+                                <li>
+                                    <strong>Desimal (basis 10):</strong> paling banyak digunakan manusia dengan 10
+                                    simbol: <code>0, 1, 2, 3, 4, 5, 6, 7, 8, 9</code>.
+                                    Dapat ditulis dalam bentuk eksponensial standar (contoh:
+                                    <code>123,4 = 0,1234 × 10<sup>3</sup></code>).
+                                </li>
+                                <li>
+                                    <strong>Biner (basis 2):</strong> menggunakan simbol <code>0</code> dan
+                                    <code>1</code>.
+                                    Contoh konversi: <code>1001<sub>2</sub></code> = (1×2<sup>3</sup>) +
+                                    (0×2<sup>2</sup>) + (0×2<sup>1</sup>) + (1×2<sup>0</sup>) =
+                                    <code>11<sub>10</sub></code>.
+                                    <ul class="list-disc pl-5 space-y-1 mt-1 text-gray-300">
+                                        <li><em>Pertambahan:</em> <code>0+0=0</code>, <code>0+1=1</code>,
+                                            <code>1+0=1</code>, <code>1+1=0</code> (dengan <em>carry of</em> 1).
+                                        </li>
+                                        <li><em>Pengurangan:</em> <code>0-0=0</code>, <code>1-0=1</code>,
+                                            <code>1-1=0</code>, <code>0-1=1</code> (dengan <em>borrow of</em> 1).
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <strong>Oktal (basis 8):</strong> menggunakan simbol
+                                    <code>0, 1, 2, 3, 4, 5, 6, 7</code>.
+                                    Contoh: <code>1213<sub>8</sub></code> = (1×512) + (2×64) + (1×8) + (3×1) =
+                                    <code>651<sub>10</sub></code>.
+                                    <ul class="list-disc pl-5 space-y-1 mt-1 text-gray-300">
+                                        <li><em>Pertambahan:</em> jumlahkan tiap digit secara desimal, konversikan ke
+                                            oktal; jika 2 digit, digit kiri menjadi <em>carry</em>.</li>
+                                        <li><em>Pengurangan:</em> konversikan ke desimal lalu kurangkan; jika lebih
+                                            kecil, lakukan <em>borrow</em> dari kiri dan konversikan ke desimal.</li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <strong>Heksadesimal (basis 16):</strong> menggunakan 16 simbol: <code>0–9</code>
+                                    dan <code>A–F</code>.
+                                    Contoh: <code>C7<sub>16</sub></code> = (12×16) + (7×1) =
+                                    <code>199<sub>10</sub></code>.
+                                    Aturan pertambahan dan pengurangannya serupa dengan oktal (konversi ke desimal, lalu
+                                    terapkan <em>carry</em> atau <em>borrow</em>).
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <p class="font-semibold text-white">2. Kode yang Mewakili Data</p>
+                            <p class="text-gray-300 mt-1">
+                                Data disimpan pada <em>main memory</em> dalam satuan 1 <em>byte</em> per karakter.
+                                Generasi pertama memakai 4 bit/byte, generasi kedua 6 bit/byte, dan komputer sekarang
+                                umumnya 8 bit/byte.
+                            </p>
+                            <ul class="list-disc pl-5 space-y-2 mt-2">
+                                <li>
+                                    <strong>BCD (<em>Binary Coded Decimal</em> — 4 bit):</strong>
+                                    <code>2<sup>4</sup> = 16</code> kombinasi, hanya mewakili angka (tiap digit diubah
+                                    ke 4-bit biner). Digunakan pada komputer generasi pertama.
+                                    Contoh: <code>1103</code> = <code>0001 0001 0000 0011</code>.
+                                </li>
+                                <li>
+                                    <strong>SBCDIC (<em>Standard BCD Interchange Code</em> — 6 bit):</strong>
+                                    <code>2<sup>6</sup> = 64</code> kombinasi (10 angka, 26 huruf kapital, 28 karakter
+                                    khusus). Terbagi atas 2-bit <em>zone</em> dan 4-bit <em>digit</em>. Banyak dipakai
+                                    pada generasi kedua.
+                                    Contoh: <code>C</code> = <code>110011</code>, <code>8</code> = <code>001000</code>.
+                                </li>
+                                <li>
+                                    <strong>EBCDIC (<em>Extended BCD Interchange Code</em> — 8 bit):</strong>
+                                    <code>2<sup>8</sup> = 256</code> kombinasi. Terbagi atas 4-bit <em>zone</em> dan
+                                    4-bit <em>digit</em>. Banyak digunakan pada generasi ketiga seperti IBM S/360.
+                                    Contoh: <code>B</code> = <code>11000010</code>, <code>u</code> =
+                                    <code>10100100</code>.
+                                </li>
+                                <li>
+                                    <strong>ASCII-7 bit (<em>American Standard Code for Information
+                                            Interchange</em>):</strong>
+                                    <code>2<sup>7</sup> = 128</code> kombinasi (26 huruf kapital, 26 huruf kecil, 10
+                                    digit, 34 karakter kontrol, 32 karakter khusus). Terbagi atas 3-bit <em>zone</em>
+                                    dan 4-bit <em>digit</em>. Banyak digunakan pada komputer mikro seperti Apple II.
+                                    Contoh: <code>10</code> = <code>0110001 0110000</code>.
+                                </li>
+                                <li>
+                                    <strong>ASCII-8 bit:</strong>
+                                    <code>2<sup>8</sup> = 256</code> kombinasi (26 huruf kapital, 26 huruf kecil, 10
+                                    digit, 34 karakter kontrol, 160 karakter khusus) sehingga mampu mewakili karakter
+                                    grafik dan simbol tambahan seperti α dan β. Terbagi atas 4-bit <em>zone</em> dan
+                                    4-bit <em>digit</em>.
+                                    Contoh: <code>10</code> = <code>00110001 00110000</code>.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="archive-item" data-category="module">
+                    <button type="button" class="materi-btn archive-toggle" aria-controls="materi15"
+                        aria-expanded="false" onclick="toggleMateri('materi15')">
+                        <span class="archive-toggle-copy">
+                            <span class="archive-card-badge">MODUL 15</span>
+                            <span class="archive-card-title">Technology Timeline (1937–2015)</span>
+                        </span>
+                        <span class="archive-chevron" aria-hidden="true">&#8964;</span>
+                    </button>
+                    <div id="materi15" class="hidden mt-4 text-sm text-gray-200 space-y-4 content-box" hidden>
+                        <h3 class="text-base font-bold text-cyan-300">Technology Timeline (1937–2015)</h3>
+
+                        <div>
+                            <p class="font-semibold text-white">1. Era Komputer Awal &amp; Transistor (1937–1951)</p>
+                            <ul class="list-disc pl-5 space-y-1 mt-1">
+                                <li><strong>1937:</strong> Atanasoff dan Berry membangun komputer digital elektronik
+                                    pertama (ABC).</li>
+                                <li><strong>1943–1946:</strong> Colossus (Alan Turing), arsitektur program tersimpan
+                                    (John von Neumann), dan ENIAC (18.000 tabung vakum, 30 ton).</li>
+                                <li><strong>1947 &amp; 1951:</strong> Penemuan transistor menggantikan tabung vakum;
+                                    UNIVAC I hadir sebagai komputer komersial pertama.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <p class="font-semibold text-white">2. Bahasa Pemrograman, Penyimpanan &amp; Mikroprosesor
+                                (1952–1975)</p>
+                            <ul class="list-disc pl-5 space-y-1 mt-1">
+                                <li><strong>1952–1965:</strong> Notasi simbolis (Grace Hopper), memori inti, IBM 650,
+                                    disk magnetik (IBM 305 RAMAC), FORTRAN, BASIC, dan komputer mikro PDP-8.</li>
+                                <li><strong>1968–1975:</strong> Pemrograman terstruktur, pemisahan harga
+                                    <em>software/hardware</em> IBM, ARPANET (1969), chip LSI, mikroprosesor Intel 4004
+                                    (1971), Altair, dan Ethernet LAN (1975).
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <p class="font-semibold text-white">3. Revolusi PC, GUI &amp; Web Awal (1976–1993)</p>
+                            <ul class="list-disc pl-5 space-y-1 mt-1">
+                                <li><strong>1976–1981:</strong> Apple I/II, VisiCalc, CompuServe/Sumber, hard disk
+                                    Winchester, MS-DOS, IBM PC, dan virus pertama Elk Cloner.</li>
+                                <li><strong>1982–1993:</strong> Modem 300 bps, Compaq, Lotus 1-2-3, Macintosh (GUI),
+                                    LaserJet, World Wide Web (Tim Berners-Lee, 1989), Intel 486, Kodak DCS 100, Windows
+                                    3.1, Office 3, Pentium, dan GPS (24 satelit).</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <p class="font-semibold text-white">4. Internet Komersial, Multimedia &amp; Media Sosial
+                                (1994–2007)</p>
+                            <ul class="list-disc pl-5 space-y-1 mt-1">
+                                <li><strong>1994–2000:</strong> Kernel Linux, Amazon, Netscape, Yahoo!, Java, Windows
+                                    95, PalmPilot, Pentium II/III, Google (1998), <em>e-commerce</em>, persiapan Y2K,
+                                    <em>dot-com bust</em>, telemedicine, dan Napster.
+                                </li>
+                                <li><strong>2001–2007:</strong> Wikipedia, .NET, DVD-burner, Hyper-Threading, perangkat
+                                    nirkabel, LCD menyalip CRT, USB flash drive, RFID, Facebook (2004), YouTube (2005),
+                                    <em>blogging/podcasting</em>, Web 2.0, iPod video, Core 2 Duo/Quad, Mac OS X
+                                    Leopard, Blu-ray, dan iPhone (2007).
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <p class="font-semibold text-white">5. Komputasi Mobile, Cloud &amp; Era Modern (2008–2015)
+                            </p>
+                            <ul class="list-disc pl-5 space-y-1 mt-1">
+                                <li><strong>2008–2011:</strong> WiMAX, SSD, Google Chrome, <em>smartphone</em> layar
+                                    sentuh/GPS, prosesor Core i5/i7 &amp; 12-core, Kinect, iPad (2010), Ultrabook,
+                                    netbook, <em>e-book</em>, Android, dan HTML5.</li>
+                                <li><strong>2012–2015:</strong> Surface, Windows 8 &amp; 10, Office 365/2016, iPhone
+                                    5/5S (TouchID)/6, Galaxy Gear, Apple Watch, <em>cloud storage</em>, <em>komputasi
+                                        hijau</em>, pencetakan 3-D, <em>streaming</em> video, dan protokol LTE-A/Wi-Fi
+                                    802.11ac.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
                 <!-- Rangkuman UTS dibuat sebagai kartu terpisah dari Modul 11. -->
                 <article id="Uts" class="archive-item" data-category="uts">
                     <button type="button" class="materi-btn archive-toggle" aria-controls="uts-content"
@@ -1648,13 +2031,13 @@
             <div class="flex flex-row gap-6 justify-center items-center">
 
                 <!-- Instagram -->
-                <a href="https://www.instagram.com/aduzamri/" target="_blank"
+                <a href="https://www.instagram.com/_asoyyy_/" target="_blank"
                     class="w-14 h-14 flex items-center justify-center bg-card/70 rounded-full border border-accent/20 hover:border-accent hover:bg-accent hover:text-white transition text-accent text-2xl shadow-lg">
                     <i class="fa-brands fa-instagram"></i>
                 </a>
 
                 <!-- TikTok -->
-                <a href="https://www.tiktok.com/@otong_jad" target="_blank"
+                <a href="https://www.tiktok.com/@wanti_kewer" target="_blank"
                     class="w-14 h-14 flex items-center justify-center bg-card/70 rounded-full border border-accent/20 hover:border-accent hover:bg-accent hover:text-white transition text-accent text-2xl shadow-lg">
                     <i class="fa-brands fa-tiktok"></i>
                 </a>
